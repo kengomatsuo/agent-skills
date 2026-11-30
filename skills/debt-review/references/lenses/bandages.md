@@ -69,7 +69,7 @@ clusters did not cover, and say "swept, none found" per check rather than stayin
 - check 11 (library workaround): grep for `patch-package`, `patches/`, `// workaround`,
   `// hack`, and wrapper files named after a dependency.
 - check 1 and 2: grep `setTimeout`, `sleep`, `delay(`, `.catch(() =>`, empty `catch`.
-Cap each at the first 20 hits sorted by recency; a hit is a finding only after the five whys.
+Take the hits newest first; a hit is a finding only after the five whys.
 
 Look for:
 
@@ -164,4 +164,4 @@ references/research.md.
 
 If a bandage has no findable root (a third-party defect, a platform limit), say so and name the
 owner and the date to re-check; do not invent a root. If nothing qualifies, say so. The
-coordinator merges the reports, so give each root once, in these fields, and nothing else.
+coordinator merges the reports, so give each root once, in these fields.

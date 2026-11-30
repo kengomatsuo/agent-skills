@@ -40,8 +40,8 @@ Read the file for the step you are on; each holds the full text, picks and comma
 |---|---|
 | The pipeline and its picks, 0b inventory, 1 measure and model | [references/steps-0-1.md](references/steps-0-1.md) |
 | 2 lenses in parallel, verify every finding, rank | [references/step-2-lenses.md](references/step-2-lenses.md) |
-| 3 to 8 spec, design, plan, draft, execute, verify | [references/steps-3-8.md](references/steps-3-8.md) |
-| Numeric thresholds | [references/thresholds.md](references/thresholds.md) |
+| 3 to 8 spec, design, plan, draft, execute, verify, with the spec and plan templates | [references/pipeline.md](references/pipeline.md) |
+| Numeric thresholds and code conventions | [references/conventions.md](references/conventions.md) |
 
 The twelve lens prompts: [Structure](references/lenses/structure.md), [Duplication](references/lenses/duplication.md), [Dead code](references/lenses/dead-code.md), [Types and state](references/lenses/types-and-state.md), [Slop](references/lenses/slop.md), [Network](references/lenses/network.md), [Layout stability](references/lenses/layout-stability.md), [Data layer](references/lenses/data-layer.md), [Backend structure](references/lenses/backend-structure.md), [Model](references/lenses/model.md), [Product](references/lenses/product.md), [Bandages](references/lenses/bandages.md). What each finds is in [references/lenses.md](references/lenses.md). Pass each lens the whole text of its prompt file.
 
@@ -63,4 +63,4 @@ with the behaviour each must show; `evals/results.md` records each run.
 
 ## Other references
 
-[conventions](references/conventions.md), [jsdoc](references/jsdoc.md), [line-pass](references/line-pass.md), [pipeline diagrams](references/pipeline.md), [PR review](references/pr-review.md), [principles](references/principles.md), [research](references/research.md), [tools](references/tools.md), [tracking and board](references/tracking.md).
+[jsdoc](references/jsdoc.md), [line-pass](references/line-pass.md), [PR review](references/pr-review.md), [principles](references/principles.md), [research](references/research.md), [tools](references/tools.md), [tracking and board](references/tracking.md).

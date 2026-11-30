@@ -41,7 +41,7 @@ Look for:
    in one locale only, or a string assembled by concatenation that cannot be translated. Pull
    every string for one concept with a search and put them in a table. Where the project has a
    copy audit script or a catalogue, run its check rather than reading by eye.
-6. **Presses and screens.** For each frequent task (the three the product exists for), count
+6. **Presses and screens.** For each frequent task (the ones the product exists for), count
    taps from the home screen to done and compare with the minimum the task needs: a confirm step
    on a reversible action, a mode picker that always receives the same answer, a field the app
    already knows, a second screen for one input, a choice with a default nobody changes.
@@ -84,4 +84,4 @@ Look for:
 Each finding: the screens and `file:line`, the screenshots or press counts, the rule quoted
 from the project's documents (or the sibling screen that sets the pattern), the fix, and
 the document or inventory row to update. If nothing qualifies, say so. The coordinator merges
-the reports, so give each finding once, in these fields, and nothing else.
+the reports, so give each finding once, in these fields.

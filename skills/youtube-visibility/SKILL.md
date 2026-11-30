@@ -13,27 +13,13 @@ YouTube Works), each listed with its URL and fetch date in
 third-party skills state benchmarks nobody can check; do not import them. When a decision rests on a
 rule, re-fetch its page: YouTube changes features and eligibility often.
 
-## The order. No step is skipped
-
-Copy this checklist into the plan file and tick items off:
-
-```
-- [ ] 1. Plan file written, naming youtube-visibility        -> <repo>/docs/youtube/<video>-<lang>.plan.md
-- [ ] 2. Channel gates and channel setup checked             -> plan: "Channel"
-- [ ] 3. Search words measured per language                  -> plan: "Search words"
-- [ ] 4. Title, description, chapters, hashtags, tags        -> plan: "Metadata"
-- [ ] 5. Thumbnail                                            -> plan: "Thumbnail"
-- [ ] 6. Language: original language, captions, localizations -> plan: "Language"
-- [ ] 7. Links between formats: Short link, end screen, playlist, pinned comment -> plan: "Links"
-- [ ] 8. Audience (made for kids) and every upload field set explicitly
-- [ ] 9. Uploaded, read back, measured at 48 hours and 28 days
-```
-
 ## 1. Plan before upload
 
-Load this skill and fill the checklist in a plan file **before** any upload. The plan names
-`youtube-visibility`, the video file, its format (16:9 long-form, or a Short: square or
-vertical, up to 3 minutes), its language, and the answer to every step below.
+Steps 2 to 8 are answered before the upload, and step 9 follows it. The answers go in
+`<repo>/docs/youtube/<video>-<lang>.plan.md`: the video file, its format (16:9 long-form, or
+a Short: square or vertical, up to 3 minutes), its language, and what each step decided,
+because step 9 measures the video 48 hours and 28 days later, in a session that has only
+that file.
 
 ## 2. Channel gates and setup (once per channel, re-checked each upload)
 
@@ -69,8 +55,8 @@ query), engagement and quality. Measure what people type before writing a word:
   show people search for when the video is meant to be found in search; a title for the
   Shorts feed or Home is written to make its viewer curious, and both stay true to the
   video.
-- Keep two or three phrases per video. A phrase the video does not answer is dropped:
-  a title that misleads loses viewers and then recommendations.
+- Keep the phrases the video answers. A phrase it does not answer is dropped: a title that
+  misleads loses viewers and then recommendations.
 
 ## 4. Metadata
 
@@ -86,7 +72,7 @@ query), engagement and quality. Measure what people type before writing a word:
 - **Hashtags**: in the title or description; up to three show above the title; over 60
   and all are ignored.
 - **Tags** play a minimal role per YouTube, and in a sample of 48 top results tag count
-  did not track views (a 632k-view Short had none). They cost nothing, so fill 10 to 15:
+  did not track views (a 632k-view Short had none). They cost nothing, so fill them:
   the leaders' shared tags, the searched phrases, and misspellings of the product.
 - **Links**: URLs in Shorts descriptions and Shorts comments are not clickable; in
   long-form descriptions they are clickable only with advanced features. Each link out
@@ -116,7 +102,7 @@ query), engagement and quality. Measure what people type before writing a word:
   would show a foreign-audio video under a native title.
 - A cut with burned-in text or voice in another language is its own upload, with its own
   search words, title written natively (the `blind-translation` and `human-prose`
-  skills), captions, thumbnail text and campaign `ct`. Extra audio tracks on one video
+  skills), captions, thumbnail text and campaign tag. Extra audio tracks on one video
   need advanced features and keep the same picture.
 
 ## 7. Links between formats

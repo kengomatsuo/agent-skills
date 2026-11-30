@@ -49,29 +49,21 @@ For Swift edited outside Xcode, a phantom `No such module 'UIKit'` is a missing 
 build-server config, never a code fault — check the project's own editor setup docs for
 the fix.
 
-Copy this checklist into your reply and tick items off:
+## What to check
 
-```
-- [ ] App running; the screen walked in every state
-- [ ] Shot at every width in the table below, then in dark
-- [ ] Built to a reference: compared side by side at its viewport, differences listed
-- [ ] Every row of the checks table passed (a failure: fix it, return to the walk, shoot again)
-- [ ] Report names what was seen and which state was not looked at, with the reason
-```
+A row that fails is fixed, and the screen is walked and shot again.
 
-## What to check, in this order
-
-| Check | Fails when |
+| Check | Passes when |
 |---|---|
-| Every state | loading, empty, error, one row, many rows, the longest string the data allows |
-| Against its sibling | put the new screen beside the reference `match-the-app` named; unjustified differences are bugs |
-| Copy | every visible string is checked for accuracy and is not over-explained |
+| Every state | each was walked: loading, empty, error, one row, many rows, the longest string the data allows |
+| Against its sibling | beside the reference `match-the-app` named, every difference has a reason; one without is a bug |
+| Copy | every visible string is accurate and not over-explained |
 | Behaviour | states never fail silently, dangerous actions get a confirmation dialog, hover and alpha states are consistent, values come from design tokens |
-| Width | 320, 375, 768, 1024, 1440. Nothing scrolls sideways |
+| Width | at 320, 375, 768, 1024 and 1440 nothing scrolls sideways |
 | Dark | contrast holds, no token defined only inside a media query |
-| Keyboard | tab through it; a focus ring is visible on every stop |
-| Touch rows | any pressable row, chip or radio row has a hit area (the box that takes the tap, padding and `hitSlop` included, not the drawn shape) under 44 pt on iOS, 48 dp on Android or 44 CSS px on a phone browser, or shorter than its sibling controls in the same sheet |
-| Corner gaps | a control stands in a corner of its container and the gaps to both edges are not measured in px from the shot and reported; a shot taken for another question still gets this check, since a review looking at something else passes an uneven corner |
+| Keyboard | tabbing through it shows a focus ring on every stop |
+| Touch rows | every pressable row, chip or radio row has a hit area (the box that takes the tap, padding and `hitSlop` included, not the drawn shape) of at least 44 pt on iOS, 48 dp on Android or 44 CSS px on a phone browser, and is no shorter than its sibling controls in the same sheet |
+| Corner gaps | where a control stands in a corner of its container, the gaps to both edges are measured in px from the shot and reported; a shot taken for another question still gets this check, since a review looking at something else passes an uneven corner |
 
 ## Matching a reference
 

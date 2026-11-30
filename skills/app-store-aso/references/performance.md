@@ -29,6 +29,6 @@ Price history is not in the API (the price schedule shows current and future pri
 
 ## Ratings and codes
 
-- The system review prompt shows at most 3 times in 365 days; ask after a completed task. The summary rating can be reset per storefront with a release; with few ratings, do not. <https://developer.apple.com/app-store/ratings-and-reviews/>
+- The system review prompt (SwiftUI `requestReview`) shows at most 3 times in 365 days; ask after a completed task, not at launch and not from a button. The summary rating can be reset per storefront with a release; with few ratings, do not. <https://developer.apple.com/app-store/ratings-and-reviews/>
 - Promo codes: 100 per version for a paid app's download, valid 4 weeks; people who redeem one cannot rate or review. Offer codes cover in-app purchases only. <https://developer.apple.com/help/app-store-connect/offer-promo-codes/request-and-manage-promo-codes/>
 - A paid app with no ratings converts poorly whatever the keywords do. Ratings come before ads and before keyword work.

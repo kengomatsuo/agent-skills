@@ -11,22 +11,8 @@ user-invocable: true
 > this file, it wins.
 
 **Look before building: find how mature systems solved it and what it cost them, then use,
-copy or build on that evidence.** A project that switched a booking flow onto an
-off-the-shelf scheduling platform kept a `docs/booking-is-<choice>.md` record of what was
-rejected to get there — including its own earlier booking engine, with an exclusion
-constraint stopping two parties holding one slot at once, rate bands, and an anon-callable
-offer RPC. The decision is dated, signed off by whoever owns the product, and says what would change it. That page is the shape this skill produces.
-
-Copy this checklist into your reply and tick items off:
-
-```
-- [ ] 1. Problem named in one sentence, without a solution in it
-- [ ] 2. Mature implementations found; stars and pushed_at verified with gh api
-- [ ] 3. Their hard-won constraints written down (a project bigger than one library: run backend-research)
-- [ ] 4. Choice made: use, copy its design, or build, with the cost named
-- [ ] 5. docs/<thing>-is-<choice>.md written and one headline added to the rules file
-        (no search recorded: Build is not yet a legitimate answer, return to step 2)
-```
+copy or build on that evidence.** The skill produces one page, `docs/<thing>-is-<choice>.md`
+(step 5), that records the choice and what was rejected to get there.
 
 ## 1. Name the problem in one sentence, without your solution in it
 
@@ -38,7 +24,7 @@ a range type". The sentence is what you search with.
 - GitHub, sorted by stars, then **verify the numbers with `gh api repos/<owner>/<name>`**.
   Listicles and comparison sites invent them, sometimes by a factor of a thousand.
 - Check `pushed_at`. A 40k-star project last pushed more than a year ago is a museum piece.
-- Read the project's OWN docs and source, never an SEO comparison page.
+- Read the project's own docs and source, never an SEO comparison page.
 - For an installed dependency, `node_modules/` beats every docs site — the `exports` map
   for the real import path, the `.d.ts` for the typed API, the compiled JS for runtime
   behaviour the docs do not surface.
@@ -57,14 +43,14 @@ up at scale. Write those down even when you decide to build.
 | Choice | When | Cost to name |
 |---|---|---|
 | **Use it** | it is maintained, the licence fits, and the shape it imposes is acceptable | the integration surface, and what happens when it is down |
-| **Copy its design** | it solves it well but drags a stack you will not adopt | the parts you are NOT copying, and why |
+| **Copy its design** | it solves it well but drags a stack you will not adopt | the parts you are not copying, and why |
 | **Build** | your constraint genuinely differs, or the surface is small | what the mature ones do that you are choosing to skip |
 
 "Build" is a legitimate answer. It is only illegitimate when nobody looked.
 
 ## 5. Write the page
 
-`docs/<thing>-is-<choice>.md`, in the shape the opening paragraph describes:
+`docs/<thing>-is-<choice>.md` holds:
 
 - **The decision, the date, who directed it, and what would change this decision.**
 - **What was rejected**, in detail — including your own existing systems. That section is

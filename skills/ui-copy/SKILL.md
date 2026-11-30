@@ -12,7 +12,7 @@ user-invocable: true
 
 Read `ui-patterns` only when the screen has motion, states or tokens in question; the project's own tokens win over it.
 
-**THE APP IS NOT TALKING TO THE DEVELOPER.** Verbose text that explains the build makes
+**The app is not talking to the developer.** Verbose text that explains the build makes
 an app read like a conversation between the agent and the developer. An agent that just built a feature knows why the feature is
 odd, and puts that knowledge on the screen. The user did not ask. Every sentence that
 exists to reassure the builder is deleted before it ships.
@@ -25,7 +25,7 @@ Three skills compose on a UI string, and they do not overlap:
 | the project's design rules | What must the string structurally obey (punctuation, emoji, states never fail silently)? |
 | `human-prose` | How does the sentence sound in its own language? |
 
-Run this one FIRST. Text you delete needs no voice.
+Run this one first. Text you delete needs no voice.
 
 ## A dense working screen shows no sentences
 
@@ -35,7 +35,7 @@ Run this one FIRST. Text you delete needs no voice.
 - ✗ "Bisa juga dari pencarian: ketik retur pak budi di Ctrl K, yang dibaca sebagai Retur Pelanggan PAK BUDI. Atau dari nota yang dibuka, lewat Retur barang." ✓ delete it; the control carries its label and a shortcut shows as a hint on it.
 - ✗ "Difoto Dewi, 24/10/2026 09.12" and "Pak Agus, pemilik, 20/10/2026 08.15" ✓ avatar, name, quiet role, timestamp in its own column.
 
-Layout of the fixed forms: `ui-patterns` references/empty-and-error-states.md ("No sentences on a working screen") and references/layout.md ("Numbers, identifiers and metadata"). The audit lists `sentence-shaped` and `comma-metadata` strings; on a screen that may speak, a `sentence-shaped` hit is a line to reread.
+Layout of the fixed forms: `ui-patterns` references/ai-tells.md ("A sentence that narrates the data or explains the screen") and references/layout.md ("Numbers, identifiers and metadata"). The audit lists `sentence-shaped` and `comma-metadata` strings; on a screen that may speak, a `sentence-shaped` hit is a line to reread.
 
 ## The audit — run it before you claim a screen is done
 
@@ -51,7 +51,7 @@ run it again, and finish when it exits 0 or every remaining hit is a named false
 
 ## The rules, each with the string that paid for it
 
-### 1. A string NAMES A STATE. It never teaches.
+### 1. A string names a state. It never teaches.
 
 An empty state carries what is missing and the one action. The system's own history is
 never on screen.
@@ -63,7 +63,7 @@ never on screen.
 The second sentence is a changelog entry. The user never knew
 there was a time before recipes.
 
-### 2. One sentence. A second sentence must be the WAY OUT of a block.
+### 2. One sentence. A second sentence must be the way out of a block.
 
 The only sentence that earns its place beside the first is the one that says how to
 proceed, or names a consequence the user cannot see.
@@ -73,7 +73,7 @@ proceed, or names a consequence the user cannot see.
 
 (Kept — the block, then the exit.)
 
-### 3. A settings row's label IS the setting. It does not describe its own mechanism.
+### 3. A settings row's label is the setting. It does not describe its own mechanism.
 
 > ✗ `Ask Automatically prompts {{method}} as soon as the lock overlay appears. Turn it
 > off to unlock by tapping the {{method}} button instead.`
@@ -88,14 +88,14 @@ Copy that sells the product belongs on the landing page. A signed-in user alread
 > ✗ `Join the movement. Track your impact, manage your collections, and become part of a
 > global community turning waste into sustainable solutions.`
 
-### 5. An error names WHAT HAPPENED. "Something went wrong" is not an error message.
+### 5. An error names what happened. "Something went wrong" is not an error message.
 
 > ✗ `An unexpected error occurred on this page. You can try reloading or go back to the
 > home screen.`
 > ✓ `The page could not load.` — the Reload and Home buttons are already on screen.
 
 Where the cause is known, name it: `No connection.` `The shift is already
-closed.` Where it is genuinely unknown, say so in four words and show the fingerprint.
+closed.` Where it is genuinely unknown, say so and show the fingerprint.
 
 ### 6. A sentence that explains a control exists is a layout bug.
 

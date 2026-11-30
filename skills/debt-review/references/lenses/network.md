@@ -5,7 +5,7 @@ could. Report; do not edit.
 
 ## Contents
 - Count, never guess
-- What to look for, items 1 to 12 (item 12 is the next page)
+- What to look for, items 1 to 13 (12 is the next page, 13 the cold detail screen)
 
 Read the project's rules first (CLAUDE.md, AGENTS.md, `.claude/rules/`, CONTRIBUTING, the
 data-layer notes). A documented project convention beats every heuristic below: where the
@@ -106,8 +106,7 @@ screen show a stale answer is a behaviour change.
 
 Each finding: `file:line` of every call site, the screen or action, the count now and the
 target, how you counted, the fix, and the behaviour it must keep. If nothing qualifies, say so.
-The coordinator merges the reports, so give each finding once, in these fields, and nothing
-else.
+The coordinator merges the reports, so give each finding once, in these fields.
 
 Counting on a running web build: clear the browser's network log, perform the action (sign
 in, cold reload of a screen), then read requests filtered to the API host; a count that only

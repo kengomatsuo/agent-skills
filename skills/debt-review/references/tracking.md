@@ -35,8 +35,7 @@ the numbered files quote what matters from it.
 
 ## The board
 
-Kanban (看板) is Toyota's card system: work is pulled by whoever has capacity, never pushed,
-and each column caps how much may sit in it at once. `BOARD.md`:
+`BOARD.md`:
 
 ```markdown
 # <job>: board
@@ -67,34 +66,28 @@ Run by the debt-review skill: load it, then `bun <skill>/scripts/board.ts` on th
 ```
 
 **A card changes only through the house `board` skill's script**, never by editing its line:
-`bun ~/.claude/skills/board/scripts/board.ts --board BOARD.md move T4 done --commit abc1234 --check "what ran"`,
-and `add`, `claim`, `note`, `next`, `merge-named` the same way; the `board-guard`
-hook refuses any other write to a `BOARD.md`, because a mark written in place or a hand edit
-leaves a finished card in a column where no count finds it. `scripts/card.ts
-move` still works and calls it. An agent never moves cards; the coordinator does, after the
+`bun ~/.claude/skills/board/scripts/board.ts --board BOARD.md move T4 review --commit abc1234 --check "what ran"`,
+and `add`, `claim`, `note`, `next`, `merge-named` the same way, because a mark written in place or a hand edit
+leaves a finished card in a column where no count finds it. An agent never moves cards; the coordinator does, after the
 work lands.
 
 A project whose rules forbid the agent to commit keeps finished cards in Review with
 `commit: owner`; the owner's commit moves them to Done with its sha.
 
-The house board skill's `## Columns` table is the single definition of the columns. `add --to ready`
-and `move <ID> ready` need `--plan`, `--done-when` and `--verify`; `set <ID> --plan .. --done-when ..
---verify ..` writes them on a card already on the board.
-
-Two card fields are enforced by the script. `blocked by: A, B` means the card cannot be claimed,
-and `next` skips it, until every blocker is in Review or Done. `parent: P` means the parent cannot
-move to Done until all its children are Done, and `status` shows its children as 3/5. Set them with
-`board.ts link <ID> --blocked-by A,B` or `board.ts link <ID> --parent P`.
+The house board skill's `## Columns` table is the single definition of the columns, and its
+SKILL.md holds the commands and the `blocked by` and `parent` fields.
 
 ## Pulling a card
 
 1. `git pull --no-rebase`. Read `BOARD.md`, the Handoff block first.
-2. Take the top card in Ready (or resume your own in Doing). Move it to Doing with your claim,
-   commit only `BOARD.md` with the message `Claim T4`, and push at once. A push that is
-   rejected means someone else moved first: pull, read again, pick again.
+2. Take the top card in Ready (or resume your own in Doing). Move it to Doing with your claim
+   and commit only `BOARD.md` with the message `Claim T4`. Sessions on other clones see the
+   claim only once it is pushed, and a push that is rejected means someone else moved first:
+   pull, read again, pick again.
 3. Work the task as the plan says.
-4. The task's commit carries the code AND the board move to Review (with the check that
-   passed) AND a fresh Handoff block. One commit, so board and code never disagree.
+4. Commit the task's code. Then move the card to Review naming that commit and the check that
+   passed, rewrite the Handoff block, and commit `BOARD.md`: two commits, since a card cannot
+   name a commit that does not exist yet.
 
 A claim older than two hours with no commit after it is stale; another session may take it
 over, writing `taken over from <old claim>` on the card.
@@ -102,7 +95,7 @@ over, writing `taken over from <old claim>` on the card.
 ## Handoff at any moment
 
 A session can end mid-step: usage runs out, the laptop sleeps, context compacts. So the
-Handoff block is rewritten at every commit, never only at the end, and it says enough for a
+Handoff block is rewritten after every task commit, never only at the end, and it says enough for a
 stranger to continue with no transcript:
 
 - what was last committed;

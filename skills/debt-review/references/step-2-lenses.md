@@ -6,7 +6,7 @@ Spawn one read-only subagent per lens in the tier below, with Read, Grep, Glob a
 drops the rules that keep its findings honest, the scope, the report and model paths, the rules files, and
 [conventions.md](conventions.md).
 
-The twelve lens prompts: [Structure](lenses/structure.md), [Duplication](lenses/duplication.md), [Dead code](lenses/dead-code.md), [Types and state](lenses/types-and-state.md), [Slop](lenses/slop.md), [Network](lenses/network.md), [Layout stability](lenses/layout-stability.md), [Data layer](lenses/data-layer.md), [Backend structure](lenses/backend-structure.md), [Model](lenses/model.md), [Product](lenses/product.md), [Bandages](lenses/bandages.md). What each finds is in [lenses.md](lenses.md). Pass each lens the whole text of its prompt file.
+The twelve prompt files are in `lenses/`; what each finds is in [lenses.md](lenses.md).
 
 **Every path runs the core five (structure, duplication, dead code, types and state, slop) and bandages.** The other six
 run only when the scope holds client code, SQL, server handlers or crossing screens, or when the owner asks for the whole app. A lens that runs and finds nothing in scope reports "nothing in scope". A lens that needs the running app or the database

@@ -13,7 +13,8 @@
  *                source / proof / rethink are skipped, so a copy deck's briefs are not scanned as copy.
  *   HTML tags inside a string are removed before scanning.
  *
- * Rules are "ban" (a tell even once) or "cap" (fine once by choice, a tell when it is the default).
+ * Rules are "ban" (rewrite it unless it is the clearest way to say the thing) or "cap" (fine once by
+ * choice, a tell when it is the default).
  * --register kamu lists "Anda" in Indonesian strings, for a product whose brand skill sets kamu.
  * --rules adds a product's own rules (the phrases its rivals print), a JSON array of
  * { id, level, lang, re, flags, why }.
@@ -31,7 +32,7 @@ const SKIP_KEYS = new Set(['example', 'evidence', 'note', 'intent', 'where', 'ab
 const LANG_KEY = /^(id|en|en-GB|en-US|ms|th|vi|zh(-\w+)?|ja|ko)$/
 
 const RULES: Rule[] = [
-  { id: 'em-dash', level: 'ban', lang: 'any', re: /—| – | -- /, why: 'dash as the default pause: use a period, comma or colon' },
+  { id: 'em-dash', level: 'cap', lang: 'any', re: /—| – | -- /, why: 'dash: one where it is the natural mark is ordinary, several in a paragraph are the tell' },
   // Shapes, English
   { id: 'not-x-but-y', level: 'ban', lang: 'en', re: /\b(?:it'?s |this is |is |are )?not (?:just |only |merely |about )?[^.;!?]{1,60}?,? (?:but|it'?s|it is)\b/i, why: 'contrast reveal: state the true thing with its reason' },
   { id: 'not-x-but-y', level: 'ban', lang: 'en', re: /\b(?:rather than|instead of being|isn'?t (?:just )?about)\b/i, why: 'contrast reveal: say what it is' },

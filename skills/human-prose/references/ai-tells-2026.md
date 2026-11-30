@@ -18,7 +18,7 @@ al. (PNAS 2025), Russell et al. (2025), the LAMP corpus (CHI 2025) and house res
 ## How to use this file
 
 A tell is a reason to reread a sentence. Readers react to clusters, so one hit proves nothing and
-four on a page usually means the page was not written for its reader. Fix a hit by rewriting the
+several on a page usually mean the page was not written for its reader. Fix a hit by rewriting the
 sentence from its fact (`editing.md`). Replacing the word with a synonym leaves the shape the
 reader noticed, and Wikipedia's editors say outright that synonyms of a flagged word are not
 themselves overused.

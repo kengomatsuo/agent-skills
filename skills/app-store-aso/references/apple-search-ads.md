@@ -1,6 +1,6 @@
 # Apple Search Ads
 
-Read this when planning, auditing or tuning paid placement in the App Store. Everything here that costs money or changes a live campaign is shown to the owner first, as a table of the change, the budget and the reason, and applied only after a yes. Never paste an API key or token into chat; the owner sets those in the tool.
+Read this when planning, auditing or tuning paid placement in the App Store. Everything here that costs money or changes a live campaign is shown to the owner first, as a table of old value, new value, the budget and the number that justifies it, and applied only after a yes. Never paste an API key or token into chat; the owner sets those in the tool.
 
 ## Contents
 - What sets the channel apart
@@ -113,13 +113,10 @@ Weekly:
 Before raising budget:
 ```
 - [ ] CVR over 30% on the main campaigns
-- [ ] CPI under 3 times the target
 - [ ] Bidding manual and stable
 - [ ] Negative list kept up
 - [ ] Two or more custom product pages tested
 ```
-
-Every budget or bid change goes to the owner first, listed as old value, new value and the number that justifies it.
 
 ## Audit output
 

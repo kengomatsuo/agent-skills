@@ -18,16 +18,16 @@ one product; where the siblings are themselves weak, say so and rethink the kind
 
 ## When nothing in the app is like it — canvas first
 
-If no existing page shares its archetype, OR it needs a mechanic no page has yet (a new
+If no existing page shares its archetype, or it needs a mechanic no page has yet (a new
 flow, gesture, interaction, layout behaviour), there is nothing to read, and a mechanic invented
-directly in code is hard for the owner to compare. Open a canvas first:
+directly in code is hard for the user to compare. Open a canvas first:
 
 1. Open a canvas and draw the mechanic as many ways as are truly different; research how
    shipped products solved it alongside (`design-research`), and show which references
    changed the drawing.
 2. The user picks. Build the chosen direction in code, reading the app's nearest siblings
    for its imports, tokens and state wiring even though the look is new.
-3. **The canvas's SOURCE is the spec, never a screenshot of it.** Read each artboard's
+3. **The canvas's source is the spec, never a screenshot of it.** Read each artboard's
    markup element by element and carry over its structure, element order, labels, column
    headers and concrete values (rail width, row heights, header grid columns, the button
    list and its order). A brief that hands a builder pictures plus prose gets back a
@@ -35,7 +35,7 @@ directly in code is hard for the owner to compare. Open a canvas first:
    and areas collapsed. Screenshots are the final sanity check. Anything
    you deviate from, name it and say which rule or token forced it.
 
-Same archetype AND the same mechanics already exist: skip this and read the code below.
+Same archetype and the same mechanics already exist: skip this and read the code below.
 
 ## Which files
 
@@ -64,12 +64,12 @@ recently added sibling. Read two, not one.
 - The row or section anatomy: which fact is on which line, what is left, what is right.
 - Loading, empty and error, and which component renders each. A new page in an app with
   per-page loading files (Next.js `loading.tsx`) gets its own, mirroring that page's title and
-  sections from the app's skeleton kit; a shared generic fallback is not a skeleton. A list sends one page of rows, never all of
-  them, and a sibling's header keeps its actions in one container.
+  sections from the app's skeleton kit; a shared generic fallback is not a skeleton. A list that can grow sends one page of rows
+  at a time, and a sibling's header keeps its actions in one container.
 - Tokens for every colour, space, radius and duration, so a theme change reaches the screen.
 - Naming: file, component, props, handlers.
 
-Copy the CONTENT decisions, not only the skeleton. Getting the padding right while
+Copy the content decisions, not only the skeleton. Getting the padding right while
 inventing the row's contents still produces a wrong screen.
 
 ## Backend: tables, migrations, jobs, services

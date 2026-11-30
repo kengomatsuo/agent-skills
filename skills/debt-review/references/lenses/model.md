@@ -80,4 +80,4 @@ Each finding: the concepts and every `file:line` or table that holds them, the s
 decision sites listed, what the data or code allows that the product forbids (or the two answers
 that disagree), the proposed model or resolver as a short signature or diagram, and which
 existing code it removes. If nothing qualifies, say so. The coordinator merges the reports, so
-give each finding once, in these fields, and nothing else.
+give each finding once, in these fields.

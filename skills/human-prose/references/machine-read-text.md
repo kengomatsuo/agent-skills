@@ -8,7 +8,7 @@ The rules come from ASD-STE100 (Simplified Technical English), a standard the ae
 
 1. **One word, one thing.** Name an object or action once and reuse the word. "Check", "verify" and "confirm" for the same step read as three steps.
 2. **One instruction per sentence.** "Open the file and read line 3, then compare it" becomes three sentences.
-3. **Length.** At most 20 words for an instruction, 25 for a description, 6 sentences for a paragraph with one topic.
+3. **Length.** Short sentences and short paragraphs. STE's own marks are 20 words for an instruction, 25 for a description and 6 sentences for a paragraph with one topic: a sentence past them is one to reread, and it stays whole when splitting it would drop its condition or its reason.
 4. **Verb, not nominalisation.** "Inspect the filter", not "perform an inspection of the filter".
 5. **No phrasal verbs.** "Remove", not "take off". "Start", not "spin up". The parts do not predict the meaning, and parsers misread them.
 6. **Simple tenses.** Simple present, past and future, imperative, infinitive. Exception: keep a compound form when it carries information, such as "has completed" (still true now) or "may have failed" (a hedge).
@@ -21,7 +21,7 @@ The rules come from ASD-STE100 (Simplified Technical English), a standard the ae
 
 ## Two limits on the rewrite
 
-- **Keep the hedge.** "May have failed" stays "may have failed". A shorter sentence that turns a suspicion into a fact has changed the claim, and the length cap tempts exactly that. When the tense rule and the hedge conflict, the hedge wins.
+- **Keep the hedge.** "May have failed" stays "may have failed". A shorter sentence that turns a suspicion into a fact has changed the claim, and shortening tempts exactly that. When the tense rule and the hedge conflict, the hedge wins.
 - **Add no fact.** Do not supply a cause, a frequency or a mechanism the source left out. A step you add because the original implied it gets flagged to the caller, never passed off as a rewrite.
 
 If the text already complies, return it unchanged. If it has nothing to say, say that instead of polishing it.

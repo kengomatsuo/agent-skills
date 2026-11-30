@@ -20,7 +20,7 @@ Copyhackers, and 19 small SaaS and restaurant-software landing pages fetched the
 Collect the reader's words. Design Academy wrote its landing page from sign-up answers to "what is
 your biggest frustration with design?", and Copyhackers rewrote Dressipi's headline from words
 prospects used in forums. For a restaurant product, that means what owners and staff say at the
-till, in WhatsApp groups, in support chats and in reviews. Write down five to ten of their phrases
+till, in WhatsApp groups, in support chats and in reviews. Have their phrases in hand
 before writing a line, and decide how much the visitor already knows: someone who searched "aplikasi
 kasir restoran" knows the category, while someone who clicked an ad may not know they have the
 problem (Schwartz's awareness levels, via Copyhackers).

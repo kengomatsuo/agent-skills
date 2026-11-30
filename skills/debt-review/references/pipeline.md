@@ -18,18 +18,11 @@
 
 The job folder, the board and the handoff are in [tracking.md](tracking.md). Each stage
 writes one numbered file there and pushes it, so the next stage, a reviewer, or another
-session after a hard stop picks up from the repo. Anything over 100 lines goes to a file,
-never into chat; chat gets the path and the decision needed.
+session after a hard stop picks up from the repo.
 
 ## Stage 0: pick the path
 
-| Path | When | Stages |
-|---|---|---|
-| A, answer | a question about the code's health | 1 and 2, then report |
-| B, small fix | one file or one finding, effort S, no interface changes | 1, 2, 7, 8 |
-| C, full | anything touching an interface, several files, a hotspot split, or effort M/L | all, with the three picks |
-
-Say the path in one line. The owner may move it up; it never moves down mid-job.
+The paths, and the rule for the three picks, are in [steps-0-1.md](steps-0-1.md).
 
 **Read the owner's requirement sources before any lens.** The repo's plans say what was
 decided; the owner's own notes (Apple Notes per department, an analysis sheet, a client
@@ -61,7 +54,7 @@ The lenses run against the scope ([step-2-lenses.md](step-2-lenses.md)). Verifie
 
 ## Stage 3: spec
 
-`03-spec.md` (template below): the problem in the owner's words, the outcome, the behaviour
+`03-spec.md` (template below): the problem in plain words, the outcome, the behaviour
 that must not change, the invariants, what is out of scope, and how the result will be
 checked. Self-review it for placeholders, contradictions and anything two readers could take
 two ways.
@@ -73,13 +66,11 @@ what it should do). Through the public interface, on real inputs taken from the 
 callers, fixtures or the database. A bug it reveals goes on the board as its own card; the
 test keeps asserting the current behaviour until that card is done.
 
-**The session picks the spec, the design and the plan on the rule "least future debt, never rewrite size", records each pick and its reason in the Handoff, and says it in plain words in chat; it asks only where the change alters what users see or a public contract.**
-
 ## Stage 4: design it twice
 
-**Research first.** Run `prior-art` (and `backend-research` or `code-to-copy` when the answer is code) on the feature the job touches, and save the sources outside the repo. Start `04-target.md` with `## Prior art`: the folder path, a table of project | how it shapes the thing | file, what we take, what we reject and why. A job nothing else has shipped says `## Prior art` then `none found:` and the searches run. `scripts/board.ts` fails without the heading.
+**Research first.** Run `prior-art` (and `backend-research` or `code-to-copy` when the answer is code) on the feature the job touches, and save the sources outside the repo. Start `04-target.md` with `## Prior art`: the folder path, a table of project | how it shapes the thing | file, what we take, what we reject and why. A job nothing else has shipped says `## Prior art` then `none found:` and the searches run. `scripts/board.ts` fails without the heading, since a design drawn from the codebase alone repeats the codebase's own shapes.
 
-Draw the target at least two ways, ideally three, each under a different pull: smallest
+Draw the target at least two ways, each under a different pull: smallest
 interface; easiest for the most common caller; the shape the codebase already uses elsewhere; the shape the mature projects in `## Prior art` use.
 Spawn one subagent per design, each on Fable at high effort, allowed to write plan files and nothing else. Each design gives:
 
@@ -93,7 +84,7 @@ Compare the designs in a table: interface size, what moves, what callers change,
 the deletion test to every new module, and drop any seam with only one implementation.
 `04-target.md` holds all designs, the comparison and a recommendation.
 
-**The session picks a design, by the same rule.**
+**The session picks a design by future debt, never by rewrite size**: the shape that leaves the fewest places a rule can drift and the least for the next feature to know. Backfills and migration count are handled by characterisation tests and staging, not by choosing the smaller shape.
 
 ## Stage 5: plan
 
@@ -109,8 +100,6 @@ scoped checks, a look at the diagrams) every two or three tasks.
 For a huge file use branch by abstraction: put the new module's interface in front, move the
 callers to it, move the body behind it, delete the old copy. The build stays green at every
 step. For a wide rename, expand then contract: add the new name, move callers, remove the old.
-
-**The session picks the plan, by the same rule.**
 
 ## Stage 6: draft
 
@@ -129,7 +118,9 @@ Task by task, in plan order:
    plan, return to stage 5 for that branch of the graph.
 
 The board tracks every task (tracking.md). Where reality forces a change to the plan, write a
-`Ruling:` line under the task in `05-plan.md` in the same commit.
+`Ruling:` line under the task in `05-plan.md` in the same commit. Delete the old shape once
+nothing reaches it. A change that reaches the whole repo is done whole, by codemod, in its own
+commit. Use the project's `refactor` skill where it has one.
 
 ## Stage 8: verify and record
 
@@ -151,6 +142,8 @@ the numbers beside stage 1's. Then make the target permanent:
 - the architecture decision in the project's docs (the one-line rule where the project keeps
   rules, the account in its docs), so the next plan starts from it.
 
+Never report a quality score.
+
 ## Diagram rules
 
 - Mermaid in fenced `mermaid` blocks; GitHub renders them in Markdown files, issues and PRs.
@@ -169,7 +162,7 @@ the numbers beside stage 1's. Then make the target permanent:
 Path: C. Commit: <sha>.
 
 ## Problem
-<the owner's words, then one paragraph of what the measurements show>
+<the problem in plain words, then one paragraph of what the measurements show>
 
 ## Outcome
 <what is true when this is done, checkable>
@@ -210,7 +203,7 @@ flowchart BT
 - Contexts: <each context it opens in, or n/a: why> (design-questions.md §1)
 - Neighbours: <exits, other routes, ownership, replay, partial failure, lock order, time, old client; each a check or n/a: why> (§2)
 - Doors: <every path that reads or writes the fact this card touches (live, after the fact, offline, another app, a job), the one function they all call, and the case table that runs them all on the same inputs, boundaries included; or one door: why> (a second copy of a rule is how a door drifts)
-- Done when: <at most three checks>
+- Done when: <the checks that prove it>
 - Verify: `<command>` → <expected>
 - Revert if: <what red means>
 - Commit: <message>

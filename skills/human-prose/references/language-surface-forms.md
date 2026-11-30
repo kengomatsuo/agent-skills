@@ -27,7 +27,7 @@ English. So:
 ## Dashes by language
 
 - **English:** the em dash is ordinary punctuation; several spaced dashes in one paragraph is the
-  tell (SKILL.md).
+  tell (`ai-tells-2026.md`, Rhythm and punctuation).
 - **Japanese:** use 、 and 。; avoid ― as a connector.
 - **Chinese:** the 破折号 (——) is standard punctuation (GB/T 15834-2011). The tell is density:
   破折号, 冒号, 分号, 括号 and 引号 arriving far more often than a Chinese writer uses them. Cut the
@@ -78,14 +78,15 @@ language entirely. This barely shows in English and is glaring elsewhere.
 ## Deriving the forms for a language not covered
 
 Six languages are spelled out in this skill. Products often ship in far more. For any
-language not listed, spend a few minutes deriving its forms before writing, and add them
-here if the language recurs.
+language not listed, derive its forms before writing, and add them here if the language
+recurs.
 
 1. **Find what its readers call the translation accent.** Search the language's own web
    for the equivalent of 翻译腔 / 번역투 / "AI 味" / "ciri tulisan AI". Native speakers
    have almost always already named the problem, with examples.
 2. **Ask how the language does the antithesis.** Every language has a "not X but Y"
-   frame. Find it, then avoid it.
+   frame. Find it, and treat it as SKILL.md treats a repeated shape: one stays where it is the
+   clearest way to say the thing.
 3. **Ask which joints the language marks.** Some mark relations with connectors, some
    with verb endings, some with order alone. AI text over-marks in every one of them.
 4. **Ask whether the language has grammatical politeness or register levels.** If it

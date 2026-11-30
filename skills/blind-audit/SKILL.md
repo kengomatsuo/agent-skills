@@ -19,18 +19,6 @@ A blind suite finds what a green suite cannot: a tax posted as revenue instead o
 liability, a package a guest can buy for the price of a tea, a key any stranger can read,
 in a codebase where every existing test passes.
 
-Copy this checklist into your reply and tick items off:
-
-```
-- [ ] 1. Promise written verbatim as the file header, taken from the user's words
-- [ ] 2. Every clause has a case: happy path, named boundary, what the actor may write, the other tenant
-- [ ] 3. Every assertion reads the stored value back
-- [ ] 4. Every assertion names a figure (one that cannot fail: rewrite it)
-- [ ] 5. Every failing assertion is marked [RED] and left red
-- [ ] 6. Report written before any fix; one fix per finding; suite re-run
-        (a RED neither green nor re-marked with a reason: return to step 5)
-```
-
 ## 1. Write the promise first, in the user's words
 
 Open the file with it, verbatim, as the header comment:
@@ -95,5 +83,4 @@ Numbers, always. `test db: 263 files, 6482 tests, PASS`. Then the findings, most
 first, each with what it cost in the real data: how many tenants, how much money. A
 finding without its magnitude cannot be prioritised.
 
-Related: run `blast-radius` before you fix any finding, and turn each finding that
-deserves one into a permanent guard so it cannot recur silently.
+Related: `blast-radius` before a fix that changes anything shared.

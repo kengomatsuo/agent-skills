@@ -11,7 +11,6 @@ Read this after the six questions in `SKILL.md`, when the change removes or repl
 - The four steps
 - Three ways to run old and new together
 - Code nobody owns
-- Excuses that come up
 - Done when
 
 ## Decide first
@@ -65,18 +64,7 @@ export function getTask(id: number): OldTask {
 
 ## Code nobody owns
 
-Code with live callers and no one maintaining it: no change in six months, failing tests left failing, a dependency with a known vulnerability, docs that name systems that are gone. It gets one of two outcomes, an owner and upkeep, or a removal through the four steps. It never stays as it is.
-
-## Excuses that come up
-
-| Excuse | Answer |
-|---|---|
-| "It still works" | Unmaintained code gathers vulnerabilities and slows every change near it |
-| "Someone might need it" | The commit history keeps it; rebuilding is cheaper than carrying it |
-| "The move costs too much" | Compare with two or three years of upkeep for both paths |
-| "Users will move on their own" | They do not; the remover moves them |
-| "We can keep both" | Two paths double the tests, the docs and the bugs |
-| "It is a one-line rename" | Old and new code run together during a deploy; see question 3 and `schema-change` |
+Code with live callers and no one maintaining it: failing tests left failing, a dependency with a known vulnerability, docs that name systems that are gone. It gets one of two outcomes, an owner and upkeep, or a removal through the four steps. It never stays as it is.
 
 ## Done when
 

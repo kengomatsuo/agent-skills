@@ -15,24 +15,13 @@ gathers the evidence for the second and third answers: how the mature products s
 same data, and what broke for them. When the question is "should we adopt X", run
 `prior-art` and hand its step 3 to the agents below.
 
-## Research first: no migration is written until the research is in
+## Research first
 
 No migration is written until the research is in and the README exists, because a schema
 with data in it is costly to change; sketch tables and states freely meanwhile and redraw
 them against what the research finds. Count the agents launched against the completion notices.
 
 Dependencies: `gh` (`brew install gh`, then `gh auth login`), `curl`, `bun`.
-
-Copy this checklist into your reply and tick items off as they pass:
-
-```
-- [ ] 1. Brief written without a solution in it; every agent gets the same one
-- [ ] 2. Agents launched: N. Completion notices received: N (numbers must match)
-- [ ] 2. Each agent's check-notes.ts exited 0 before it reported
-- [ ] 3. check-notes.ts on the whole folder exits 0 (non-zero: send the owning agent back to step 2)
-- [ ] 3. Every number in the README re-read from the saved source; README.md written
-- [ ] 4. Schema started from the saved code, fresh parts named; design shown as a table, diagram or API shape; yes received
-```
 
 ## 1. Brief (one paragraph, you write it)
 
@@ -74,8 +63,7 @@ Primary sources only: the project's own repo and docs, never a comparison blog. 
 project is alive with `gh api repos/<owner>/<repo> --jq
 '{stars:.stargazers_count,pushed:.pushed_at,archived:.archived}'` before learning from it.
 A gated or paywalled source is written down as gated. JS-rendered docs are opened in a
-real browser session such as Claude in Chrome, never guessed. In a repo that forbids
-agents from running heavy checks, say so in the brief.
+real browser session such as Claude in Chrome, never guessed.
 
 The folder sits outside the repo for the same reason as in `design-research`: one
 project's research serves the next.
@@ -116,6 +104,6 @@ Design any API, RPC, webhook or module interface with [references/interface-desi
 
 Choosing a pattern (feed fan-out, Bloom filter, shared sessions, monolith or services, idempotency keys, CQRS, server-sent events)? [references/system-design-patterns.md](references/system-design-patterns.md) gives the rule, the deciding check and the primary source for each.
 
-Present the design as a table, status diagram or API shape, never paragraphs. This is new
+Present the design as a table, status diagram or API shape. This is new
 work, so propose it and wait for yes. When the research ends in a use, copy or build decision, record it in
 `docs/<thing>-is-<choice>.md` as `prior-art` describes.

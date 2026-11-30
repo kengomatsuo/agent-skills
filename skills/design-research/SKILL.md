@@ -74,7 +74,7 @@ built on it.
 
 The checks, all detailed in [references/mock.md](references/mock.md):
 
-- Each direction's page says what it learned from which saved reference, or says it is original; two directions that share a structure are one direction.
+- Each direction's page says what it learned from which saved reference, or says it is original.
 - After every build round, shoot each page in every direction and open the `review-grid.ts` sheets; two columns with the same structure send one of them back to be rebuilt on a different structure.
 - `check-siblings.ts <url>...` passes on every mock route (`--selftest` fails first).
 - Mock data carries the screen's worst case: the most items the live screen allows in one place, and each direction is judged on it.

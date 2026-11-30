@@ -39,11 +39,11 @@ const problems: string[] = [];
 // a card written in another shape, such as "- [ ] W1", is counted by nobody
 const stray = readFileSync(file, "utf8").split("\n").filter((l) => /^- \[[ x]\] \w+\d/.test(l)).length;
 if (stray) problems.push(`${stray} card(s) written as "- [ ] ID"; write "- **ID** ..." under ## Backlog/Ready/Doing/Review/Done`);
-/* A CARD MOVES WITH card.ts, NEVER BY AN INLINE MARK: " · done" written in place leaves a
+/* A CARD MOVES WITH THE BOARD SCRIPT, NEVER BY AN INLINE MARK: " · done" written in place leaves a
    done card in Backlog, where every count of the board disagrees */
 for (const card of cards)
   if (card.column !== "done" && /\s·\sdone\b/.test(card.line))
-    problems.push(`${card.id} says done but sits in ${card.column}: run bun card.ts move <BOARD.md> ${card.id} done --commit <sha>`);
+    problems.push(`${card.id} says done but sits in ${card.column}: move it with the house board script: bun ~/.claude/skills/board/scripts/board.ts --board <BOARD.md> move ${card.id} <column> --commit <sha>`);
 const commitExists = (sha: string) => Bun.spawnSync(["git", "cat-file", "-e", `${sha}^{commit}`]).exitCode === 0;
 for (const card of cards) {
   // a project whose rules forbid agent commits marks the card "commit: owner"

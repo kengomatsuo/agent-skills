@@ -2,7 +2,7 @@
 
 Adapted from addyosmani/agent-skills `code-simplification` at aeac41d, MIT, Copyright (c) 2025 Addy Osmani.
 
-The commit rules, the whole-repo rule and the checklist are in [SKILL.md](../SKILL.md). This file
+The commit rules and the whole-repo rule are in [SKILL.md](../SKILL.md). This file
 holds the judgment for one function or one small area: what to look for, what to leave alone,
 and where a simplification goes wrong. Measured thresholds (size, nesting, parameter count)
 and the comment convention belong to `debt-review`: see
@@ -206,7 +206,7 @@ string files; only identifiers are English.
 | "The author must have had a reason" | Check `git blame`. Often the reason is gone. |
 | "I will refactor while I add the feature" | Two commits, refactor first. |
 
-Stop and reconsider when any of these appears:
+Undo the step and look again when any of these appears:
 
 - A test needed editing to pass.
 - The "simpler" code is longer and harder to follow.

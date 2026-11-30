@@ -32,7 +32,7 @@ first.
 | marks a section of a long file | split the file |
 
 What may stay inline: one short line giving a reason the code cannot show (a browser bug, a
-law, an ordering constraint), seven words or so. Commented-out code never stays.
+law, an ordering constraint). Commented-out code never stays.
 
 ## The five units
 
@@ -40,13 +40,18 @@ In a client-and-server app built on the house stack, every unit a debt job touch
 
 ## Size and shape
 
-| Measure | Limit |
-|---|---|
-| Function | 50 lines; over it, name the two jobs and split |
-| File | 200 to 400 lines typical; 800 needs a stated reason (data, generated and test files are exempt) |
-| Nesting | 4 levels; use early returns |
-| Parameters | 4; then an options object |
-| Cyclomatic complexity | 20 (ESLint default); cognitive 15 (SonarJS default) |
+Defaults, overridden by the project's lint config; `measure.ts` uses these. A threshold opens a
+question; the finding is the answer to it.
+
+| Measure | Flag above | Then | Source |
+|---|---|---|---|
+| Function length | 50 lines | name the two jobs and split | ESLint `max-lines-per-function` default; Everything Claude Code |
+| File length | 800 lines without a stated reason; 200 to 400 is typical | data, generated and test files are exempt | Everything Claude Code |
+| Cyclomatic complexity | 20 | | ESLint `complexity` default |
+| Cognitive complexity | 15 | | `sonarjs/cognitive-complexity` default |
+| Nesting depth | 4 | use early returns | ESLint `max-depth` default |
+| Parameters | 4 | an options object | ESLint `max-params` defaults to 3; 4 leaves room for an options object |
+| Clone | 50 tokens and 5 lines | | jscpd `--min-tokens` / `--min-lines` |
 
 One concept per file. One reason to change per module.
 

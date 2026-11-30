@@ -43,10 +43,3 @@ The creator lists the pieces that recur in system design. Where one touches a ho
 | CQRS | Reads and writes need different scaling or shapes. Microsoft's page warns of added complexity and eventual consistency and says it does not fit simple CRUD domains | learn.microsoft.com/en-us/azure/architecture/patterns/cqrs |
 | Server-sent events instead of polling | One-way server push over plain HTTP with automatic reconnect. Over HTTP/1.1 a browser allows 6 connections per domain, shared across tabs; HTTP/2 negotiates about 100 streams | developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events |
 | Cache | Protects the store from read load and holds objects that are costly to build. Twitter reports cache is about 3% of its footprint | blog.x.com/en/engineering/the-infrastructure-behind-twitter-scale |
-
-Caching, indexing, async writes, sharding, workflow engines and self-healing are named in the reel without a rule or number, so nothing more is recorded for them.
-
-## Not taken
-
-- The "$12 server challenge" (an assembly entry at 171,000 concurrent users on a 1 vCPU box) is a contest result with no rule a house project can apply ([reel](https://www.instagram.com/reel/De0L0-wN7P8/)).
-- "Write the code in Rust because the compiler checks AI output" is an opinion about language choice; the house stacks are fixed by their own rules ([reel](https://www.instagram.com/reel/DeUm6wQM_DD/)).

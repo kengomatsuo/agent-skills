@@ -22,7 +22,7 @@ Apply this to prose. Code, config, data and quoted material stay as they are.
 Write toward the target. A list of banned words only moves the writer to the next stock word,
 and Wikipedia's editors note that a flagged word's synonyms are not flagged at all.
 
-1. **Start from the reader's question.** Before a sentence exists, write down who reads this and
+1. **Start from the reader's question.** Before a sentence exists, know who reads this and
    what they came to find out. A restaurant owner on a pricing page wants the price and what it
    includes. Answer that first.
 2. **Collect the facts only this writer has.** A price, a count, a name, a day, a screen, a
@@ -92,15 +92,14 @@ its rule: "not X but Y" and "rather than", three-item lists, negation lists, par
 "serves as", inflation words, label colons, uplift endings, "and more", and in Indonesian the
 English clause order ("yang mana", "di mana" as a relative, "melakukan pembayaran"). For a product
 whose brand skill sets kamu, `--register kamu` also lists "Anda"; `--rules <file.json>` adds a
-product's own rules, such as the phrases its rivals print. Then apply the swap test against the
-rivals' saved pages.
+product's own rules, such as the phrases its rivals print. Then put each line to the swap test
+(final check, step 3) against the rivals' pages.
 
 Headlines, subheads, feature lines and buttons follow
 [references/marketing-copy.md](references/marketing-copy.md). A line passes when only this
 product could say it and its reader would repeat it; on a page that sells to a searcher that is
 usually the job in their words with a checkable fact, and a hook, script or brand line may get
-there another way. Copyhackers moved a
-button from "Sign up now" to "Show me outfits I'll love" and clicks rose 124%.
+there another way.
 
 ## Other text
 
@@ -121,14 +120,14 @@ you changed.
    cut the paragraph.
 2. Underline every number, name, price, time and quoted customer phrase. A page or section with
    none is generic: add the fact or ask for it.
-3. For each claim, ask whether a competitor's page could print it word for word. If so, replace
-   it with what only this product does or costs.
+3. The swap test: for each claim, ask whether a competitor's page could print it word for word.
+   If so, replace it with what only this product does or costs.
 4. Count sentence lengths in one paragraph. If they all sit between 8 and 20 words, or several
    short ones in a row are doing drama, rejoin or split by meaning.
 5. Scan for the shapes in "What gives text away": "not … but", "rather than", label colons, lists
    of three, fragment openers, participle tails, "serves as". Keep one where it is the clearest way
    to say the thing, and rewrite the rest.
-6. Scan for the current era words. More than two on a page means the page was written on autopilot:
+6. Scan for the current era words. Several on a page mean the page was written on autopilot:
    rewrite those sentences from their facts, without reaching for a synonym.
 7. Delete the last paragraph and see whether anything is lost. Then do the same for the last line.
 8. Read the whole thing aloud as if to the reader. Rewrite any sentence you would not say.

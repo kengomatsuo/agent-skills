@@ -12,7 +12,7 @@ Read this when asked for a health check of a live listing or why an app does not
 
 ## Inputs
 
-Ask for the app id, the storefront (default US) and the platform. Pull the live listing yourself (name, subtitle, screenshots, ratings, description) and run `rank.py` for the app's current ranks and the competitors' listings. A listing the owner pastes is a fallback. Apple-only checks below are marked iOS.
+The audit needs the app id, the storefronts the app sells in and the platform. Pull the live listing yourself (name, subtitle, screenshots, ratings, description) and run `rank.py` for the app's current ranks and the competitors' listings. A listing the owner pastes is a fallback. Apple-only checks below are marked iOS.
 
 ## Scoring
 
@@ -38,10 +38,10 @@ The source's checks that conflict with the main skill lose to it: the keyword fi
 ## Report
 
 - The score card: overall score and the ten factor scores.
-- Quick wins: three to five changes doable today.
-- This week: three to five changes with more work.
-- This month: three to five strategic changes.
-- A comparison table against the top three competitors on the same factors.
+- Quick wins: the changes doable today.
+- This week: the changes with more work.
+- This month: the strategic changes.
+- A comparison table against the leading competitors on the same factors.
 
 Name changes, rating prompts and custom product pages are the owner's decisions: list them as proposals with the evidence.
 

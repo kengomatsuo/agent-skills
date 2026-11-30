@@ -9,7 +9,7 @@ A documented project convention beats every heuristic below.
 plan or note that added it. A feature built ahead of its launch, or opt-in and off by default,
 is dormant by design: report it as "dormant by design" with the reason, never as dead code,
 and never recommend deleting it. Whether to keep it is the owner's call about the roadmap;
-ask without a recommendation to retire. (Example: a saved-hours feature built for a product that has not launched, off on every table, was ranked as dead and recommended for deletion.)
+ask without a recommendation to retire.
 
 **A tool's "unused" is a lead, never a verdict.** Before a finding says something is dead,
 search the whole repository for its name as a STRING too: route tables, RPC and database
@@ -36,5 +36,5 @@ Look for:
    real defect (report it as one) or it is noise (delete it).
 
 Each finding: `file:line`, what is dead or stale, the searches you ran to prove it (the exact
-patterns), and the deletion. If nothing qualifies, say so. The coordinator merges five
-reports, so give each finding once, in these fields, and nothing else.
+patterns), and the deletion. If nothing qualifies, say so. The coordinator merges the
+reports, so give each finding once, in these fields.

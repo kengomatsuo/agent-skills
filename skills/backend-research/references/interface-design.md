@@ -22,7 +22,7 @@ An interface is any surface where one piece of code talks to another: an RPC, an
 | Point | Ruled by |
 |---|---|
 | RPC signatures, `default null` on omitted parameters, `SECURITY DEFINER` checks, sensitive transitions through RPCs | `supabase-conventions`, RPC & PostgREST and Auth & RLS |
-| Money as integer minor units, server-derived amounts, snapshots, ledger entries | `supabase-conventions`, Data integrity, and `lessons-money-ledger` |
+| Money as integer minor units, server-derived amounts, snapshots, ledger entries | `lessons-money-ledger`; the column type is `supabase-conventions`, Data integrity |
 | A retried write returns the first result; the same key with other parameters is an error; a key is minted once per act | `lessons-money-ledger`, and `supabase-conventions`, Writes are idempotent |
 | Primary-key minting (client UUIDv7 or database-only) | `supabase-conventions`, one policy per project |
 | What a change breaks, including clients on last week's bundle | `blast-radius` |
@@ -35,7 +35,7 @@ An interface is any surface where one piece of code talks to another: an RPC, an
 
 **Contract first.** Write the types and the one-line behaviour of each call before the body: input, output, the errors it can return, whether a retry is safe. For an RPC that is the signature and a comment above `create function`. For a Worker route it is the input and output types in a shared package. The contract in the migration or the types file is the documentation; a prose spec drifts.
 
-**Add, never modify.** A new optional field, a new optional parameter with a default, a new enum value that old clients can ignore. Never change a field's type, remove a field or reuse a name for a different meaning. When a shape truly must change, add the new one beside the old, move the clients, then remove the old through `blast-radius`'s `references/deprecation-and-migration.md`.
+**Add; do not change in place.** A new optional field, a new optional parameter with a default, a new enum value that old clients can ignore. A field's type, its presence and its meaning stay as running clients know them. When a shape truly must change, add the new one beside the old, move the clients, then remove the old through `blast-radius`'s `references/deprecation-and-migration.md`.
 
 **One version at a time.** Avoid asking a consumer to pick between `v1` and `v2` of the same call. Two versions double the maintenance and split the bug fixes. Extend the one that exists. A parallel version is the last resort, and it needs a written removal date.
 
@@ -53,7 +53,7 @@ Pick one error shape per surface and use it on every route of that surface. Mixe
 Validate where outside input enters, once, and let the types carry it inward.
 
 - In this stack the database is a boundary. A client can call PostgREST and RPCs directly, so a TypeScript check in the app protects nobody. The RPC or table constraint (CHECK, NOT NULL, foreign key, RLS) is the real validation, and the client check is a courtesy.
-- Identity, org scope and money come from the session and the server, never from the payload (`supabase-conventions`, Auth & RLS and Data integrity). A client figure is an assertion to compare, never the amount charged.
+- Identity, org scope and money come from the session and the server, never from the payload (`supabase-conventions`, Auth & RLS; `lessons-money-ledger`). A client figure is an assertion to compare, never the amount charged.
 - Everything from a third party is untrusted: webhooks, gateway responses, an AI model's output. Parse the shape with a schema and verify the signature first. A check keyed by a missing secret fails closed (`lessons-money-ledger`).
 - Parse environment variables once at startup and fail the boot when one is missing.
 - Skip repeat validation between internal functions that share a type, and on rows your own writer just produced. A test that pins the shape the real writer emits covers that trust.
@@ -110,7 +110,7 @@ Never let the second caller through because the first looks stuck.
 - Postgres and PostgREST return `snake_case`. A client maps at one place near the generated types; it does not rename fields by hand in each screen. Addy's camelCase JSON rule does not override this.
 - Action RPCs are verbs (`close_bill`, `refund_payment`) because they are actions. The "no verbs in URLs" rule applies to resource routes on a Worker, where plural nouns and the HTTP method name the operation.
 - Booleans read as a state: `is_`, `has_`, `can_`. Match the project's existing status spelling and let the Postgres enum be the source.
-- Dates cross JSON as ISO strings, never as `Date`. Day boundaries are venue-local (`supabase-conventions`, Data integrity).
+- Dates cross JSON as ISO strings, never as `Date`. Day boundaries pass through one zone helper (`lessons-money-ledger`).
 
 ## TypeScript contracts
 

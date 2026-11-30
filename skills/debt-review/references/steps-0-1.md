@@ -25,33 +25,30 @@ flowchart LR
 
 Say the path in one line at the start. The owner may raise it; it never drops mid-job. Every
 stage writes one numbered file into the job folder ([pipeline.md](pipeline.md)
-holds the spec and plan templates). Anything over 100 lines goes to a file, and its point goes into chat in plain words, because the owner reads only the chat.
+holds stages 3 to 8 and the spec and plan templates). Anything over 100 lines goes to a file, and its point goes into chat in plain words, because the owner reads only the chat.
 
 **THE REPO IS THE ONLY MEMORY EVERY SESSION SHARES.** Findings, plan and a kanban board
 (`BOARD.md`) live in the job folder, committed and pushed, so any session on any account can
-pick the job up at any moment. Every task commit carries the code, the card's move and a fresh
-Handoff block together. Picking up: `git pull`, then
+pick the job up at any moment. Every task leaves its code in one commit and, right after it, the card's move and a fresh
+Handoff block naming that commit. Picking up: `git pull`, then
 `bun ${CLAUDE_SKILL_DIR}/scripts/board.ts <job>/BOARD.md` (the job checks), then pull the next
-card. Every card change is one call to the house **board** skill's script (`set --plan --done-when --verify --move ready --claim`; `move review --commit --note`), never a hand edit; its hook refuses one.
+card. Every card change is one call to the house **board** skill's script (`set --plan --done-when --verify --move ready --claim`; `move review --commit --note`), never a hand edit.
 [tracking.md](tracking.md) has the board, the claim rule and the
 handoff block.
 
-**The progress bar follows the board.** Give the project `claude-house-rules/scripts/progress.sh`;
-the progress bar reads its last line.
-
-Copy this checklist into your reply and tick items off:
+The stages, and what each leaves:
 
 ```
-- [ ] 0. git pull; existing BOARD.md read if any; path said; project rules read; the owner's requirement sources found and read (notes, department analyses, client briefs)
-- [ ] 0b. inventory.ts run; every row of 00-inventory.md walked: verdict, prior art, findings (board.ts fails on a blank row)
-- [ ] 1. measure.ts and model.ts run once; 01-current.md with diagrams
-- [ ] 2. Lenses run for the scope; line pass if asked; findings verified; 02-findings.md ranked; BOARD.md backlog (findings stay unplanned); pushed (A stops)
-- [ ] 3. 03-spec.md written and self-reviewed              → the session picks, reason in the Handoff
-- [ ] 4. Prior art researched and saved; 04-target.md opens with `## Prior art`, then 2-3 designs, wireframe, comparison  → the session picks one
-- [ ] 5. 05-plan.md: Mikado graph, tasks, each with Done when and Verify  → the session picks; each task then moves to Ready with `--plan --done-when --verify`
-- [ ] 6. Draft committed: new interfaces compile, behaviour unchanged
-- [ ] 7. Pull a card, claim, push; one commit per task with board + handoff; green (red: revert, return to 5)
-- [ ] 8. Re-measured, re-modelled, baseline ratchet + guard rule added, decision recorded
+0. git pull; existing BOARD.md read if any; path said; project rules read; the owner's requirement sources found and read (notes, department analyses, client briefs)
+0b. inventory.ts run; every row of 00-inventory.md walked: verdict, prior art, findings (board.ts fails on a blank row)
+1. measure.ts and model.ts run once; 01-current.md with diagrams
+2. Lenses run for the scope; line pass if asked; findings verified; 02-findings.md ranked; BOARD.md backlog (findings stay unplanned); pushed (A stops)
+3. 03-spec.md written and self-reviewed              → the session picks, reason in the Handoff
+4. Prior art researched and saved; 04-target.md opens with `## Prior art`, then at least two designs, wireframe, comparison  → the session picks one
+5. 05-plan.md: Mikado graph, tasks, each with Done when and Verify  → the session picks; each task then moves to Ready with `--plan --done-when --verify`
+6. Draft committed: new interfaces compile, behaviour unchanged
+7. Pull a card and claim it; one commit per task, then the board move and handoff that name it; green (red: revert, return to 5)
+8. Re-measured, re-modelled, baseline ratchet + guard rule added, decision recorded
 ```
 
 The session picks the spec, the design and the plan on the rule "least future debt, never rewrite size", records each pick and its reason in the Handoff, and says it in plain words in chat; it asks only where the change alters what users see or a public contract.
@@ -114,8 +111,8 @@ Scope by request:
 |---|---|
 | Review a change, a PR, "before I merge" | `git diff <base>...HEAD`, plus the files it touches; method in [pr-review.md](pr-review.md) |
 | Clean up a folder, a module, a feature | that path |
-| "The codebase", "optimise everything" | the top 10 to 20 hotspots, never the whole tree |
-| "The whole app", "audit it deeper", "every line" | every lens over the top 10 to 20 hotspots, the [line pass](line-pass.md) over the same files, and the data-layer lens over ALL database functions, policies and triggers (they are few lines each and nothing ranks them by churn) |
+| "The codebase", "optimise everything" | every action through the inventory (0b), and the lenses over the report's hotspots, hottest first |
+| "The whole app", "audit it deeper", "every line" | every action through the inventory (0b), every lens over the report's hotspots, the [line pass](line-pass.md) over the same files, and the data-layer lens over ALL database functions, policies and triggers (they are few lines each and nothing ranks them by churn) |
 | "Wasted network calls", "layout shifts" | network and layout stability over the screens named, measured on a running app |
 | "Why does this keep breaking?" | bandages over the files and their history, then the lens the root points to |
 

@@ -2,14 +2,7 @@
 
 Shared-browser rules are in browser-tabs.md.
 
-## 2. Fan out: five agents in parallel, in the background (six for commerce)
-
-The notes table carries a `screen` column naming which screen(s) of the list each
-reference serves. Write the list as a table with IDs (`| S01 | ... |`) in `screens.md`,
-then `bun ${CLAUDE_SKILL_DIR}/check-notes.ts <folder> --screens screens.md` prints every
-screen that has no saved reference yet.
-
-One agent per source:
+## The sources, one agent each
 
 | Agent | Source | Best output |
 |---|---|---|
@@ -67,7 +60,7 @@ folder outside every repo (the user's choice; default `~/design-research/`):
   file column names a file in this folder for EVERY row, or says `gated: <reason>`
 - `../languages/<product>.md`: one card per real product seen (competitor, open-source app
   or vendor): navigation, page skeleton, density, how figures, lists, tables and status
-  look, component shapes, type, colour, and 2–4 signature moves, each backed by a saved
+  look, component shapes, type, colour, and its signature moves, each backed by a saved
   image or code file. A card supplies a direction's parts, not its skeleton, and the cards
   are what let directions differ in layout and not only in colour
 
@@ -87,7 +80,6 @@ When a site blocks it (bot wall, login, Cloudflare), open it in a real browser s
 such as Claude in Chrome and screenshot there; never write a blocked site off as blocked
 without trying one. Agents never fabricate a URL or an image. A gated source is written
 down as gated.
-In a repo that forbids agents from running heavy checks, say so in the brief.
 
 Before reporting, each agent runs `bun ${CLAUDE_SKILL_DIR}/check-notes.ts <its folder>`; it lists
 every row whose file is missing or empty and exits 1. An agent reports only after it

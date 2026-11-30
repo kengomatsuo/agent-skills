@@ -18,7 +18,7 @@ human-written class, function, or block of code and assume that what's inside of
 ## When to run it
 
 An option on path A, and part of path C's stage 2 when the scope is a hotspot. "The whole app"
-runs it over the top 10 to 20 hotspots; a single file or a diff of a few hundred lines runs it
+runs it over the report's hotspots; a single file or a diff of a few hundred lines runs it
 over everything in scope. It runs after the lenses, never instead: the lens findings are
 passed to each reader so they are not found twice. Generated files, data tables, migrations
 already shipped and test fixtures are scanned, not read line by line.
@@ -26,7 +26,7 @@ already shipped and test fixtures are scanned, not read line by line.
 ## What a reader does with each function
 
 For every function, component, hook, SQL function and exported constant in its range, in file
-order, answer these in this order and stop at the first that fails:
+order, answer these in this order; a function nothing calls stops at step 1:
 
 1. **Does anything call it?** Search by name and as a string. No caller: delete (dead-code
    rules apply, including older clients and string lookups).
@@ -46,7 +46,8 @@ order, answer these in this order and stop at the first that fails:
 
 ## The verdicts
 
-Every function gets exactly one:
+Every function gets one, the most consequential that applies; the Detail column carries what
+the other steps found:
 
 | Verdict | Means | Must say |
 |---|---|---|
@@ -95,9 +96,8 @@ bun ${CLAUDE_SKILL_DIR}/scripts/chunks.ts <file> --size=1500
 4. **Cross-chunk questions go in a column, not in a guess.** "Called from another chunk" and
    "same rule as a function in another chunk" are marked UNSURE with the other function's
    name; the merge step resolves them with one repo-wide search.
-5. **At most four readers run at once** (the project's limits on parallel work apply: no
-   reader runs tests or the full lint; each is read-only and runs no heavy check). Hand the
-   rest out as readers finish. Record the chunk table and each chunk's state (queued, reading,
+5. **Readers run in parallel within the project's limits on parallel work** (no reader runs
+   tests or the full lint; each is read-only and runs no heavy check). Record the chunk table and each chunk's state (queued, reading,
    done) in `02-line-pass/chunks.md` so a session that dies loses one chunk.
 6. **Smaller files in the hotspot list are not cut.** One reader per file, up to three files
    per reader when each is under 600 lines.

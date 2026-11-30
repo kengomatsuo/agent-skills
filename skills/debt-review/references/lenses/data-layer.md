@@ -124,7 +124,7 @@ a `select` wrapper, a helper), and the policy's meaning is pinned by its test be
 Each finding: `file:line` or migration name, the statement or path, the measurement (plan
 excerpt, `calls`, time, or the query to run), the fix as a new migration, and the number it must
 reach. If nothing qualifies, say so. The coordinator merges the reports, so give each finding
-once, in these fields, and nothing else.
+once, in these fields.
 
 ## Measuring at production size without touching data
 

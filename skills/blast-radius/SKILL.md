@@ -14,21 +14,11 @@ user-invocable: true
 every device still holding the previous bundle that asks for it throws, though nothing in the
 diff is wrong: the tree is consistent with itself and inconsistent with what runs.
 
-Answer all six questions before the change, and write the answers down. Copy this
-checklist into your reply and tick items off:
-
-```
-- [ ] 1. Callers searched across every app and package, strings included
-- [ ] 2. Database objects that name it listed (policies, triggers, functions, views, types, pgTAP)
-- [ ] 3. Old clients named, and the change planned as two deploys where needed
-- [ ] 4. Tenants named, each with what it holds today
-- [ ] 5. Generated artefacts listed and regenerated in the same change
-- [ ] 6. A named check would fail on a miss (none would: write that check, then return to question 1)
-```
+Answer all six questions before the change.
 
 ## 1. Who calls it, in this repo?
 
-`grep -rn` the identifier — the symbol, the route path, the RPC name, the message key, the
+Search for the identifier — the symbol, the route path, the RPC name, the message key, the
 column name — across **every** app and package, not the one you are editing. In a
 monorepo a shared package reaches apps you are not thinking about.
 
@@ -85,7 +75,7 @@ five above. When nothing would, that is the first thing to write.
 
 ## Output
 
-Before touching code, write the radius as a short list: what is reached, what is
+Before touching code, write the radius as a list: what is reached, what is
 generated, who is still running the old thing, which tenants, and what proves it. Where the
 answer is "nothing else", say that too — a radius that was checked and found small is a
 different statement from a radius nobody looked at.

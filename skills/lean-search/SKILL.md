@@ -35,7 +35,7 @@ the context-mode sandbox plugin measured no better than this (see
    rg -l 'useAuth' src; echo '== callers'; rg -n 'useAuth\(' src | head -20; echo '== tests'; rg -l 'useAuth' tests
    ```
 
-4. **Structure questions go to ast-grep.** "Who calls X", "where is X defined" and "which files
+4. **Structure questions go to the LSP tool or ast-grep, not a text grep.** "Who calls X", "where is X defined" and "which files
    import X" are syntax questions, and a text grep also hits comments, strings and look-alikes.
    ast-grep matches the parse tree with no index to rebuild, for TypeScript, TSX, Swift and
    the other languages it parses:
@@ -53,12 +53,6 @@ the context-mode sandbox plugin measured no better than this (see
    session-start check that reinstalls them. Cloud sessions start no language server, so there
    ast-grep stays.
 
-6. **"Which files does this task touch" goes to Trail-code.** The house build (`trail`, from
-   claude-house-rules `scripts/trail-code.sh`, usage stats removed) keeps a tree-sitter map of
-   every function and caller: `trail ask "<task>"` lists the matching files and functions,
-   `trail callers <symbol> -d 3` gives the blast radius, `trail skeleton <file>` every signature
-   without bodies.
-
 5. **Big output becomes an answer in a script.** When a command can print more than a screen
    (a test run, a log, an API listing, `git log`), pipe it to what you want to know:
    - counts by name: `bun test 2>&1 | grep -E '^\s*[0-9]+ (pass|fail)'`
@@ -71,6 +65,12 @@ the context-mode sandbox plugin measured no better than this (see
 
    Claude Code already saves Bash output over 30,000 characters to a file and shows a
    2,000-character preview. Search that file with `rg` instead of running the command again.
+
+6. **"Which files does this task touch" goes to Trail-code.** The house build (`trail`, from
+   claude-house-rules `scripts/trail-code.sh`, usage stats removed) keeps a tree-sitter map of
+   every function and caller: `trail ask "<task>"` lists the matching files and functions,
+   `trail callers <symbol> -d 3` gives the blast radius, `trail skeleton <file>` every signature
+   without bodies.
 
 7. **Think in code: one script for many files.** A question that needs 20 files read one by one
    (every route without an auth check, every `TODO` with its owner, the exports nothing
@@ -109,7 +109,7 @@ Not installed:
 | Tool | What its own sources say | Verdict |
 |---|---|---|
 | graphify | tree-sitter graph plus a hook on every search; tied grep on 100 SWE-bench tasks and used 29% more tokens | skip |
-| Graphicle | Rust port of graphify, a week old; "tied grep on finding code, and we do not claim it saves tokens"; 16% more tokens | skip |
+| Graphicle | Rust port of graphify, created 2026-10-14; "tied grep on finding code, and we do not claim it saves tokens"; 16% more tokens | skip |
 | codegraph | MCP code graph; its own 7-repo run on architecture questions (Opus 4.8, 4 runs per arm) shows 62% fewer tokens processed, and its own note says the answer then stays resident: about 80% more retrieval context at session end | skip: the win is on questions that cost 28 or more search calls, and LSP, Trail-code and ast-grep cover those |
 | Serena | MCP server of IDE-style symbol tools over language servers (app GPL-3.0, SolidLSP MIT); its evidence is agents' own opinions | skip: the LSP tool does the lookup |
 | RTK | PreToolUse hook that rewrites Bash commands to compress their output; fires on Bash only, and its docs say savings dilute against the bill | skip: habit 5 and the build filter do it per command |

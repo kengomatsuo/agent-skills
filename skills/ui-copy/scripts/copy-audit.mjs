@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lists UI strings that break the ui-copy rules. Paths are files or directories.
+// Lists UI strings to reread against the ui-copy rules. Paths are files or directories.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
@@ -92,5 +92,5 @@ for (const t of targets) for (const file of walk(t)) {
     console.log(`${file}:${line}  [${broken.map((b) => b.id).join(",")}]\n    ${text.slice(0, 160)}`);
   }
 }
-console.log(`\n${found} string${found === 1 ? "" : "s"} to rewrite.`);
+console.log(`\n${found} string${found === 1 ? "" : "s"} to reread.`);
 process.exit(found ? 1 : 0);

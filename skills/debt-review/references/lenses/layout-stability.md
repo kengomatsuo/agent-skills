@@ -7,7 +7,6 @@ longer to answer than they should. Report; do not edit.
 - Measure, never guess
 - What to look for
 - Report fields
-- Measuring shift on a running web build
 
 Read the project's rules first (CLAUDE.md, `.claude/rules/`, the design language, the screen
 contract). A documented project convention beats every heuristic below.
@@ -20,7 +19,10 @@ without a measurement is a lead. How:
   (https://web.dev/articles/cls ,
   https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver). The `sources` name the
   element that moved. Ignore entries with `hadRecentInput`: a shift within 500 ms of a tap,
-  click or key press is excluded, but scrolling and dragging do not count as input.
+  click or key press is excluded, but scrolling and dragging do not count as input. On a
+  running web build, reload, wait for the data to land, then read the buffered entries; a
+  cold load right after a role or account switch is the worst case (empty local cache) and
+  is the one to measure.
 - **Layout shifts, in DevTools:** record in the Performance panel and read the Layout Shifts
   track and the Experience row
   (https://developer.chrome.com/docs/devtools/performance/reference).
@@ -102,12 +104,4 @@ Never trade an accessibility affordance (a focus ring, a visible error) for stab
 Each finding: `file:line`, the screen and state transition, the measurement (shift value and
 the node that moved, or interaction time and what ran), the fix, and the number it must reach
 (for example "CLS 0.00 on the loading to loaded swap"). If nothing qualifies, say so. The
-coordinator merges the reports, so give each finding once, in these fields, and nothing else.
-
-## Measuring shift on a running web build
-
-Measuring shift on a running web build: reload, wait for the data to land, then read the
-buffered entries: `new PerformanceObserver(l => ...).observe({type: 'layout-shift',
-buffered: true})`, summing `value` where `hadRecentInput` is false and listing the moved
-nodes from `sources`. A cold load right after a role or account switch is the worst case
-(empty local cache) and is the one to measure.
+coordinator merges the reports, so give each finding once, in these fields.

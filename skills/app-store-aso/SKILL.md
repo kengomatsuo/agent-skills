@@ -13,24 +13,24 @@ field, because a listing written from slogans holds words nobody types.
 Every claim below about Apple or about ranking is a starting hypothesis; fetch the
 current source in the session before acting on it, and cite it.
 
-## The order. No step is skipped
+## The order
 
 Dependencies: Python 3 with the standard library only for the scripts; `curl` for fetches.
 
-Copy this checklist into your reply and tick items off:
+The steps of a full listing pass, and the file each leaves:
 
 ```
-- [ ] 1. Apple's rules fetched live            -> docs/aso/sources.md
-- [ ] 2. Practitioner tactics                  -> docs/aso/research.md
-- [ ] 3. Measured what people type and how crowded it is, per storefront -> docs/aso/data/
-        (a seed with no type-ahead and no results: drop it or reseed, return to 3)
-- [ ] 4. Competitors' real listings            -> docs/aso/research.md
-- [ ] 5. Proposed per locale                   -> docs/aso/proposal.json, keywords.md
-- [ ] 6. Every non-English visible line written blind -> per-locale drafts
-        (a length over its limit: rewrite the line, return to 6)
-- [ ] 7. Screenshots and custom product pages  -> sets per device per locale
-- [ ] 8. Shipped and read back; re-measured at 48 hours and 3 to 4 weeks -> read-back, data/ reruns
-        (a field that reads back differently: fix the upload, return to 8)
+1. Apple's rules fetched live            -> docs/aso/sources.md
+2. Practitioner tactics                  -> docs/aso/research.md
+3. Measured what people type and how crowded it is, per storefront -> docs/aso/data/
+   (a seed with no type-ahead and no results: drop it or reseed, return to 3)
+4. Competitors' real listings            -> docs/aso/research.md
+5. Proposed per locale                   -> docs/aso/proposal.json, keywords.md
+6. Every non-English visible line written blind -> per-locale drafts
+   (a length over its limit: rewrite the line, return to 6)
+7. Screenshots and custom product pages  -> sets per device per locale
+8. Shipped and read back; re-measured at 48 hours and 3 to 4 weeks -> read-back, data/ reruns
+   (a field that reads back differently: fix the upload, return to 8)
 ```
 
 An instruction not to ask questions never skips research. A name change, a rating prompt and custom
@@ -123,15 +123,12 @@ subtitle; exit 0 means every field fits).
 - Custom product pages: one per clear search intent the research found, each with its own
   screenshots, promo and deep link, in every locale.
 - Sizes, file rules, ways to make the set, captures, localising and uploading: [references/screenshots.md](references/screenshots.md).
-- A rating prompt (SwiftUI `requestReview`) after a real moment of value, never at launch
-  or from a button, once per version.
 
-## Paid search, audits and screenshot panels
+## Paid search, measurement and audits
 
-- Apple Search Ads (campaign structure, match types, bids, custom product page routing, ROAS): [references/apple-search-ads.md](references/apple-search-ads.md). Spend and campaign changes are shown to the owner first.
+- Apple Search Ads (campaign structure, match types, bids, custom product page routing, ROAS): [references/apple-search-ads.md](references/apple-search-ads.md).
 - Measuring a live app (downloads, conversion and sources per period, price periods, ranks against a baseline), country pricing, in-app events, featuring, ratings and promo codes: [references/performance.md](references/performance.md).
 - A scored health audit of a live listing: [references/audit.md](references/audit.md).
-- Screenshot panels and Apple's sizes: [references/screenshots.md](references/screenshots.md).
 
 ## 8. Ship and read back
 
