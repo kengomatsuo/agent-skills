@@ -45,12 +45,11 @@ function localLinks(file: string, root: string): string[] {
 }
 
 // Real YAML parse: an unquoted ": " in a description breaks the whole frontmatter
-function frontmatter(text: string): Record<string, string> | null {
+function frontmatter(text: string): Record<string, unknown> | null {
   const m = text.match(/^---\n([\s\S]*?)\n---/);
   if (!m) return {};
   try {
-    const fm = Bun.YAML.parse(m[1]) as Record<string, unknown>;
-    return Object.fromEntries(Object.entries(fm ?? {}).map(([k, v]) => [k, String(v ?? "")]));
+    return (Bun.YAML.parse(m[1]) as Record<string, unknown>) ?? {};
   } catch {
     return null;
   }
@@ -70,8 +69,15 @@ function lintSkill(dir: string) {
   const text = readFileSync(skillMd, "utf8");
   const parsed = frontmatter(text);
   if (parsed === null) err(rel(skillMd), "frontmatter is not valid YAML (quote values that contain \": \")");
-  const fm = parsed ?? {};
-  const body = text.replace(/^---\n[\s\S]*?\n---\n?/, "");
+  const raw = parsed ?? {};
+  const fm = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, String(v ?? "")]));
+  const fmEnd = text.match(/^---\n[\s\S]*?\n---\n?/)?.[0] ?? "";
+  const body = text.slice(fmEnd.length);
+  // Claude Code reads frontmatter only when `---` is the file's first line (code.claude.com/docs/en/skills)
+  if (!fmEnd && /^\s*---/.test(text)) err(rel(skillMd), "frontmatter does not start on line 1, so Claude Code reads it as body");
+  // Claude Code drops a metadata value that is not a map
+  if ("metadata" in raw && (typeof raw.metadata !== "object" || raw.metadata === null || Array.isArray(raw.metadata)))
+    err(rel(skillMd), "metadata is not a map; Claude Code drops it");
 
   // Frontmatter rules
   if (!fm.name) err(rel(skillMd), "frontmatter has no name");
@@ -122,6 +128,20 @@ function lintSkill(dir: string) {
   // Windows paths break on Unix: scripts\\run.py, reference\\guide.md
   const winPath = body.match(/\b(?:scripts|reference|references|assets|examples)\\[\w.-]+/);
   if (winPath) warn(rel(skillMd), `backslash path "${winPath[0]}"; use forward slashes`);
+
+  // Claude Code replaces $0-$9 and $ARGUMENTS in SKILL.md with the call's arguments
+  // (code.claude.com/docs/en/skills, "Available string substitutions"). Measured on 2.1.331
+  // with arguments "foo bar": `{ $0.animation }`, `($0.20)` and `US$0` all arrived with "foo"
+  // in place of $0; `$129` and `a$1b` stayed. The documented `\$0` escape works with arguments
+  // but keeps its backslash when the skill is called with none, so a rewording is the fix.
+  if (!fm["argument-hint"] && !fm.arguments) {
+    const bodyStart = text.slice(0, fmEnd.length).split("\n").length - 1;
+    body.split("\n").forEach((line, i) => {
+      const m = line.match(/(?<!\\)(\$\d)(?!\w)|\$ARGUMENTS\b/);
+      if (m) warn(`${rel(skillMd)}:${bodyStart + i + 1}`,
+        `"${m[1] ?? "$ARGUMENTS"}" is replaced by an argument when the skill is called with one; reword it (a named closure parameter, "5 USD")`);
+    });
+  }
 
   // Shouting in the body (warn): emphasis stops carrying information when frequent
   const caps = body.match(/\b(MUST|NEVER|ALWAYS|CRITICAL|IMPORTANT)\b/g)?.length ?? 0;
