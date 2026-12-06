@@ -29,7 +29,7 @@ codebase that already mixes two conventions, match the file you are editing and 
 2. **Establish the behaviour you are preserving.** Where a test already pins it, run it and
    record the numbers. Where none does, write it first — a refactor with no test is a
    rewrite with optimism. `blind-audit` is the method when the subsystem is large.
-3. **Read the neighbours.** `match-the-app` for UI; for anything else, the sibling module
+3. **Read the neighbours.** The sibling screen for UI; for anything else, the sibling module
    that does the same job. The target shape is the one the codebase already uses, not the
    one you would pick from scratch.
 

@@ -1,6 +1,6 @@
 ---
 name: screen-review
-description: "Runs the app and screenshots it at the widths and themes that matter. Use after any UI change and before saying a screen is done."
+description: "Use after any UI change, and before calling a screen done or answering whether it looks right. Runs the app and screenshots it at the widths and themes that matter (phone, desktop, dark mode)."
 user-invocable: true
 ---
 
@@ -56,7 +56,7 @@ A row that fails is fixed, and the screen is walked and shot again.
 | Check | Passes when |
 |---|---|
 | Every state | each was walked: loading, empty, error, one row, many rows, the longest string the data allows |
-| Against its sibling | beside the reference `match-the-app` named, every difference has a reason; one without is a bug |
+| Against its sibling | beside its nearest sibling screen, every difference has a reason; one without is a bug |
 | Copy | every visible string is accurate and not over-explained |
 | Behaviour | states never fail silently, dangerous actions get a confirmation dialog, hover and alpha states are consistent, values come from design tokens |
 | Width | at 320, 375, 768, 1024 and 1440 nothing scrolls sideways |

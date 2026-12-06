@@ -133,7 +133,7 @@ The code that ships is never the source's code, so no licence has to travel with
 |---|---|---|---|
 | 1 | **Spec.** Read the saved source and write pseudocode: each entity's fields and what they mean, states and allowed moves, invariants, locking and reversal mechanics, and the source's own tests and bug-record fixes as test scenarios | agent A, reads the source | `<research>/pseudocode/<module>.md`, citing the source file per entity |
 | 2 | **Cut.** Every field, state and rule must cite a numbered line of the requirements document. A mock, a rule of the source's own market, a feature the source has, or good practice is not a requirement; an invariant stays only when it guards something the requirements ask for. Anything else is dropped, with the reason | agent A | the same file, with a dropped list |
-| 3 | **Write.** Code and tests from the pseudocode alone, in the project's own conventions (`match-the-app`, backend included) | agent B, never opens the source | code and tests |
+| 3 | **Write.** Code and tests from the pseudocode alone, in the project's own conventions (read from its sibling files, backend included) | agent B, never opens the source | code and tests |
 | 4 | **Blend.** One naming scheme and one idiom across all ported modules, matching the code already in the repo | agent B | a consistency pass |
 | 5 | **Verify.** The tests from step 1 run and pass (a failing test goes back to step 3); each unit's header names its pseudocode and says what changed from the source and why | the orchestrator | a passing check, headers checked by script |
 
