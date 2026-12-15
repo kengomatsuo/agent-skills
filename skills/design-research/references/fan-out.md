@@ -28,7 +28,7 @@ card uses it. When VoltAgent has no file for the brand, Refero Styles
 (styles.refero.design) has 2,000+ more, opened one at a time and copied with its Copy
 button, never scraped (Refero's terms forbid it). Both sets were written from the public sites, so a file is a secondary
 source: the live site wins where they differ. In a build inside the product's approved
-design system, the project's own tokens and `ui-patterns` still win over both; a redesign
+design system, the project's own tokens still win over both; a redesign
 or brand-direction run measures the references and proposes new tokens. Never copy one in
 as a project's `docs/design.md`: it is another company's look.
 

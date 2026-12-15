@@ -111,7 +111,8 @@ bun ${CLAUDE_SKILL_DIR}/scripts/chunks.ts <file> --size=1500
 - Where the project has a rule that endorses what a step flags, the verdict is keep, and the
   row cites the rule.
 - A bug found on the way goes in a separate list at the foot of the table, one line each. It
-  is not a verdict and not fixed here.
+  is not a verdict; the reader does not fix it, and the coordinator fixes it in the same turn
+  (steps-0-1.md: a defect found along the way is fixed without a question).
 
 ## Merging and verifying
 

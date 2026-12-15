@@ -25,12 +25,12 @@ The standard: approve a change when it leaves the code healthier, even if it is 
 | Does the diff do what it claims: edge cases, error paths, races, off-by-one | `/code-review` (Claude Code's built-in), run at the effort the diff deserves. This path reads its output and judges whether the tests would catch what it found; it does not repeat the hunt. With no `/code-review` available, read the diff for these yourself, tests first. |
 | Slop, comments, structure, duplication, dead code, types and state, bandages | the debt-review lenses, scoped to `git diff <base>...HEAD` and the files it touches |
 | Request waterfalls, N+1, layout shifts, query cost, RLS cost | the network, layout stability and data layer lenses, measured, never guessed |
-| Vulnerabilities, auth, injection, secrets | the floor (SKILL.md) checked on the diff; a whole-repo audit is `security-audit-house`; Postgres, RLS, RPC rules are `supabase-conventions` |
+| Vulnerabilities, auth, injection, secrets | the floor (SKILL.md) checked on the diff; a whole-repo audit is the built-in `/security-review`; Postgres, RLS and RPC rules are the project's own rules files |
 | What else this change can break (callers, policies, old clients) | `blast-radius` |
 | A known cleanup the review asks for | `refactor`, as its own commit |
 | Library choice and animation or component sources | `library-catalog` |
-| Whether the tree is shippable | `ship-gate` |
-| The commit message and PR title | `house-commit` |
+| Whether the tree is shippable | the project's release check (its rules name it) |
+| The commit message and PR title | the project's commit convention (its CLAUDE.md or rules) |
 
 A finding goes to the one owner above. Two owners reporting the same line is a duplicate; keep the sharper one.
 
@@ -54,7 +54,7 @@ When the owner asks to get a branch ready for their review (path B), run this ar
 3. **Run one reviewer subagent per axis the scope touches, in parallel**, each with the full scope and the intent sentence. Add a **billing and metering** axis when the diff touches money or usage: spend a user can trigger without being counted, a charge on a failed path, a retry loop that multiplies a paid call, an endpoint whose cost per call is far above the rest. Each finding returns `file:line`, a label and one line of reason; theoretical edge cases in an early-stage product are a Consider.
 4. **Give each Required or Critical finding a verifier** that reads the cited lines, tries to disprove the finding against the code and answers one of three verdicts: APPLY (the finding stands), APPLY-MODIFIED (the problem is real and the proposed fix is wrong or too big; the verdict states the fix) or REJECT (the code already handles it or the finding misreads it). A rejected finding is dropped and, if it deserves a second opinion, listed in the PR's review notes. Considers and Nits need no verifier.
 5. **Fix in logical commits**, one per concern, so the fix history reads on its own. Then run the checks of the files changed and re-review only the changed lines once when a fix was more than formatting.
-6. **Write the PR body** with three parts: what changed and why, in a few sentences with no per-file list; how to review (what to read first, which areas need judgment, what was left out); review notes (unfixed Nits, REJECT verdicts worth a second look). The title follows `house-commit`.
+6. **Write the PR body** with three parts: what changed and why, in a few sentences with no per-file list; how to review (what to read first, which areas need judgment, what was left out); review notes (unfixed Nits, REJECT verdicts worth a second look). The title follows the project's commit convention.
 7. **Merging is the owner's.** The owner reviews last, so the PR is left open. The report gives the PR link, a paragraph of summary and the points that need the owner's judgment.
 
 ## The axes
@@ -145,10 +145,10 @@ Install and update with bun only. Triage of audit output and supply-chain risk i
 
 Ask what the author ran and check it with your own eyes:
 
-- Which tests ran, and on which packages? The review runs only the typecheck and tests of the packages the diff touches; a whole-repo suite, lint or build is the gate's job (`ship-gate`).
+- Which tests ran, and on which packages? The review runs only the typecheck and tests of the packages the diff touches; a whole-repo suite, lint or build is the release check's job.
 - Did a UI change get looked at on a running app, with screenshots or a width check?
 - Is there a before and after for a performance claim?
-- Does the commit message state the finding or the new invariant in `house-commit` form? "Fix bug" and "Phase 1" are not messages.
+- Does the commit message state the finding or the new invariant in the project's commit form? "Fix bug" and "Phase 1" are not messages.
 
 A claim of "tested" with no named command or screen is unverified.
 

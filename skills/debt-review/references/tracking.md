@@ -55,7 +55,7 @@ Run by the debt-review skill: load it, then `bun <skill>/scripts/board.ts` on th
 ## Ready
 - **T5** Delete the old quote helpers · blocked by: T4 · finding D2 · plan: 05-plan.md task T5 · done when: no import of the old helpers remains and `bun test packages/pos` passes · verify: `grep -rn oldQuote apps packages` prints nothing
 
-## Doing (limit 1 per session)
+## Doing (limit `BOARD_WIP` per claimant, default 3, as the board skill sets)
 - **T4** Point callers at pos/rental/quote.ts · plan: 05-plan.md task T4 · done when: apps/admin and apps/ops import pos/rental/quote.ts only · verify: `bun test packages/pos` and `bun run typecheck` pass · claim: <session>@<machine> 2026-10-05T14:02Z
 
 ## Review
@@ -109,7 +109,7 @@ costs minutes.
 Everything another session needs lives in the job folder from the start, never in the
 session's scratchpad: agent briefs (`briefs/`), exported source notes, generator scripts.
 A scratchpad dies with the session and the next account cannot read it. When the budget
-runs low, follow the house `session-handoff` skill: stop every background agent first (they keep spending), write `HANDOFF.md` beside
+runs low: stop every background agent first (they keep spending), write `HANDOFF.md` beside
 the board with state, next actions, owner decisions and gotchas, and point the Handoff block
 at it. When a session sees its budget running low, it finishes or reverts the current
 step, commits the board, and pushes.
@@ -124,5 +124,5 @@ bun ${CLAUDE_SKILL_DIR}/scripts/board.ts <plans folder>/<slug>/BOARD.md
 ```
 
 Prints the Handoff block and the next card to pull, and fails when a Done or Review card names
-a commit git does not have, when a session holds more than one Doing card, or when a claim is
+a commit git does not have, when a claimant holds more Doing cards than `BOARD_WIP` (default 3), or when a claim is
 stale. Run it when picking up.

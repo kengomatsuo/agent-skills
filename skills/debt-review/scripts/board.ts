@@ -89,7 +89,8 @@ if (existsSync(findings)) {
 const perClaimant = new Map<string, string[]>();
 for (const card of cards.filter((c) => c.column === "doing" && c.claim))
   perClaimant.set(card.claim!, [...(perClaimant.get(card.claim!) ?? []), card.id]);
-for (const [who, ids] of perClaimant) if (ids.length > 1) problems.push(`${who} holds ${ids.join(", ")}: limit is one`);
+const wipLimit = Number(process.env.BOARD_WIP ?? 3);
+for (const [who, ids] of perClaimant) if (ids.length > wipLimit) problems.push(`${who} holds ${ids.join(", ")}: limit is ${wipLimit} (BOARD_WIP)`);
 
 console.log((sections.get("handoff") ?? []).join("\n").trim() || "(no Handoff block)");
 const next = cards.find((c) => c.column === "ready");

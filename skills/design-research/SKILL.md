@@ -1,6 +1,6 @@
 ---
 name: design-research
-description: "Researches how real products solved a screen and draws mocks from saved references. Use before designing or restyling a screen or when one looks unfinished."
+description: "Use BEFORE designing, redesigning or restyling a screen, or when one looks bare or unfinished. Researches how real products solved that screen and draws mocks from the saved references."
 user-invocable: true
 ---
 
@@ -9,8 +9,6 @@ user-invocable: true
 > **Local notes.** If `~/.claude/skill-notes/design-research.md` exists, read it before starting. It
 > holds this user's own folders, project rules and examples, and where it disagrees with
 > this file, it wins.
-
-Read `ui-patterns` only when the screen has motion, states or tokens in question; the project's own tokens win over it.
 
 ## Research and drawing feed each other
 

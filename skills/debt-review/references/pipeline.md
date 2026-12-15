@@ -27,7 +27,7 @@ The paths, and the rule for the three picks, are in [steps-0-1.md](steps-0-1.md)
 **Read the owner's requirement sources before any lens.** The repo's plans say what was
 decided; the owner's own notes (Apple Notes per department, an analysis sheet, a client
 brief) say what is still wanted, and they move faster than the plans. Find them (ask the
-project's memory and rules where they live) and map them with the house `notes-to-cards` skill, one line per row against the code
+project's memory and rules where they live) and map them one line per row against the code
 (covered, partial, conflicts, missing, context), and hand the map to every lens. A finding
 that contradicts a note line is a conflict card, and so is code the job is about to cement.
 
@@ -133,7 +133,7 @@ Re-run `measure.ts` and `model.ts`. `08-verify.md` sets the new diagrams beside 
 the numbers beside stage 1's. Then make the target permanent:
 
 - **the ratchet**: commit the new `summary.json` as `baseline.json` in the job folder, and run
-  `measure.ts --baseline=<job>/baseline.json <scope>` in the project's ship check (`ship-gate`), never on commit or push.
+  `measure.ts --baseline=<job>/baseline.json <scope>` in the project's release check, never on commit or push.
   It exits 1 when any count (unused code, cycles, cloned lines, functions over a limit) grew,
   so the debt paid cannot quietly come back; a deliberate rise updates the baseline in the
   same commit, with the reason in its message;

@@ -1,6 +1,6 @@
 ---
 name: backend-research
-description: "Researches how competitors and open-source apps built a backend feature, then designs tables, statuses and API from it. Use before designing a backend feature, endpoint or webhook."
+description: "Use BEFORE designing a backend feature, its tables, statuses, endpoints or webhooks. Researches how competitors and open-source apps built it, then designs the schema, status flow and API from that."
 user-invocable: true
 ---
 
@@ -100,7 +100,7 @@ cut to what the requirements need, code written by an agent that never read the 
 blended with the app, verified by the source's own scenarios). The README decides which
 source wins where they disagree; it never stands in for reading the code.
 
-Design any API, RPC, webhook or module interface with [references/interface-design.md](references/interface-design.md): it holds the contract, error, validation, idempotency and type rules, and defers to `supabase-conventions` and `lessons-money-ledger` where they rule.
+Design any API, RPC, webhook or module interface with [references/interface-design.md](references/interface-design.md): it holds the contract, error, validation, idempotency and type rules, and defers to the project's own database and money rules where they rule.
 
 Choosing a pattern (feed fan-out, Bloom filter, shared sessions, monolith or services, idempotency keys, CQRS, server-sent events)? [references/system-design-patterns.md](references/system-design-patterns.md) gives the rule, the deciding check and the primary source for each.
 

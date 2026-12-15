@@ -2,7 +2,7 @@
 
 Adapted from addyosmani/agent-skills `api-and-interface-design` at aeac41d, MIT, Copyright (c) 2025 Addy Osmani.
 
-An interface is any surface where one piece of code talks to another: an RPC, an edge function or Worker route, a webhook, a module's exports, a type shared by client and server. Read this at step 4 of `backend-research`, after the README exists. Where `supabase-conventions` or `lessons-money-ledger` rules on a point, that file wins and this one links to it.
+An interface is any surface where one piece of code talks to another: an RPC, an edge function or Worker route, a webhook, a module's exports, a type shared by client and server. Read this at step 4 of `backend-research`, after the README exists. Where the project's own database or money rules (its `.claude/rules/` and docs) rule on a point, they win.
 
 ## Contents
 
@@ -21,10 +21,10 @@ An interface is any surface where one piece of code talks to another: an RPC, an
 
 | Point | Ruled by |
 |---|---|
-| RPC signatures, `default null` on omitted parameters, `SECURITY DEFINER` checks, sensitive transitions through RPCs | `supabase-conventions`, RPC & PostgREST and Auth & RLS |
-| Money as integer minor units, server-derived amounts, snapshots, ledger entries | `lessons-money-ledger`; the column type is `supabase-conventions`, Data integrity |
-| A retried write returns the first result; the same key with other parameters is an error; a key is minted once per act | `lessons-money-ledger`, and `supabase-conventions`, Writes are idempotent |
-| Primary-key minting (client UUIDv7 or database-only) | `supabase-conventions`, one policy per project |
+| RPC signatures, `default null` on omitted parameters, `SECURITY DEFINER` checks, sensitive transitions through RPCs | the project's database rules (RPC, PostgREST, auth and RLS) |
+| Money as integer minor units, server-derived amounts, snapshots, ledger entries | the project's money rules; integer minor units in an integer column |
+| A retried write returns the first result; the same key with other parameters is an error; a key is minted once per act | the project's money and database rules |
+| Primary-key minting (client UUIDv7 or database-only) | one policy per project, recorded in its rules |
 | What a change breaks, including clients on last week's bundle | `blast-radius` |
 | Migrations that rename or drop | `schema-change`, and `blast-radius` (its `references/deprecation-and-migration.md`) for removing a thing users rely on |
 | Everything below | this file |
@@ -53,21 +53,21 @@ Pick one error shape per surface and use it on every route of that surface. Mixe
 Validate where outside input enters, once, and let the types carry it inward.
 
 - In this stack the database is a boundary. A client can call PostgREST and RPCs directly, so a TypeScript check in the app protects nobody. The RPC or table constraint (CHECK, NOT NULL, foreign key, RLS) is the real validation, and the client check is a courtesy.
-- Identity, org scope and money come from the session and the server, never from the payload (`supabase-conventions`, Auth & RLS; `lessons-money-ledger`). A client figure is an assertion to compare, never the amount charged.
-- Everything from a third party is untrusted: webhooks, gateway responses, an AI model's output. Parse the shape with a schema and verify the signature first. A check keyed by a missing secret fails closed (`lessons-money-ledger`).
+- Identity, org scope and money come from the session and the server, never from the payload (the project's auth, RLS and money rules). A client figure is an assertion to compare, never the amount charged.
+- Everything from a third party is untrusted: webhooks, gateway responses, an AI model's output. Parse the shape with a schema and verify the signature first. A check keyed by a missing secret fails closed.
 - Parse environment variables once at startup and fail the boot when one is missing.
 - Skip repeat validation between internal functions that share a type, and on rows your own writer just produced. A test that pins the shape the real writer emits covers that trust.
 
 ## Changing an interface that clients already run
 
-- Add a parameter to an RPC with `default null`, and drop the old signature in the same migration. Two overloads side by side can leave PostgREST unable to pick one, so the call fails. Pin signatures with a test (`supabase-conventions`).
+- Add a parameter to an RPC with `default null`, and drop the old signature in the same migration. Two overloads side by side can leave PostgREST unable to pick one, so the call fails. Pin signatures with a test.
 - An Expo build or a SwiftUI app in the store calls the old shape until its user updates. Run `blast-radius` before a change and keep the old shape working until the last supported build has moved.
 - A field that clients read is removed in three steps: stop writing it, wait out the supported builds, drop it.
 - A new enum value is a breaking change for any client that switches exhaustively. Say so in the contract and ship the client that handles it first.
 
 ## Idempotency
 
-The rules are in `lessons-money-ledger` and `supabase-conventions`. These parts are Addy's and the house does not state them.
+The basic rule (a retried write returns the first result) is in the table above. These parts are Addy's.
 
 **Claim the key in one atomic operation.** A read of the key followed by the effect is a race; two concurrent retries both read "not seen". Let the unique constraint pick the winner:
 
@@ -80,7 +80,7 @@ returning key;
 -- when request_hash differs from the stored one.
 ```
 
-In application code the same shape is an insert that catches the unique violation and rethrows any other error. Rethrowing is right there, since the failure happens before the effect. A follow-up after the effect commits never turns the result into an error (`lessons-money-ledger`).
+In application code the same shape is an insert that catches the unique violation and rethrows any other error. Rethrowing is right there, since the failure happens before the effect. A follow-up after the effect commits never turns the result into an error.
 
 **Decide what an in-flight duplicate gets.** The first request is still running when the second arrives, which is the common case during retry storms.
 
@@ -98,11 +98,11 @@ Never let the second caller through because the first looks stuck.
 
 ## Lists, filters and partial updates
 
-**Pagination.** Every list is bounded from the start. Prefer keyset pagination (a cursor on the sort key plus the id) for any list that grows, because offset pages skip or repeat rows when data changes and slow down with depth. Use offset only for a small, bounded list. Return a total only when the screen shows one, and measure it at production size (`supabase-conventions`, Testing). The house has no ruling on cursor format yet; record the choice in the project.
+**Pagination.** Every list is bounded from the start. Prefer keyset pagination (a cursor on the sort key plus the id) for any list that grows, because offset pages skip or repeat rows when data changes and slow down with depth. Use offset only for a small, bounded list. Return a total only when the screen shows one, and measure it at production size (the project's test rules). The house has no ruling on cursor format yet; record the choice in the project.
 
 **Filters** are explicit parameters with a default. A filter the client may omit takes `default null`.
 
-**Partial updates.** A plain column PATCH suits low-risk fields such as a display name. A sensitive transition (status, money, permission) goes through a named RPC, never a raw column update (`supabase-conventions`). In a partial update, an omitted field means "leave alone", so clearing a field needs an explicit way to say so, since `null` already means omitted for an RPC parameter. Make that a separate parameter or a separate call.
+**Partial updates.** A plain column PATCH suits low-risk fields such as a display name. A sensitive transition (status, money, permission) goes through a named RPC, never a raw column update. In a partial update, an omitted field means "leave alone", so clearing a field needs an explicit way to say so, since `null` already means omitted for an RPC parameter. Make that a separate parameter or a separate call.
 
 ## Naming
 
@@ -110,7 +110,7 @@ Never let the second caller through because the first looks stuck.
 - Postgres and PostgREST return `snake_case`. A client maps at one place near the generated types; it does not rename fields by hand in each screen. Addy's camelCase JSON rule does not override this.
 - Action RPCs are verbs (`close_bill`, `refund_payment`) because they are actions. The "no verbs in URLs" rule applies to resource routes on a Worker, where plural nouns and the HTTP method name the operation.
 - Booleans read as a state: `is_`, `has_`, `can_`. Match the project's existing status spelling and let the Postgres enum be the source.
-- Dates cross JSON as ISO strings, never as `Date`. Day boundaries pass through one zone helper (`lessons-money-ledger`).
+- Dates cross JSON as ISO strings, never as `Date`. Day boundaries pass through one zone helper.
 
 ## TypeScript contracts
 
@@ -133,7 +133,7 @@ Generate the database side with `supabase gen types typescript` and build the un
 type OrderId = string & { readonly __brand: 'OrderId' };
 ```
 
-Brand at the one place an id enters the typed layer, such as the parse step. An id that becomes a provider's order id is minted by the server (`lessons-money-ledger`).
+Brand at the one place an id enters the typed layer, such as the parse step. An id that becomes a provider's order id is minted by the server.
 
 ## Before you propose the design
 

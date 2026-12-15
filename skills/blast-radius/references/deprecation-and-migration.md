@@ -41,7 +41,7 @@ Default to advisory. A compulsory move on a native app means an App Store or Pla
 ## The four steps
 
 1. **Build the replacement** and run it in production for the cases the old path covers. A replacement that is "better in theory" has not started.
-2. **Write the move down.** One `docs/<subject>.md` page (see `new-project`'s decision records) says what replaces what, why, and the steps; a `@deprecated` JSDoc tag on the old symbol points at it.
+2. **Write the move down.** One `docs/<subject>.md` page says what replaces what, why, and the steps; a `@deprecated` JSDoc tag on the old symbol points at it.
 3. **Move users one at a time.** For each caller: switch it, run the checks that cover it, remove its reference to the old path. A caller per commit keeps each step reversible.
 4. **Remove the old path** only when callers, database objects and production logs all show zero use: the code, its tests, its config, its generated artefacts and the `@deprecated` notes, in one change, with the check from question 6 proving nothing still reaches it.
 
@@ -69,7 +69,7 @@ Code with live callers and no one maintaining it: failing tests left failing, a 
 ## Done when
 
 - The replacement ran in production for every case the old path covered.
-- Every caller moved, each in its own commit, each passing the checks that cover it; the full gate runs at ship (`ship-gate`).
+- Every caller moved, each in its own commit, each passing the checks that cover it; the full gate runs at ship (the project's release check).
 - Logs, the callers search and the database search show zero use.
 - The old code, tests, config, generated files and `@deprecated` notes are gone.
 - A named check fails if anything reaches the old path again.
