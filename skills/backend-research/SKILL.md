@@ -104,6 +104,6 @@ Design any API, RPC, webhook or module interface with [references/interface-desi
 
 Choosing a pattern (feed fan-out, Bloom filter, shared sessions, monolith or services, idempotency keys, CQRS, server-sent events)? [references/system-design-patterns.md](references/system-design-patterns.md) gives the rule, the deciding check and the primary source for each.
 
-Present the design as a table, status diagram or API shape. This is new
-work, so propose it and wait for yes. When the research ends in a use, copy or build decision, record it in
+Present the design as a table, status diagram or API shape, opening with what it deletes or
+folds in the existing backend. A feature the owner has not asked for waits for a yes. When the research ends in a use, copy or build decision, record it in
 `docs/<thing>-is-<choice>.md` as `prior-art` describes.

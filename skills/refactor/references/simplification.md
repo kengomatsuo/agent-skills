@@ -2,7 +2,7 @@
 
 Adapted from addyosmani/agent-skills `code-simplification` at aeac41d, MIT, Copyright (c) 2025 Addy Osmani.
 
-The commit rules and the whole-repo rule are in [SKILL.md](../SKILL.md). This file
+The delete-first rule and the whole-repo rule are in [SKILL.md](../SKILL.md). This file
 holds the judgment for one function or one small area: what to look for, what to leave alone,
 and where a simplification goes wrong. Measured thresholds (size, nesting, parameter count)
 and the comment convention belong to `debt-review`: see
@@ -33,9 +33,8 @@ Three more conditions hold for every change:
 - **The project's style.** Read `CLAUDE.md`, `.claude/rules/` and the neighbouring files, then
   match their import order, declaration style, naming, error handling and type depth. A
   change that adds a second style is churn.
-- **Only the code the task touches.** Tidy what you changed or are about to build on. Code
-  elsewhere stays out of this commit; a change that reaches the whole repo follows the
-  whole-repo rule in SKILL.md.
+- **Every place it lives.** A simplification that holds in one copy is made in all of them, or
+  the copies become one.
 
 ## Understand the code first
 
@@ -81,10 +80,10 @@ Each row is a signal, not a quota. Where `debt-review` gives a threshold, use it
 - **Counting lines.** See the test above.
 - **Removing error handling to make code look cleaner.** That is a behaviour change.
 - **Making a hot path slower.** Where a measurement shows the plain version loses, keep it.
-- **Simplifying code about to be rewritten.** Leave throwaway code alone.
+- **Simplifying code about to be rewritten.** Rewrite it instead.
 
-Prop drilling through several components is a design question (context or composition). Flag
-it to the owner; do not refactor it as part of a tidy-up.
+Prop drilling through several components is fixed at its root: composition, or one owner of
+the value that the components read.
 
 ## TypeScript and JavaScript
 
@@ -200,11 +199,11 @@ string files; only identifiers are English.
 |---|---|
 | "It works, leave it" | Code that is hard to read is hard to fix when it breaks. |
 | "Fewer lines is simpler" | Comprehension speed is the measure. |
-| "I will tidy this unrelated code too" | Noisy diff, unplanned regressions. Stay in scope. |
+| "That is outside my task" | On a sweep or a rebuild, what was found is fixed. |
 | "The types document it" | Types give structure. A name gives intent. |
 | "The abstraction might help later" | Delete it now, add it when a second caller exists. |
 | "The author must have had a reason" | Check `git blame`. Often the reason is gone. |
-| "I will refactor while I add the feature" | Two commits, refactor first. |
+| "I will add the feature, then refactor" | Delete the weak shape first; the feature is built on the new one. |
 
 Undo the step and look again when any of these appears:
 
@@ -213,4 +212,4 @@ Undo the step and look again when any of these appears:
 - Names changed to your taste, away from the project's.
 - Error handling went missing.
 - You edited code you do not fully understand.
-- One commit holds many simplifications, or code outside the task.
+- The old shape still stands beside the new one.

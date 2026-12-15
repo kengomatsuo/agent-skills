@@ -2,7 +2,7 @@
 
 Adapted from addyosmani/agent-skills `deprecation-and-migration` at aeac41d, MIT, Copyright (c) 2025 Addy Osmani.
 
-Read this after the six questions in `SKILL.md`, when the change removes or replaces something: an RPC, a route, a feature, a library, a whole service. The questions say what the change reaches; this page says how to move what it reaches off the old thing before the old thing goes. Database columns and tables follow `schema-change` (expand, backfill, move readers, wait out clients, drop). An API that only grows follows `backend-research`'s `references/interface-design.md` (additive changes, one version).
+Read this after the six questions in `SKILL.md`, only when real users run a build that still calls the thing being removed: an RPC, a route, a feature, a library, a whole service. Without them, delete the old thing and build the new one in one change. The questions say what the change reaches; this page says how to move what it reaches off the old thing before the old thing goes. Database columns and tables follow `schema-change` (expand, backfill, move readers, wait out clients, drop). An API that only grows follows `backend-research`'s `references/interface-design.md` (additive changes, one version).
 
 ## Contents
 
@@ -19,11 +19,11 @@ Every line kept costs tests, upgrades, security patches and attention from whoev
 
 1. Does the old thing still do something nothing else does? Then it stays.
 2. Who uses it? Count from the callers search, the database search and the production logs, never from memory.
-3. Does the replacement exist and run in production? If not, build it first.
+3. Does the replacement cover what those users do? If not, it is not ready to replace anything.
 4. What does each user's move cost? A move you can script, you make yourself.
 5. What does keeping it cost: a vulnerable dependency, a second code path in every change, a test suite nobody trusts?
 
-Removing a feature people use, or replacing a service, is a new design direction: propose it to the owner with these five answers before starting. Deleting code with zero users found by questions 1 to 3 is a cleanup and needs no proposal.
+Removing a feature people use, or replacing a service, is a new design direction: propose it to the owner with these five answers before starting, unless the owner asked for it. Deleting code with zero users found by questions 1 to 3 is a cleanup and needs no proposal.
 
 When building something new, ask how it would be removed in three years. A narrow interface and a single entry point make that cheap.
 
@@ -36,13 +36,13 @@ In this house the users of old code are the owner's own apps and the clients sti
 | Advisory | the old path is safe and only costs upkeep | keep it working, route new work to the replacement, remove it once logs show no use |
 | Compulsory | the old path is unsafe, or blocks a change that cannot wait | a minimum-version gate for native builds, a reload for PWAs and wall devices, then removal on a date the owner sets |
 
-Default to advisory. A compulsory move on a native app means an App Store or Play release first, so the date follows review times, never the reverse.
+A compulsory move on a native app means an App Store or Play release first, so the date follows review times, never the reverse.
 
 ## The four steps
 
 1. **Build the replacement** and run it in production for the cases the old path covers. A replacement that is "better in theory" has not started.
 2. **Write the move down.** One `docs/<subject>.md` page says what replaces what, why, and the steps; a `@deprecated` JSDoc tag on the old symbol points at it.
-3. **Move users one at a time.** For each caller: switch it, run the checks that cover it, remove its reference to the old path. A caller per commit keeps each step reversible.
+3. **Move users one at a time.** For each caller: switch it, run the checks that cover it, remove its reference to the old path.
 4. **Remove the old path** only when callers, database objects and production logs all show zero use: the code, its tests, its config, its generated artefacts and the `@deprecated` notes, in one change, with the check from question 6 proving nothing still reaches it.
 
 A new feature added to the old path while the move runs is a defect: it goes into the replacement.
@@ -69,7 +69,7 @@ Code with live callers and no one maintaining it: failing tests left failing, a 
 ## Done when
 
 - The replacement ran in production for every case the old path covered.
-- Every caller moved, each in its own commit, each passing the checks that cover it; the full gate runs at ship (the project's release check).
+- Every caller moved and passes the checks that cover it; the full gate runs at ship (the project's release check).
 - Logs, the callers search and the database search show zero use.
 - The old code, tests, config, generated files and `@deprecated` notes are gone.
 - A named check fails if anything reaches the old path again.

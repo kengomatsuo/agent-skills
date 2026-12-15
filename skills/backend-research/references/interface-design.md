@@ -35,7 +35,7 @@ An interface is any surface where one piece of code talks to another: an RPC, an
 
 **Contract first.** Write the types and the one-line behaviour of each call before the body: input, output, the errors it can return, whether a retry is safe. For an RPC that is the signature and a comment above `create function`. For a Worker route it is the input and output types in a shared package. The contract in the migration or the types file is the documentation; a prose spec drifts.
 
-**Add; do not change in place.** A new optional field, a new optional parameter with a default, a new enum value that old clients can ignore. A field's type, its presence and its meaning stay as running clients know them. When a shape truly must change, add the new one beside the old, move the clients, then remove the old through `blast-radius`'s `references/deprecation-and-migration.md`.
+**Change the shape in place; keep the old one only for a client that still runs.** With no build in outside users' hands, the old field or call is deleted and its callers move in the same change. Where such a build exists, its fields keep their type and meaning until it has moved, and the old shape then goes through `blast-radius`'s `references/deprecation-and-migration.md`.
 
 **One version at a time.** Avoid asking a consumer to pick between `v1` and `v2` of the same call. Two versions double the maintenance and split the bug fixes. Extend the one that exists. A parallel version is the last resort, and it needs a written removal date.
 
@@ -62,7 +62,7 @@ Validate where outside input enters, once, and let the types carry it inward.
 
 - Add a parameter to an RPC with `default null`, and drop the old signature in the same migration. Two overloads side by side can leave PostgREST unable to pick one, so the call fails. Pin signatures with a test.
 - An Expo build or a SwiftUI app in the store calls the old shape until its user updates. Run `blast-radius` before a change and keep the old shape working until the last supported build has moved.
-- A field that clients read is removed in three steps: stop writing it, wait out the supported builds, drop it.
+- A field that a shipped build in users' hands still reads is dropped once that build has moved.
 - A new enum value is a breaking change for any client that switches exhaustively. Say so in the contract and ship the client that handles it first.
 
 ## Idempotency
@@ -143,7 +143,7 @@ Show the API as a table: call, input type, output type, errors, retry-safe yes o
 - [ ] One error shape per surface
 - [ ] Validation sits at the database or edge boundary, with identity and money from the server
 - [ ] Every list is bounded
-- [ ] Every new field and parameter is optional with a default
+- [ ] What the design deletes or folds is listed first
 - [ ] Every write a retry could double honours a key, claimed atomically
 - [ ] The in-flight duplicate answer and the unknown outcome are chosen on purpose
 - [ ] Old client builds still work, checked with `blast-radius`

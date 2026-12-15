@@ -1,10 +1,10 @@
 ---
 name: refactor
-description: "Changes code shape without changing behaviour: extract, rename, move, split, deduplicate. Use before cleaning up or simplifying existing code."
+description: "Rebuilds code shape from the root: delete, extract, rename, move, split, deduplicate. Use before cleaning up or simplifying existing code."
 user-invocable: true
 ---
 
-# A refactor changes shape and nothing else
+# A refactor rebuilds the shape from its root
 
 > **Local notes.** If `~/.claude/skill-notes/refactor.md` exists, read it before starting. It
 > holds this user's own folders, project rules and examples, and where it disagrees with
@@ -12,14 +12,15 @@ user-invocable: true
 
 Two rules decide almost every question here.
 
-**A commit is a refactor or a behaviour change, not both.** A rename mixed into a bug
-fix makes the fix unreviewable and un-revertable, and `git log -S` stops finding when the
-behaviour actually moved. Split them, refactor first.
+**The plan says what is deleted, then what replaces it.** A plan that keeps the old shape and
+adds to it (a new field beside the old one, a rename on screen only, a layer on top) is a
+patch, not a refactor. A shape built wrong is rebuilt, judged against how mature open-source
+code builds the same thing.
 
 **A change that reaches the whole repo (a rename, a convention, a migration) is done whole,
-by codemod, in its own commit, and the report names the file count; one that changes what
-users see or a public contract is proposed first.** When joining a
-codebase that already mixes two conventions, match the file you are editing and say so.
+by codemod, and the report names the file count.** One nobody asked for that changes what
+users see or a public contract is proposed first. A codebase that mixes two conventions ends
+with one.
 
 ## Before
 
@@ -30,8 +31,8 @@ codebase that already mixes two conventions, match the file you are editing and 
    record the numbers. Where none does, write it first — a refactor with no test is a
    rewrite with optimism. `blind-audit` is the method when the subsystem is large.
 3. **Read the neighbours.** The sibling screen for UI; for anything else, the sibling module
-   that does the same job. The target shape is the one the codebase already uses, not the
-   one you would pick from scratch.
+   that does the same job. A shape the code repeats is the target only when it is sound; a
+   weak one is replaced everywhere it appears.
 
 ## During
 
@@ -45,13 +46,13 @@ codebase that already mixes two conventions, match the file you are editing and 
   [its JSDoc convention](../debt-review/references/jsdoc.md)). An inline comment stays only for
   a hazard no name can carry. A name that needs many words belongs to a thing that does too
   much.
-- Simplify what the task touched or is about to build on, and leave other code as it is. The
+- The scope is what was asked: a sweep or a rebuild covers the whole codebase, found by
+  measurement, and everything found is fixed. The
   catalogue of signals, the equivalence traps and the TypeScript, Python and React examples
   are in [references/simplification.md](references/simplification.md).
 - Understand before removing: what calls it, which test pins it, what `git blame` says. A guard
   with no known reason stays until you find one.
-- A change that would touch more than 500 lines by hand gets a codemod or AST transform, in
-  its own commit.
+- A change that would touch more than 500 lines by hand gets a codemod or AST transform.
 - Values keep coming from tokens and config. A refactor is not the moment a literal
   appears.
 
@@ -61,15 +62,13 @@ codebase that already mixes two conventions, match the file you are editing and 
 |---|---|
 | "Simplifying" a guard that was load-bearing | a behaviour change — find why the guard exists first |
 | Replacing a hand-rolled thing with a library | a dependency decision — `prior-art` first |
-| Reformatting a file you also edited | two commits |
 | Deleting an unused export | check `blast-radius` question 1 for string callers before believing "unused" |
-| Renaming to a convention this repo does not use | a whole-repo change — its own commit |
+| Renaming to a convention this repo does not use | a whole-repo change, done whole |
 
 ## After
 
 - The checks that cover the touched files pass, with no test edited to pass; the full gate runs at ship (the project's own ship check).
-- The diff reads as shape-only. Anything in it that changes an output is the thing you
-  said you were not doing.
+- Every output that changed is one you meant to change, and the report names it.
 - The commit subject says what the shape now is: `Move scanCue to scan-dedup, which imports
   nothing`.
 

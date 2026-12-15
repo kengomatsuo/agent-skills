@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Finds everything a delete, rename or signature change can break and moves users off first. Use before deleting, renaming, deprecating or replacing anything shared."
+description: "Finds everything a delete, rename or signature change can break, so all of it goes in one change. Use before deleting, renaming, deprecating or replacing anything shared."
 user-invocable: true
 ---
 
@@ -49,8 +49,9 @@ The clients that outlive a deploy, in descending patience:
 - **A device that never reloads.** A till, a kitchen display, a board on a wall. These are
   the ones that find deleted routes.
 
-A removal is therefore two deploys: stop producing it, wait out the clients, then delete —
-add the new path, run both in parallel, and only then remove the old one.
+With such clients in real users' hands, what they still call stays on the server until they
+have moved. Everything else goes in the same change that replaces it: an app with no outside
+users, or code only this repo calls, never runs the old path beside the new one.
 
 Removing or replacing a feature, an API, a library or a service follows
 [references/deprecation-and-migration.md](references/deprecation-and-migration.md): decide,
