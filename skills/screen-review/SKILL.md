@@ -10,7 +10,7 @@ user-invocable: true
 > holds this user's own folders, project rules and examples, and where it disagrees with
 > this file, it wins.
 
-Read `ui-patterns` only when the screen has motion, states or tokens in question; the project's own tokens win over it; its `audit-checklist.md` lists what to look for on the screenshots.
+When the screen has motion, states or tokens in question, the project's own tokens and screen rules decide; the "What to check" table below lists what to look for on the screenshots.
 
 A layout claim made from source is a hypothesis. Overflow, contrast, a control the
 row swallows, a sheet that travels past the viewport, a skeleton the wrong height — none

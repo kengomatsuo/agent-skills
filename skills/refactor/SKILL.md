@@ -67,7 +67,7 @@ codebase that already mixes two conventions, match the file you are editing and 
 
 ## After
 
-- The checks that cover the touched files pass, with no test edited to pass; the full gate runs at ship (`ship-gate`).
+- The checks that cover the touched files pass, with no test edited to pass; the full gate runs at ship (the project's own ship check).
 - The diff reads as shape-only. Anything in it that changes an output is the thing you
   said you were not doing.
 - The commit subject says what the shape now is: `Move scanCue to scan-dedup, which imports

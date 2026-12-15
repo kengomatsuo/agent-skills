@@ -1,6 +1,6 @@
 ---
 name: ui-copy
-description: "Decides which on-screen text may exist and deletes the rest; audits a repo's strings. Use before writing any UI string or when the UI is wordy."
+description: "Use BEFORE writing or cutting on-screen text (empty states, labels, errors, onboarding) or when UI copy is wordy. Decides which strings may exist, deletes the rest and audits a repo's strings."
 user-invocable: true
 ---
 
@@ -9,8 +9,6 @@ user-invocable: true
 > **Local notes.** If `~/.claude/skill-notes/ui-copy.md` exists, read it before starting. It
 > holds this user's own folders, project rules and examples, and where it disagrees with
 > this file, it wins.
-
-Read `ui-patterns` only when the screen has motion, states or tokens in question; the project's own tokens win over it.
 
 **The app is not talking to the developer.** Verbose text that explains the build makes
 an app read like a conversation between the agent and the developer. An agent that just built a feature knows why the feature is
@@ -35,7 +33,7 @@ Run this one first. Text you delete needs no voice.
 - ✗ "Bisa juga dari pencarian: ketik retur pak budi di Ctrl K, yang dibaca sebagai Retur Pelanggan PAK BUDI. Atau dari nota yang dibuka, lewat Retur barang." ✓ delete it; the control carries its label and a shortcut shows as a hint on it.
 - ✗ "Difoto Dewi, 24/10/2026 09.12" and "Pak Agus, pemilik, 20/10/2026 08.15" ✓ avatar, name, quiet role, timestamp in its own column.
 
-Layout of the fixed forms: `ui-patterns` references/ai-tells.md ("A sentence that narrates the data or explains the screen") and references/layout.md ("Numbers, identifiers and metadata"). The audit lists `sentence-shaped` and `comma-metadata` strings; on a screen that may speak, a `sentence-shaped` hit is a line to reread.
+The fixed forms: a value with its label, identifiers and numbers in their own columns, metadata (who, role, when) as separate fields, never a sentence around them. The audit lists `sentence-shaped` and `comma-metadata` strings; on a screen that may speak, a `sentence-shaped` hit is a line to reread.
 
 ## The audit — run it before you claim a screen is done
 

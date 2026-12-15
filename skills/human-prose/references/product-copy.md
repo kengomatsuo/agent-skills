@@ -14,8 +14,8 @@ wrong", no apologies.
 **Empty states.** Say what goes here and how to add the first one. Skip the illustration
 caption that says "Nothing here yet!"
 
-**Commit messages.** Follow the repo's own convention (the house one is the `house-commit`
-skill). Say what changed and why.
+**Commit messages.** Follow the repo's own convention, or the user's where they set one. Say
+what changed and why.
 
 **Docs and READMEs.** Open with what the thing does and who it is for. Cut "In this
 guide, we will explore", "Let's dive in", and the closing "Conclusion" section that
