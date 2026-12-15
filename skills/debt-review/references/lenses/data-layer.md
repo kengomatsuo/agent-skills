@@ -10,8 +10,9 @@ Report; do not edit.
 - Report fields
 
 Read the project's rules first (CLAUDE.md, `.claude/rules/`, the schema docs, the migration
-rules). A documented convention beats every heuristic below. Migrations that already shipped
-are append-only: a finding on one proposes a new migration, never an edit.
+rules). A documented convention beats every heuristic below. The fix goes where
+the project places migrations: in the file that owns the object when it edits them in place, in a new
+one when its shipped migrations are append-only.
 
 **Measure, do not guess.** A cost claim comes from a plan or from counters, taken on data of the
 size production has. `EXPLAIN` shows the plan; `EXPLAIN ANALYZE` executes the statement and
@@ -122,7 +123,7 @@ Never trade a security rule for speed. A check that is slow is made faster in pl
 a `select` wrapper, a helper), and the policy's meaning is pinned by its test before and after.
 
 Each finding: `file:line` or migration name, the statement or path, the measurement (plan
-excerpt, `calls`, time, or the query to run), the fix as a new migration, and the number it must
+excerpt, `calls`, time, or the query to run), the fix, and the number it must
 reach. If nothing qualifies, say so. The coordinator merges the reports, so give each finding
 once, in these fields.
 

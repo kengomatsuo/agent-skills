@@ -32,7 +32,7 @@ Where each principle is checked:
 | Principle | Lens |
 |---|---|
 | KISS | structure (layers, nesting), duplication (speculative generality), slop (premature structure) |
-| DRY, rule of three, wrong abstraction | duplication |
+| DRY, the second copy, wrong abstraction | duplication |
 | YAGNI | duplication, dead code (options nothing sets), slop (compatibility for nothing) |
 | SOLID: single responsibility | structure (divergent change) |
 | SOLID: open-closed | duplication (repeated switches) |
@@ -78,6 +78,6 @@ Drop what fails. Keep what you could not check, marked UNSURE, at the bottom.
 ("11 requests on open, target 3"), a plan that must show an index scan, a constraint that
 rejects the bad row, a test that fails without the change. A finding with no end state is not
 finished. **Cost to keep** is concrete ("every new tender type edits these three switches"), never
-"hurts readability". **Effort** is S (one commit), M (a few commits) or L (needs path C).
+"hurts readability". **Effort** is S, M or L (needs path C), by work.
 Order by cost × hotspot rank, then effort. Show the top of the table in the reply.
 

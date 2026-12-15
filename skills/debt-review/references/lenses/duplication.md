@@ -17,8 +17,8 @@ Look for:
    one should be the single source and how the others read it (import, generated type,
    database function, config).
 2. **Clones from the report.** For each clone pair, decide: same rule (merge) or coincidence
-   (leave, say why). A clone is worth merging when the third copy appears (rule of three) or
-   when the two copies have ALREADY drifted, which is the stronger signal: quote the drift.
+   (leave, say why). Two copies of one rule are merged; where they have ALREADY
+   drifted, quote the drift, because it is a live bug.
 3. **Missed reuse.** New code that re-implements a helper, a hook, a component or a
    standard-library function that the codebase or runtime already has. Name the existing
    symbol and its file. Check behaviour matches for the inputs in play before claiming it.

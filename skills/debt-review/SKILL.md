@@ -4,13 +4,17 @@ description: "PR review and maintainability audit: tests first, mutation check, 
 user-invocable: true
 ---
 
-# Debt is measured, modelled, planned, then paid one commit at a time
+# Debt is measured, modelled, planned, then paid from the root
 
 > **Local notes.** If `~/.claude/skill-notes/debt-review.md` exists, read it before starting.
 > It holds this user's own projects, exceptions and commands, and where it disagrees with this
 > file, it wins.
 
-Four rules decide most questions here.
+Five rules decide most questions here.
+
+**DELETE FIRST.** Every plan and every fix opens with what is deleted, then what replaces it.
+No old path stays beside the new one, and every debt and bug found inside the scope is fixed,
+never noted and left.
 
 **Rank by cost, not by ugliness.** Most changes land in a few files. Debt in a file that
 changed 400 times this half-year costs every one of those changes; the same debt in a file
@@ -53,8 +57,6 @@ The twelve lens prompts: [Structure](references/lenses/structure.md), [Duplicati
 | A long file that is data (catalogues, manifests, test tables, migrations) | size is its job |
 | A seam with a test adapter and a real one | two adapters make it a real seam |
 | A guard at a trust boundary | the floor |
-| Code nobody will change this year | cost is near zero; note it, fix nothing |
-| A rewrite that "would be cleaner" | a rewrite is a project: path C, proposed separately |
 
 ## Evaluations
 

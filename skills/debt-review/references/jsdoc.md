@@ -19,8 +19,7 @@ ordering trap), in one short line.
 
 ## When to write a block
 
-- Every exported function, class, type, interface and constant gets one. Non-exported
-  symbols get one only when name and type do not say what they are for.
+- A symbol gets one when its name and types do not carry the contract, exported or not.
 - A block that repeats the name is worse than none: `/** The user id. */ userId` is a
   finding. Google's guide gives `@param fooBarService The Bar service for the Foo
   application.` as the example of what not to write.

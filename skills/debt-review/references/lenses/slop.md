@@ -23,8 +23,7 @@ Look for:
    logs and rethrows with nothing added; an empty `.catch`. The failure must stay visible.
 4. **Type dodges.** An `any` or `as unknown as` added only to silence the compiler.
 5. **Premature structure.** A helper with one caller, a factory with one product, an
-   options object nothing passes, a wrapper that renames another call. Three similar lines
-   beat a premature abstraction.
+   options object nothing passes, a wrapper that renames another call.
 6. **Compatibility hacks for nothing.** Re-exports, renamed `_unused` variables, `// removed`
    markers, fallbacks for a shape no caller sends.
 7. **Leftovers.** `console.log` and entry/exit logging, TODO placeholders, a hardcoded

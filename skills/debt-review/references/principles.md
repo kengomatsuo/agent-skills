@@ -4,7 +4,7 @@
 - How to use this file
 - KISS
 - DRY
-- Rule of three
+- The second copy
 - The wrong abstraction
 - YAGNI
 - Beck's four rules of simple design
@@ -42,15 +42,13 @@ two copies that have already drifted apart.
 **Wrong when:** two blocks look alike but encode rules that will change for different reasons.
 Merging them makes every change to one a risk to the other.
 
-## Rule of three
+## The second copy
 
-**Says:** write it once; copy it the second time with a wince; extract on the third. Fowler's
-*Refactoring* gives it as Don Roberts' rule (secondary source checked:
-https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)).
-**Spot:** the third copy of the same shape.
-**Fix:** extract, with the name of the rule the three share.
-**Wrong when:** the two copies have already drifted on something that should be the same:
-then two is enough, because the drift is a live bug.
+**Says:** the change that would add a second copy of a rule or a shape folds both into one
+function or list first.
+**Spot:** a block edited from a neighbour; the same condition, query or row in two files.
+**Fix:** one function or component, with the name of what the two share; both call it.
+**Wrong when:** the two only look alike and encode different rules (see DRY).
 
 ## The wrong abstraction
 

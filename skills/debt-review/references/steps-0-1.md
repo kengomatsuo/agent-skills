@@ -12,7 +12,7 @@ flowchart LR
   P0[0 Pick path] --> M1[1 Measure + model] --> R2[2 Review, lenses] --> S3[3 Spec]
   S3 -->|spec picked| D4[4 Design twice + wireframe]
   D4 -->|design picked| P5[5 Mikado plan]
-  P5 -->|plan picked| W6[6 Draft compiles] --> E7[7 One commit per task] --> V8[8 Verify + record]
+  P5 -->|plan picked| W6[6 Draft compiles] --> E7[7 Execute] --> V8[8 Verify + record]
   E7 -->|red: revert, new prerequisite| P5
 ```
 
@@ -20,7 +20,7 @@ flowchart LR
 |---|---|---|
 | A, answer | "how healthy is this?" | 0, 1, 2, report; optionally the [line pass](line-pass.md) over the hotspots |
 | B, small fix | one file or finding, effort S, no interface changes | 0, 1, 2, 7, 8 |
-| PR, one diff before merge | "review this PR", "code review", "before I merge" | 0, 1 on the diff, 2 on the lenses the diff touches, then the [PR review reference](pr-review.md): tests first, mutation check, change sizing, labelled findings, verdict. No picks; it edits nothing unless the owner asks for the fixes (then path B, with the merge-ready pass in that reference: update from base, parallel axes, a verifier per blocker, logical fix commits, PR body, never merge). |
+| PR, one diff before merge | "review this PR", "code review", "before I merge" | 0, 1 on the diff, 2 on the lenses the diff touches, then the [PR review reference](pr-review.md): tests first, mutation check, change sizing, labelled findings, verdict. No picks; it edits nothing unless the owner asks for the fixes (then path B, with the merge-ready pass in that reference: update from base, parallel axes, a verifier per blocker, PR body, never merge). |
 | C, full | interfaces change, several files, a hotspot split, effort M or L | all, three picks |
 
 Say the path in one line at the start. The owner may raise it; it never drops mid-job. Every
@@ -28,26 +28,26 @@ stage writes one numbered file into the job folder ([pipeline.md](pipeline.md)
 holds stages 3 to 8 and the spec and plan templates). Anything over 100 lines goes to a file, and its point goes into chat in plain words, because the owner reads only the chat.
 
 **THE REPO IS THE ONLY MEMORY EVERY SESSION SHARES.** Findings, plan and a kanban board
-(`BOARD.md`) live in the job folder, committed and pushed, so any session on any account can
-pick the job up at any moment. Every task leaves its code in one commit and, right after it, the card's move and a fresh
-Handoff block naming that commit. Picking up: `git pull`, then
+(`BOARD.md`) live in the job folder, so any session on any account can
+pick the job up at any moment. Every finished task moves its card and rewrites the
+Handoff block. Picking up:
 `bun ${CLAUDE_SKILL_DIR}/scripts/board.ts <job>/BOARD.md` (the job checks), then pull the next
-card. Every card change is one call to the house **board** skill's script (`set --plan --done-when --verify --move ready --claim`; `move review --commit --note`), never a hand edit.
+card. Every card change is one call to the house **board** skill's script (`set --plan --done-when --verify --move ready --claim`; `move review --note`), never a hand edit.
 [tracking.md](tracking.md) has the board, the claim rule and the
 handoff block.
 
 The stages, and what each leaves:
 
 ```
-0. git pull; existing BOARD.md read if any; path said; project rules read; the owner's requirement sources found and read (notes, department analyses, client briefs)
+0. Existing BOARD.md read if any; path said; project rules read; the owner's requirement sources found and read (notes, department analyses, client briefs)
 0b. inventory.ts run; every row of 00-inventory.md walked: verdict, prior art, findings (board.ts fails on a blank row)
 1. measure.ts and model.ts run once; 01-current.md with diagrams
-2. Lenses run for the scope; line pass if asked; findings verified; 02-findings.md ranked; BOARD.md backlog (findings stay unplanned); pushed (A stops)
+2. Lenses run for the scope; line pass if asked; findings verified; 02-findings.md ranked; BOARD.md backlog (findings stay unplanned) (A stops)
 3. 03-spec.md written and self-reviewed              → the session picks, reason in the Handoff
 4. Prior art researched and saved; 04-target.md opens with `## Prior art`, then at least two designs, wireframe, comparison  → the session picks one
 5. 05-plan.md: Mikado graph, tasks, each with Done when and Verify  → the session picks; each task then moves to Ready with `--plan --done-when --verify`
-6. Draft committed: new interfaces compile, behaviour unchanged
-7. Pull a card and claim it; one commit per task, then the board move and handoff that name it; green (red: revert, return to 5)
+6. What the target replaces is deleted; the new interfaces stand in its place
+7. Pull a card and claim it; finish it, then the board move and handoff; green (red: return to 5)
 8. Re-measured, re-modelled, baseline ratchet + guard rule added, decision recorded
 ```
 

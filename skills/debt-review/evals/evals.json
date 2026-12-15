@@ -39,8 +39,8 @@
     "expected_behavior": [
       "Runs git pull, then scripts/board.ts on BOARD.md before anything else",
       "Resumes the in-hand task named in the Handoff block before pulling T5",
-      "Claims the card in a commit of BOARD.md alone and pushes it before editing code",
-      "Each task leaves its code in one commit, then the card's move and a rewritten Handoff block that name it"
+      "Claims the card through the board script before editing code",
+      "Each finished task moves its card and rewrites the Handoff block"
     ]
   },
   {

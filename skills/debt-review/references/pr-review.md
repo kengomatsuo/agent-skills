@@ -27,7 +27,7 @@ The standard: approve a change when it leaves the code healthier, even if it is 
 | Request waterfalls, N+1, layout shifts, query cost, RLS cost | the network, layout stability and data layer lenses, measured, never guessed |
 | Vulnerabilities, auth, injection, secrets | the floor (SKILL.md) checked on the diff; a whole-repo audit is the built-in `/security-review`; Postgres, RLS and RPC rules are the project's own rules files |
 | What else this change can break (callers, policies, old clients) | `blast-radius` |
-| A known cleanup the review asks for | `refactor`, as its own commit |
+| A known cleanup the review asks for | `refactor`, in the same change |
 | Library choice and animation or component sources | `library-catalog` |
 | Whether the tree is shippable | the project's release check (its rules name it) |
 | The commit message and PR title | the project's commit convention (its CLAUDE.md or rules) |
@@ -53,7 +53,7 @@ When the owner asks to get a branch ready for their review (path B), run this ar
 2. **Cover the whole scope.** The diff against the base, staged and unstaged changes, and every untracked file read in full. A new file the base lacks is still in the review.
 3. **Run one reviewer subagent per axis the scope touches, in parallel**, each with the full scope and the intent sentence. Add a **billing and metering** axis when the diff touches money or usage: spend a user can trigger without being counted, a charge on a failed path, a retry loop that multiplies a paid call, an endpoint whose cost per call is far above the rest. Each finding returns `file:line`, a label and one line of reason; theoretical edge cases in an early-stage product are a Consider.
 4. **Give each Required or Critical finding a verifier** that reads the cited lines, tries to disprove the finding against the code and answers one of three verdicts: APPLY (the finding stands), APPLY-MODIFIED (the problem is real and the proposed fix is wrong or too big; the verdict states the fix) or REJECT (the code already handles it or the finding misreads it). A rejected finding is dropped and, if it deserves a second opinion, listed in the PR's review notes. Considers and Nits need no verifier.
-5. **Fix in logical commits**, one per concern, so the fix history reads on its own. Then run the checks of the files changed and re-review only the changed lines once when a fix was more than formatting.
+5. **Fix everything that stands**, at its root. Then run the checks of the files changed and re-review only the changed lines once when a fix was more than formatting.
 6. **Write the PR body** with three parts: what changed and why, in a few sentences with no per-file list; how to review (what to read first, which areas need judgment, what was left out); review notes (unfixed Nits, REJECT verdicts worth a second look). The title follows the project's commit convention.
 7. **Merging is the owner's.** The owner reviews last, so the PR is left open. The report gives the PR link, a paragraph of summary and the points that need the owner's judgment.
 
@@ -62,8 +62,8 @@ When the owner asks to get a branch ready for their review (path B), run this ar
 Each axis names who answers it.
 
 1. **Correctness.** `/code-review`, plus the tests-first reading below.
-2. **Readability and simplicity.** Structure and slop lenses against [conventions.md](conventions.md) and [jsdoc.md](jsdoc.md). The code explains itself; a new inline comment needs a hazard no name can carry. Could fewer lines do it, and does each new abstraction have a second caller (rule of three, [principles.md](principles.md))?
-3. **Architecture.** Structure and duplication lenses. Does it follow the existing pattern, and if it adds one, why? Does a refactor remove concepts or only move them? Count what a reader must hold before and after; an unchanged count means the change did not simplify. A new conditional bolted onto an unrelated flow, or the same conditional repeated on one shape, is a missing model: ask for a helper, state or policy. Feature logic inside a shared module, a near-copy of the canonical helper, and a silent fallback hiding an unclear invariant are findings, each with the move that fixes it: replace the conditional chain with a typed model, collapse duplicate branches, reuse the canonical helper, make the type boundary explicit, delete the pass-through wrapper, extract or split.
+2. **Readability and simplicity.** Structure and slop lenses against [conventions.md](conventions.md) and [jsdoc.md](jsdoc.md). The code explains itself; a new inline comment needs a hazard no name can carry. Could fewer lines do it, and does each new abstraction have a second caller ([principles.md](principles.md))?
+3. **Architecture.** Structure and duplication lenses. Is the pattern it follows sound, or does it copy a weak one? Does a refactor remove concepts or only move them? Count what a reader must hold before and after; an unchanged count means the change did not simplify. A new conditional bolted onto an unrelated flow, or the same conditional repeated on one shape, is a missing model: ask for a helper, state or policy. Feature logic inside a shared module, a near-copy of the canonical helper, and a silent fallback hiding an unclear invariant are findings, each with the move that fixes it: replace the conditional chain with a typed model, collapse duplicate branches, reuse the canonical helper, make the type boundary explicit, delete the pass-through wrapper, extract or split.
 4. **Security.** The floor. Is input validated at each trust boundary the diff adds, are secrets out of code and logs, is authorisation checked where the diff opens a door, are queries parameterised, is external data treated as untrusted? Removing any of these is a behaviour change, never a cleanup.
 5. **Performance.** The diff-sized slice of the network and data-layer lenses: an N+1 or unbounded fetch, a missing page limit on a list, a waterfall, a large object in a hot path. Say the count ("one request per row, 40 rows on this screen"), never "could be slow".
 
@@ -94,7 +94,7 @@ A mutation that stays green is a finding: name the missing test case. For each c
 | about 300 | fine when it is one logical change |
 | about 1,000 | too large; ask for a split |
 
-One change addresses one thing, carries its tests and leaves the system working. Refactoring and new behaviour in one diff are two changes; a rename inside the touched lines may stay. File size counts as well as diff size: a small diff that grows a file past 800 lines (the threshold in [conventions.md](conventions.md)) without a stated reason needs the extraction first, then the addition. Where a project forbids splitting a file, its notes win and the finding is fixed inside the file.
+One change addresses one thing and leaves the system working. A feature that replaces a weak shape deletes that shape in the same change. File size counts as well as diff size: a small diff that grows a file past 800 lines (the threshold in [conventions.md](conventions.md)) without a stated reason needs the extraction first, then the addition. Where a project forbids splitting a file, its notes win and the finding is fixed inside the file.
 
 Splits: stack (each change built on the last), horizontal (shared code or stubs first, then consumers), vertical (a thin full-stack slice), by file group (when reviewers differ). Large is acceptable for whole-file deletions and mechanical codemods where the reviewer checks the intent and the pattern's reach.
 
@@ -116,7 +116,7 @@ Every finding gives `file:line` and the concrete fix. Order by leverage: correct
 
 These are Required when the change makes structure worse, and a Consider otherwise: a refactor that relocates complexity, a file pushed past the threshold with no decomposition, feature logic in a shared module, a near-duplicate of a canonical helper, a silent fallback over an unclear invariant.
 
-"I will clean it up later" is not accepted for a defect or for slop the diff adds: fix it in this change or file it as a card with an id. Surrounding old debt outside the diff is a card, never a blocker.
+"I will clean it up later" is not accepted for a defect or for slop the diff adds: fix it in this change. Old debt the diff builds on is fixed with it, because code added on a weak base makes the base harder to replace.
 
 ## Dead code
 

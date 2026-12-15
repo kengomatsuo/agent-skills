@@ -17,7 +17,7 @@
 ## Where the files go
 
 The job folder, the board and the handoff are in [tracking.md](tracking.md). Each stage
-writes one numbered file there and pushes it, so the next stage, a reviewer, or another
+writes one numbered file there, so the next stage, a reviewer, or another
 session after a hard stop picks up from the repo.
 
 ## Stage 0: pick the path
@@ -63,22 +63,22 @@ For every "must not change" line with no test, write a **characterisation test**
 stage 7: run the code as it is today, record what it actually returns or writes, and assert
 exactly that, odd results included (Michael Feathers' term; it pins what the code does, not
 what it should do). Through the public interface, on real inputs taken from the code's
-callers, fixtures or the database. A bug it reveals goes on the board as its own card; the
-test keeps asserting the current behaviour until that card is done.
+callers, fixtures or the database. A bug it reveals is fixed in
+this job, and the test then asserts the right behaviour.
 
 ## Stage 4: design it twice
 
 **Research first.** Run `prior-art` (and `backend-research` or `code-to-copy` when the answer is code) on the feature the job touches, and save the sources outside the repo. Start `04-target.md` with `## Prior art`: the folder path, a table of project | how it shapes the thing | file, what we take, what we reject and why. A job nothing else has shipped says `## Prior art` then `none found:` and the searches run. `scripts/board.ts` fails without the heading, since a design drawn from the codebase alone repeats the codebase's own shapes.
 
-Draw the target at least two ways, each under a different pull: smallest
-interface; easiest for the most common caller; the shape the codebase already uses elsewhere; the shape the mature projects in `## Prior art` use.
-Spawn one subagent per design, each on Fable at high effort, allowed to write plan files and nothing else. Each design gives:
+Draw the target at least two ways, each under a different pull: least code
+left; smallest interface; easiest for the most common caller; the shape the mature projects in `## Prior art` use.
+Spawn one subagent per design, allowed to write plan files and nothing else. Each design gives:
 
 - a target module diagram (`flowchart`) with the allowed import direction;
 - the **wireframe**: every new or changed module's exported signatures with their JSDoc
   summaries, no bodies, as a `classDiagram` or a TypeScript block;
 - a `sequenceDiagram` for the one or two flows that cross the new seams;
-- what each module hides, and what the old shape's callers must change.
+- what is deleted, what each module hides, and what the old shape's callers must change.
 
 Compare the designs in a table: interface size, what moves, what callers change, risk. Apply
 the deletion test to every new module, and drop any seam with only one implementation.
@@ -92,35 +92,32 @@ Before the graph, answer `~/claude-house-rules/docs/design-questions.md` for the
 change that must happen first. Try the goal; whatever breaks becomes a prerequisite; revert;
 repeat until the leaves can be done without breaking anything. Draw it as `flowchart BT`.
 
-`05-plan.md` (template below) turns the leaves-first order into tasks. Each task is one
-commit that keeps the build and tests green, touches at most about five files, and has no
-"and" in its title. Mark every file `[NEW]`, `[MODIFY]` or `[DELETE]`. A checkpoint (full
+`05-plan.md` (template below) turns the leaves-first order into tasks. Each task touches
+at most about five files and has no "and" in its title. The first tasks delete. Mark every file `[NEW]`, `[MODIFY]` or `[DELETE]`. A checkpoint (full
 scoped checks, a look at the diagrams) every two or three tasks.
 
-For a huge file use branch by abstraction: put the new module's interface in front, move the
-callers to it, move the body behind it, delete the old copy. The build stays green at every
-step. For a wide rename, expand then contract: add the new name, move callers, remove the old.
+No old path stands beside the new one at the end of a task. The one exception is an endpoint a
+shipped client still calls (`blast-radius`). A wide rename is one codemod.
 
 ## Stage 6: draft
 
-Write the wireframe into the repo: the new files with their exported signatures and JSDoc,
-each body delegating to the existing code. It compiles and changes no behaviour. This is the
-first commit, and it proves the target interfaces type-check before any code moves.
+Delete what the target replaces, then write the wireframe in its place: the new files with their
+exported signatures and JSDoc. The compiler's errors are now the list of callers to move. No body
+delegates to the old code.
 
 ## Stage 7: execute
 
 Task by task, in plan order:
 
 1. Read the task; check its "blocked by" tasks are done.
-2. Make the change. Shape only (a bug found is its own commit, before or after).
+2. Make the change, and fix any bug it uncovers at its root.
 3. Run its verification command and read the output.
-4. Green: commit with the task's message. Red: revert, write the new prerequisite into the
-   plan, return to stage 5 for that branch of the graph.
+4. Green: move the card. Red: write the new prerequisite into the
+   plan and return to stage 5 for that branch of the graph.
 
 The board tracks every task (tracking.md). Where reality forces a change to the plan, write a
-`Ruling:` line under the task in `05-plan.md` in the same commit. Delete the old shape once
-nothing reaches it. A change that reaches the whole repo is done whole, by codemod, in its own
-commit. Use the project's `refactor` skill where it has one.
+`Ruling:` line under the task in `05-plan.md`. A change that reaches the whole repo is done
+whole, by codemod. Use the project's `refactor` skill where it has one.
 
 ## Stage 8: verify and record
 
@@ -135,8 +132,7 @@ the numbers beside stage 1's. Then make the target permanent:
 - **the ratchet**: commit the new `summary.json` as `baseline.json` in the job folder, and run
   `measure.ts --baseline=<job>/baseline.json <scope>` in the project's release check, never on commit or push.
   It exits 1 when any count (unused code, cycles, cloned lines, functions over a limit) grew,
-  so the debt paid cannot quietly come back; a deliberate rise updates the baseline in the
-  same commit, with the reason in its message;
+  so the debt paid cannot quietly come back;
 - a dependency-cruiser rule (or the project's lint) that forbids the old import directions, so
   the structure cannot drift back;
 - the architecture decision in the project's docs (the one-line rule where the project keeps
@@ -198,7 +194,7 @@ flowchart BT
 ## Tasks
 ### T1 <title, no "and">
 - Blocked by: none
-- Files: [NEW] path, [MODIFY] path:lines, [DELETE] path
+- Files: [DELETE] path, [MODIFY] path:lines, [NEW] path
 - Interfaces: consumes `…`, produces `…`
 - Contexts: <each context it opens in, or n/a: why> (design-questions.md §1)
 - Neighbours: <exits, other routes, ownership, replay, partial failure, lock order, time, old client; each a check or n/a: why> (§2)
@@ -206,6 +202,5 @@ flowchart BT
 - Done when: <the checks that prove it>
 - Verify: `<command>` → <expected>
 - Revert if: <what red means>
-- Commit: <message>
 
 ```
