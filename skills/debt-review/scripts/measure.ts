@@ -2,7 +2,7 @@
 // Measures debt once; lenses read the saved report.
 // Usage: bun measure.ts --out=<dir> [--since=6.months] [--top=20] [--baseline=<summary.json>] [path...]
 // --baseline exits 1 when any count grew: the ratchet.
-// Needs git and bun. knip, jscpd and eslint run through bunx when the project fits.
+// Needs git and bun. knip and jscpd run through bunx, and bun lint measures complexity, when the project fits.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isGenerated } from "./generated.ts";
@@ -117,7 +117,7 @@ if (isJsProject) {
   } else notes.push(`jscpd wrote no report: ${(j.stderr || j.stdout).split("\n").slice(-3).join(" ")}`);
 }
 
-// 4. ESLint complexity on the scope, or on the top hotspots
+// 4. Complexity limits on the scope, or on the top hotspots
 const hasEslint = isJsProject && ["eslint.config.js", "eslint.config.mjs", "eslint.config.ts", "eslint.config.cjs"].some(existsSync);
 if (hasEslint) {
   const lintable = /\.(ts|tsx|js|jsx|mjs)$/;
@@ -128,8 +128,8 @@ if (hasEslint) {
     "max-params": ["warn", 4],
     "max-lines-per-function": ["warn", { max: 50, skipBlankLines: true, skipComments: true }],
   };
-  const e = run(["bunx", "eslint", "-f", "json", "--no-warn-ignored", ...Object.entries(rules).flatMap(([r, v]) => ["--rule", JSON.stringify({ [r]: v })]), ...files]);
-  writeFileSync(join(out, "eslint.json"), e.stdout);
+  const e = run(["bun", "lint", "--no-script", "--format", "json", "--no-warn-ignored", ...Object.entries(rules).flatMap(([r, v]) => ["--rule", JSON.stringify({ [r]: v })]), ...files]);
+  writeFileSync(join(out, "lint.json"), e.stdout);
   try {
     const results: { filePath: string; messages: { ruleId: string; line: number; message: string }[] }[] = JSON.parse(e.stdout);
     const root = process.cwd() + "/";
@@ -138,12 +138,12 @@ if (hasEslint) {
     const byRule: Record<string, number> = {};
     for (const h of hits) byRule[h.ruleId] = (byRule[h.ruleId] ?? 0) + 1;
     for (const [rule, n] of Object.entries(byRule)) summary[rule] = n;
-    report.push(`## Over the limits (ESLint, ${files.length} files)`, ``,
+    report.push(`## Over the limits (bun lint, ${files.length} files)`, ``,
       Object.entries(byRule).map(([r, n]) => `${r}: ${n}`).join(", ") || "none", ``,
       `| rule | where | message |`, `|---|---|---|`,
       ...hits.slice(0, 80).map((h) => `| ${h.ruleId} | ${h.file}:${h.line} | ${h.message.replace(/\|/g, "/")} |`), ``);
   } catch {
-    notes.push(`eslint produced no JSON: ${e.stderr.split("\n").slice(0, 3).join(" ")}`);
+    notes.push(`bun lint produced no JSON: ${e.stderr.split("\n").slice(0, 3).join(" ")}`);
   }
 } else if (!isJsProject) {
   const hasJs = [...tracked].some((f) => /\.(ts|tsx|js|jsx|mjs)$/.test(f));
