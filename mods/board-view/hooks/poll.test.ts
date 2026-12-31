@@ -36,7 +36,6 @@ async function twoMinutes($: any, on: any, panes: { id: string; title: string; i
 
 test('a pane the engine no longer lists stops the polling at the next check', async ($, on) => {
   const calls = await twoMinutes($, on, [])
-  console.log('GONE per 2 min', JSON.stringify(calls))
   expect(calls.list).toBe(14)
   expect(calls.panes).toBe(1)
 })

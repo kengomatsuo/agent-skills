@@ -8,7 +8,9 @@ export { barCells }
 /** One lane as the hooks module hands it over: plain data only, its tree as flat rows. */
 export type LaneData = { key: string; name: string; color: string; count: number; hint: string; rows: Row[] }
 export type CardDetail = { id: string; columnKey: string; columnName: string; title: string; blocked: boolean; fields: { label: string; value: string }[]; notes: string[] }
-export type LanesProps = { lanes: LaneData[]; board: string; minWidth: number; fill: string; hairline: string; card: string; surface?: string; detail: CardDetail | null }
+/** `fill` is a lane's and the shown picker segment's, `well` a parent's box; absent, none is drawn. */
+export type LaneColors = { fill?: string; well?: string; laneEdge: string; shownEdge: string; hairline: string; card: string }
+export type LanesProps = { lanes: LaneData[]; board: string; minWidth: number; surface?: string; detail: CardDetail | null } & LaneColors
 /** `shown` and `open` are keyed `<lane>:<parent id>` (`<lane>:` for the lane's top level); a group nobody pressed follows the lane's default. */
 type LanesState = { first: number; dragFrom: number | null; downAt: { x: number; y: number } | null; shown: Record<string, number>; open: Record<string, boolean>; board: string }
 
@@ -17,8 +19,7 @@ const PAGE = 30
 const DRAW_CARDS = 114
 /** A parent's header (bar, chips, meta) serialises about twice a card, so it spends that much of the budget. */
 const SECTION_COST = 2
-/** A parent's well is one step darker than the lane; the bar's track is the hairline's grey. */
-const WELL = '#0000001a'
+/** The bar's track is the hairline's grey. */
 const TRACK = '#80808040'
 const NBSP = '\u00a0'
 /** One line glyph per section, picked for equal size in the system font. */
@@ -219,7 +220,7 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
     const figure = `${r.fin}/${r.tot}`
     const title = clip(r.title ?? '', Math.max(8, textChars(w - 3 - figure.length) - r.id.length))
     return (
-      <Box key={`sec-${l.key}:${r.id}`} flexDirection="column" gap={m.gap} backgroundColor={WELL} borderStyle="round" borderColor={props.hairline} paddingX={1} paddingY={m.py}>
+      <Box key={`sec-${l.key}:${r.id}`} flexDirection="column" gap={m.gap} backgroundColor={props.well} borderStyle="round" borderColor={props.hairline} paddingX={1} paddingY={m.py}>
         <Box flexDirection="column" gap={m.tight}>
           <Box flexDirection="row" alignItems="center" gap={1}>
             {(r.n ?? 0) > 0 ? toggle(l, r, isOpen) : null}
@@ -277,7 +278,7 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
   }
   const placed = { n: 0 }
   const lane = (l: LaneData) => (
-    <Box key={`lane-${l.key}`} flexDirection="column" gap={m.gap} width={0} flexGrow={1} backgroundColor={props.fill} borderStyle="round" borderColor={props.fill} paddingX={1}>
+    <Box key={`lane-${l.key}`} flexDirection="column" gap={m.gap} width={0} flexGrow={1} backgroundColor={props.fill} borderStyle="round" borderColor={props.laneEdge} paddingX={1}>
       <Text>
         <Text dimColor>{GLYPH[l.key] ?? '□'}</Text> <Text bold>{l.name}</Text> <Text dimColor>{l.count}</Text>
         {l.hint ? <Text dimColor>{`  ${l.hint}`}</Text> : ''}
@@ -298,7 +299,7 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
         flexGrow={1}
         justifyContent="center"
         borderStyle="round"
-        borderColor={isShown ? props.fill : props.hairline}
+        borderColor={isShown ? props.shownEdge : props.hairline}
         backgroundColor={isShown ? props.fill : undefined}
       >
         <Button

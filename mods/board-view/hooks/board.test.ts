@@ -21,8 +21,8 @@ const BOARD = [
   '- **CM-T15** Chart · commit: owner · check: bun test 18 pass',
 ].join('\n')
 
-test('a board parses into its five columns with counts and progress', () => {
-  const board = parseBoard(BOARD)
+test('a board with Windows line ends parses into its five columns with counts and progress', () => {
+  const board = parseBoard(BOARD.replaceAll('\n', '\r\n'))
   expect(board.title).toBe('Debt review 2026-10')
   expect(board.columns.map(c => c.key)).toEqual(['backlog', 'ready', 'doing', 'review', 'done'])
   expect(board.columns.map(c => c.cards.length)).toEqual([2, 0, 1, 1, 0])

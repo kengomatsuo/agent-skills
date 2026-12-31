@@ -3,14 +3,13 @@ import type { EngineInterface, Register, RenderElement, RenderInput, Space, Text
 
 import type { BoardViewState } from '../types'
 import { childrenOf, clip, decode, figureOf, findCard, headerSvg, laneRows, openBlockers, parseBoard, plain } from './board'
-import type { CardDetail, LaneData, LanesProps } from './lanes'
+import type { CardDetail, LaneColors, LaneData, LanesProps } from './lanes'
 import type { Board, Card, Column } from './board'
 
 const PANE = 'board'
 const POLL_MS = 4000
 /** A lane keeps this many cells; a narrow pane scrolls sideways. */
 const LANE = 34
-/** Translucent greys read on light and dark alike. */
 const LANE_FILL = '#8080801f'
 const HAIRLINE = '#80808040'
 /** A new board file is looked for this seldom; a pane opening and a press on the picker look at once. */
@@ -56,6 +55,13 @@ const textFor = (ui: Ui) => (props: TextNode) => {
 }
 
 const gapsFor = (surface: string): Gaps => (surface === 'terminal' ? { xs: 0, sm: 1, md: 1 } : { xs: 0.5, sm: 1, md: 2 })
+
+/** A terminal drops a hex colour's alpha, so a translucent fill turns solid there: borders alone mark the lanes, the wells and the shown segment. */
+const colorsFor = (surface: string): LaneColors => ({
+  hairline: HAIRLINE,
+  card: 'composerSidebarBackground',
+  ...(surface === 'terminal' ? { laneEdge: HAIRLINE, shownEdge: 'text' } : { fill: LANE_FILL, well: '#0000001a', laneEdge: LANE_FILL, shownEdge: LANE_FILL }),
+})
 
 const parent = (dir: string) => dir.replace(/[\\/][^\\/]+[\\/]?$/, '')
 const join = (dir: string, name: string) => `${dir.replace(/[\\/]$/, '')}/${name}`
@@ -204,7 +210,7 @@ function lanesProps(board: Board, path: string, openId: string | null, surface: 
         notes: found.card.notes.map(decode),
       }
     : null
-  return { lanes: lanesOf(board), board: path, minWidth: LANE, fill: LANE_FILL, hairline: HAIRLINE, card: 'composerSidebarBackground', surface, detail }
+  return { lanes: lanesOf(board), board: path, minWidth: LANE, ...colorsFor(surface), surface, detail }
 }
 
 /** The surface the pane last drew on; a Client cannot name its own, and `ui.message` carries none. */

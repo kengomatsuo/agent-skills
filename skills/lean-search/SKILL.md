@@ -35,7 +35,7 @@ the context-mode sandbox plugin measured no better than this (see
    rg -l 'useAuth' src; echo '== callers'; rg -n 'useAuth\(' src | head -20; echo '== tests'; rg -l 'useAuth' tests
    ```
 
-4. **Structure questions go to the LSP tool or ast-grep, not a text grep.** "Who calls X", "where is X defined" and "which files
+4. **Structure questions go to ast-grep, not a text grep.** "Who calls X", "where is X defined" and "which files
    import X" are syntax questions, and a text grep also hits comments, strings and look-alikes.
    ast-grep matches the parse tree with no index to rebuild, for TypeScript, TSX, Swift and
    the other languages it parses:
@@ -45,13 +45,6 @@ the context-mode sandbox plugin measured no better than this (see
    bunx @ast-grep/cli run -l swift -p 'func load($$$A) { $$$B }' Sources
    ```
    Before deleting or renaming, hand the call sites to the `blast-radius` skill.
-
-   Ask the LSP tool first: one call returns a symbol's definition or every reference, and
-   after each edit Claude Code reports the type errors it introduced, so no build runs to find
-   them. Every house machine has it: the `house-lsp` plugin (TypeScript, Swift, Python servers)
-   from claude-house-rules `mods/`, with the binaries `install.sh` puts on the PATH and a
-   session-start check that reinstalls them. Cloud sessions start no language server, so there
-   ast-grep stays.
 
 5. **Big output becomes an answer in a script.** When a command can print more than a screen
    (a test run, a log, an API listing, `git log`), pipe it to what you want to know:
@@ -101,7 +94,6 @@ the context-mode sandbox plugin measured no better than this (see
 
 | Tool | What its own sources say | Verdict |
 |---|---|---|
-| house-lsp | Anthropic's typescript-lsp, swift-lsp and pyright-lsp configs in one house plugin | installed everywhere |
 | Trail-code (was Graft) | tree-sitter map whose hooks add matching files to every prompt; 42% fewer tokens (8,070 to 4,650) and 4.2 to 2.3 calls on its authors' own 162-run benchmark | house build, usage stats, update check and npx launch removed |
 
 Not installed:
@@ -110,8 +102,8 @@ Not installed:
 |---|---|---|
 | graphify | tree-sitter graph plus a hook on every search; tied grep on 100 SWE-bench tasks and used 29% more tokens | skip |
 | Graphicle | Rust port of graphify, created 2026-10-14; "tied grep on finding code, and we do not claim it saves tokens"; 16% more tokens | skip |
-| codegraph | MCP code graph; its own 7-repo run on architecture questions (Opus 4.8, 4 runs per arm) shows 62% fewer tokens processed, and its own note says the answer then stays resident: about 80% more retrieval context at session end | skip: the win is on questions that cost 28 or more search calls, and LSP, Trail-code and ast-grep cover those |
-| Serena | MCP server of IDE-style symbol tools over language servers (app GPL-3.0, SolidLSP MIT); its evidence is agents' own opinions | skip: the LSP tool does the lookup |
+| codegraph | MCP code graph; its own 7-repo run on architecture questions (Opus 4.8, 4 runs per arm) shows 62% fewer tokens processed, and its own note says the answer then stays resident: about 80% more retrieval context at session end | skip: the win is on questions that cost 28 or more search calls, and Trail-code and ast-grep cover those |
+| Serena | MCP server of IDE-style symbol tools over language servers (app GPL-3.0, SolidLSP MIT); its evidence is agents' own opinions | skip: ast-grep and Trail-code do the lookup |
 | RTK | PreToolUse hook that rewrites Bash commands to compress their output; fires on Bash only, and its docs say savings dilute against the bill | skip: habit 5 and the build filter do it per command |
 | Headroom | local proxy in front of every API call; its table saves 21% on code search, 57% on incident logs | skip: a proxy on every request for a small gain on code |
 | Caveman | terse-reply skill, input compressors and a router; an outside paired test measured 8.5% fewer output tokens against 65% advertised | skip |

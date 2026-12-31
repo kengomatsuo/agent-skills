@@ -61,7 +61,7 @@ export function parseBoard(text: string, archive = ''): Board {
   let title = ''
   const columns: Column[] = []
   let column: Column | null = null
-  for (const line of text.split('\n')) {
+  for (const line of text.split(/\r?\n/)) {
     if (!title && line.startsWith('# ')) title = line.slice(2).replace(/:\s*board\s*$/i, '').trim()
     if (line.startsWith('## ')) {
       const heading = line.slice(3).trim()

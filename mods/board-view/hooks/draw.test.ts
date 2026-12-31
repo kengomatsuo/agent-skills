@@ -70,8 +70,8 @@ test('a parent is a round Box holding its head with the bar, and its cards insid
   expect(kidsOf(n00)).toContain(r00)
   expect(kidsOf(r00).some(k => k.props?.key === 'box-V1-R00.30')).toBe(true)
   const lane = find(t, 'lane-doing')!
-  expect(kidsOf(lane).some(k => k.props?.key === 'box-HR')).toBe(true)
-  expect(kidsOf(lane).some(k => k.props?.key === 'sec-doing:V1')).toBe(true)
+  expect(['box-HR', 'sec-doing:V1'].every(key => kidsOf(lane).some(k => k.props?.key === key))).toBe(true)
+  expect([lane, v1, find(t, 'seg-doing')!].map(b => [b.props?.backgroundColor, b.props?.borderColor])).toEqual([[undefined, '#80808040'], [undefined, '#80808040'], [undefined, 'text']])
   await view.ui.unmount()
 })
 
