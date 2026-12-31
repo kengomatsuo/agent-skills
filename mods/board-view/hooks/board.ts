@@ -48,8 +48,7 @@ export function parseCard(id: string, rest: string): Card {
   }
 }
 
-/* "## Needs review" is the review column since 2026-11-04 (pos 6bb68cb2b, board.ts STANDARD); keyed by its first word it
-   read as an unknown "needs" lane, so every board showed Review 0 and its cards in a nameless lane (owner screenshot). */
+/* the heading's first word alone reads "Needs review" as an unknown lane */
 const columnKey = (heading: string) => {
   const key = heading.split(/[\s(]/)[0]!.toLowerCase()
   return key === 'needs' && /^needs\s+review\b/i.test(heading) ? 'review' : key

@@ -1,6 +1,6 @@
 {
   "name": "board-view",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "The project's kanban BOARD.md in a pane: a column per section with counts, the progress figure, and each card's full text on a press. Reads the file itself; never calls the model.",
   "types": "./types/index.d.ts",
   "userConfig": {

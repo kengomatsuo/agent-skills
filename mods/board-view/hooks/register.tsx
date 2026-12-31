@@ -268,7 +268,7 @@ async function drawPane($: EngineInterface, e: RenderInput<'Pane'>) {
         </Text>
       </Box>
     )
-  // FOLDED BY DEFAULT (owner, 2026-10-29): twenty plan names pushed the cards below the fold
+  // folded: a long list of plan names pushes the cards below the fold
   const pickerToggle = status.boards.length > 1 && (
     <Button
       key="pick-toggle"
