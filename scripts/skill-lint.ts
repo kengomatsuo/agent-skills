@@ -3,12 +3,17 @@
 // Source: platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 // Usage: bun skill-lint.ts <skills-dir-or-skill-dir>... ; exit 1 on any error.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { join, relative, dirname, resolve } from "node:path";
+import { join, relative, dirname, resolve, isAbsolute } from "node:path";
 
 type Finding = { level: "error" | "warn"; file: string; msg: string };
 const findings: Finding[] = [];
 const err = (file: string, msg: string) => findings.push({ level: "error", file, msg });
 const warn = (file: string, msg: string) => findings.push({ level: "warn", file, msg });
+
+function isInside(dir: string, path: string): boolean {
+  const way = relative(dir, path);
+  return way !== "" && !way.startsWith("..") && !isAbsolute(way);
+}
 
 function skillDirs(arg: string): string[] {
   if (existsSync(join(arg, "SKILL.md"))) return [arg];
@@ -38,7 +43,7 @@ function localLinks(file: string, root: string): string[] {
     // Authors write paths relative to the file or to the skill root
     for (const base of [dirname(file), root]) {
       const abs = resolve(base, target);
-      if (abs.startsWith(root + "/") && existsSync(abs)) { links.add(abs); break; }
+      if (isInside(root, abs) && existsSync(abs)) { links.add(abs); break; }
     }
   }
   return [...links];
@@ -109,8 +114,7 @@ function lintSkill(dir: string) {
   // A folder linked from SKILL.md (`research/sources/`) makes every file in it direct
   const dirs = [...readFileSync(skillMd, "utf8").matchAll(/[`(]([\w./-]+\/)[`)]/g)]
     .map((m) => resolve(root, m[1]))
-    .filter((d) => d.startsWith(root + "/") && existsSync(d) && statSync(d).isDirectory());
-  const isDirect = (t: string) => direct.has(t) || dirs.some((d) => t.startsWith(d + "/"));
+    .filter((d) => isInside(root, d) && existsSync(d) && statSync(d).isDirectory());
   for (const f of walkMd(root)) {
     if (f === skillMd) continue;
     const lines = readFileSync(f, "utf8").split("\n");
@@ -120,7 +124,7 @@ function lintSkill(dir: string) {
         err(rel(f), `${lines.length} lines with no "## Contents" list in the first 30 lines`);
     }
     for (const target of localLinks(f, root)) {
-      if (target !== skillMd && !isDirect(target))
+      if (target !== skillMd && !direct.has(target) && !dirs.some((d) => isInside(d, target)))
         err(rel(f), `links ${relative(root, target)}, which SKILL.md does not link directly (nested reference)`);
     }
   }
