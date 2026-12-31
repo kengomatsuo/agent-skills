@@ -48,7 +48,7 @@ The mod reads the newest `docs/plans/**/BOARD.md` under the git root of the sess
 ## Done
 ```
 
-- A `## ` heading is a section; its words before any `(` are the name, and what sits in the brackets shows beside it. A `## Handoff` section is skipped.
+- The sections are the headings `## Backlog`, `## Ready`, `## Doing`, `## Needs review` (or `## Review`) and `## Done`; what sits in brackets after the name shows beside it. Cards under any other heading are not shown.
 - A card is one line: `- **ID** title`, then any number of ` · ` parts. A part written `name: value` (one lowercase word before the colon, or `blocked by` or `done when`) is a field; any other part is a note.
 - `claim` shows who holds the card, a 7-character `commit` shows on the card face, and the notes are counted.
 - Review and Done count as done in the figure.

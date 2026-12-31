@@ -51,8 +51,8 @@ async function mount($: any, on: any, board: string, surface: 'terminal' | 'desk
 
 /** Doing: V1 > (N00 > R00 > R00.30); HR in the lane directly. Review: kids of V1. */
 const NESTED = text({
-  doing: [['V1'], ['V1-N00', 'V1'], ['V1-R00', 'V1-N00'], ['V1-R00.30', 'V1-R00'], ['HR']],
-  review: [['V1-D10', 'V1'], ['D10.1', 'V1-D10'], ['D10.2', 'V1-D10', 'claim: rollup 2026-10-26T09:33:00Z'], ['V1-Z', 'V1'], ['LOOSE']],
+  doing: [['V1'], ['V1-N00', 'V1'], ['V1-R00', 'V1-N00'], ['V1-R00.30', 'V1-R00'], ['V1-D10', 'V1'], ['HR']],
+  review: [['D10.1', 'V1-D10'], ['D10.2', 'V1-D10', 'claim: rollup 2026-10-26T09:33:00Z'], ['V1-Z', 'V1'], ['LOOSE']],
   done: [['V1-X', 'V1']],
 })
 
@@ -62,7 +62,7 @@ test('a parent is a round Box holding its head with the bar, and its cards insid
   const t = await view.tree()
   const v1 = find(t, 'sec-doing:V1')!
   const [head, ...below] = kidsOf(v1)
-  expect(textsOf(head!)).toContain('3/4')
+  expect(textsOf(head!).join('')).toContain('2/4 2↻ 1⊙ 1✓')
   // containment: lane > V1 > N00 > R00 > R00.30, with HR a card directly in the lane
   const n00 = find(v1, 'sec-doing:V1-N00')!
   expect(below).toContain(n00)

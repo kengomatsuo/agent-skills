@@ -177,10 +177,10 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
   /** This lane's count first, then the other lanes' in lane colour, a chip that does not fit is left out whole. */
   const chipsRow = (l: LaneData, r: Row, cells: number) => {
     const chips: { text: string; el: RenderElement }[] = []
-    if (r.n) chips.push({ text: `${GLYPH[l.key]} ${r.n}`, el: <Text key={`c-${l.key}`}><Text color={l.color}>{GLYPH[l.key]}</Text>{` ${r.n}`}</Text> })
-    for (const x of lanes)
-      if (x.key !== l.key && (r.by?.[x.key] ?? 0) > 0)
-        chips.push({ text: `${GLYPH[x.key]} ${r.by![x.key]}`, el: <Text key={`c-${x.key}`} dimColor><Text color={x.color}>{GLYPH[x.key]}</Text>{` ${r.by![x.key]}`}</Text> })
+    for (const x of [l, ...lanes.filter(o => o.key !== l.key)]) {
+      const n = r.by?.[x.key]
+      if (n) chips.push({ text: `${GLYPH[x.key]} ${n}`, el: <Text key={`c-${x.key}`} {...(x === l ? {} : { dimColor: true })}><Text color={x.color}>{GLYPH[x.key]}</Text>{` ${n}`}</Text> })
+    }
     const kept = chips.slice(0, fitItems(chips.map(c => c.text.length), textChars(cells - 6), 2))
     return (
       <Box flexDirection="row" justifyContent="space-between" alignItems="center">

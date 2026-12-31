@@ -298,7 +298,7 @@ export function fitItems(lengths: number[], room: number, gap: number): number {
   return lengths.length
 }
 
-/** The one place the surfaces differ. Desktop: a 6 px pill bar (a third of a row), half-row spacing, and a rounded Box with paddingX 1 costs 18 px across (2.25 cells); terminal: a one-row bar of filled cells, whole-cell spacing, and that Box costs 4 cells. A surface not named draws as desktop. */
+/** The lanes' measures on each surface; the gaps and header around them are register.tsx's. Desktop: a 6 px pill bar (a third of a row), half-row spacing, and a rounded Box with paddingX 1 costs 18 px across (2.25 cells); terminal: a one-row bar of filled cells, whole-cell spacing, and that Box costs 4 cells. A surface not named draws as desktop. */
 export type Metrics = { barH: number; barRound: boolean; py: number; gap: number; tight: number; edge: number; boldPerCell: number; textPerCell: number }
 export const metrics = (surface?: string): Metrics =>
   surface === 'terminal'
