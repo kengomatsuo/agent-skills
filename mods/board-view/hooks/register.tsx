@@ -118,7 +118,8 @@ async function rootOf($: EngineInterface): Promise<string> {
 /** Reads the board when its file or its archive changed; answers whether the pane must redraw. */
 async function load($: EngineInterface): Promise<boolean> {
   try {
-    if (cache?.kind === 'ready' && Date.now() - scannedAt < RESCAN_MS) {
+    if (cache && Date.now() - scannedAt < RESCAN_MS) {
+      if (cache.kind !== 'ready') return false
       const now = await stamps($, cache.path)
       if (now.board === cache.mtimeMs && now.archive === cache.archiveMtimeMs) return false
     }
@@ -374,7 +375,7 @@ function drawCard(
 }
 
 async function toggle($: EngineInterface) {
-  if (await isOpen($)) return $.ui.close({ id: PANE })
+  if ((await $.ui.panes()).some(p => p.id === PANE && p.isPlaced)) return $.ui.close({ id: PANE })
   scannedAt = 0
   await refresh($)
   await $.ui.open({ id: PANE, title: 'Board', columns: 180 })
