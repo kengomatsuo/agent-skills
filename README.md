@@ -13,7 +13,7 @@ Each works on its own; they name each other where one hands off to the next.
 | `lean-search` | you search a codebase or run a command with unknown output: count before reading, batch searches, ast-grep for call sites, reduce big output in a script |
 | `blind-audit` | a subsystem needs checking end to end: assertions come from its promise, before reading its code |
 | `refactor` | working code is hard to read, duplicated or built wrong: delete the weak shape and rebuild it from the root |
-| `debt-review` | code is hard to change or someone asks to clean it up: measure and diagram it, review it with twelve lenses, then spec, design twice, plan and rebuild, deleting first |
+| `debt-review` | code is hard to change or someone asks to clean it up: measure and diagram it, review it with thirteen lenses (the last re-checks every ask the owner made), then spec, design twice, plan and rebuild, deleting first |
 | `screen-review` | you changed UI: run the app, screenshot it, check it before calling it done |
 | `human-prose` | Claude writes and edits anything a person reads (docs, landing pages, UI copy, emails), in any language, so it reads as a person's |
 | `blind-translation` | you add a language to an app or a store listing: one writer per language works from the screen, never from the English |

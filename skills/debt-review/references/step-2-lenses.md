@@ -6,9 +6,9 @@ Spawn one read-only subagent per lens in the tier below, with Read, Grep, Glob a
 drops the rules that keep its findings honest, the scope, the report and model paths, the rules files, and
 [conventions.md](conventions.md).
 
-The twelve prompt files are in `lenses/`; what each finds is in [lenses.md](lenses.md).
+The thirteen prompt files are in `lenses/`; what each finds is in [lenses.md](lenses.md).
 
-**Every path runs the core five (structure, duplication, dead code, types and state, slop) and bandages.** The other six
+**Every path runs the core five (structure, duplication, dead code, types and state, slop) and bandages, plus the owner ledger wherever the project keeps one (the local notes name it).** The other six
 run only when the scope holds client code, SQL, server handlers or crossing screens, or when the owner asks for the whole app. A lens that runs and finds nothing in scope reports "nothing in scope". A lens that needs the running app or the database
 and cannot run now (the machine is held, no app is up) becomes a board card with an id, done
 before the spec, never dropped; "not asked for in the brief" is not a reason. Model and product
@@ -47,6 +47,7 @@ Where each principle is checked:
 | Consistency, one source of truth for a decision | model (gating), product (screens and copy), duplication |
 | Accessibility (WCAG 2.2) | product; the floor in every lens |
 | Root cause (five whys), a fix that prevents recurrence | bandages |
+| Every ask the owner ever made still holds | owner ledger |
 | Every line read | [line-pass.md](line-pass.md) |
 
 The principles, with sources and the cases where each is WRONG:

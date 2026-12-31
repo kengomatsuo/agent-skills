@@ -19,6 +19,7 @@ flowchart LR
 | Path | When | Stages |
 |---|---|---|
 | A, answer | "how healthy is this?" | 0, 1, 2, report; optionally the [line pass](line-pass.md) over the hotspots |
+| L, ledger | `/debt-review ledger`, "check my asks", "audit against everything I asked" | the [owner-ledger lens](lenses/owner-ledger.md) alone, run by the session itself (no measure, no other lens), its report in chat; then every BROKEN or PARTLY row is fixed from the root as path B or C |
 | B, small fix | one file or finding, effort S, no interface changes | 0, 1, 2, 7, 8 |
 | PR, one diff before merge | "review this PR", "code review", "before I merge" | 0, 1 on the diff, 2 on the lenses the diff touches, then the [PR review reference](pr-review.md): tests first, mutation check, change sizing, labelled findings, verdict. No picks; it edits nothing unless the owner asks for the fixes (then path B, with the merge-ready pass in that reference: update from base, parallel axes, a verifier per blocker, PR body, never merge). |
 | C, full | interfaces change, several files, a hotspot split, effort M or L | all, three picks |

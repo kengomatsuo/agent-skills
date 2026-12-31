@@ -10,6 +10,7 @@ Each line is the opening of that lens's own prompt file, unedited; read the file
 - [layout-stability](lenses/layout-stability.md): You are the **layout stability and responsiveness** reviewer in a maintenance-debt review. You
 - [model](lenses/model.md): You are the **domain model and gating** reviewer in a maintenance-debt review. You receive a
 - [network](lenses/network.md): You are the **network** reviewer in a maintenance-debt review. You receive a scope (a screen,
+- [owner-ledger](lenses/owner-ledger.md): You are the **owner ledger** reviewer in a maintenance-debt review. You receive the path of the
 - [product](lenses/product.md): You are the **product coherence** reviewer in a maintenance-debt review. You receive a scope
 - [slop](lenses/slop.md): You are the **slop** reviewer in a maintenance-debt review. You receive a scope, the
 - [structure](lenses/structure.md): You are the **structure** reviewer in a maintenance-debt review. You receive a scope (a diff,

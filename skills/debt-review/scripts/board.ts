@@ -76,7 +76,7 @@ const findings = join(dirname(file), "02-findings.md");
 if (existsSync(findings)) {
   const text = readFileSync(findings, "utf8");
   const ranSection = text.split(/^## /m).find((x) => /^Which lenses ran/i.test(x)) ?? "";
-  const lenses = ["structure", "duplication", "dead code", "types and state", "slop", "network", "layout stability", "data layer", "backend structure", "model", "product", "bandages"];
+  const lenses = ["structure", "duplication", "dead code", "types and state", "slop", "network", "layout stability", "data layer", "backend structure", "model", "product", "bandages", "owner ledger"];
   const core = ["structure", "duplication", "dead code", "types and state", "slop", "bandages"];
   for (const lens of core)
     if (!new RegExp(lens, "i").test(ranSection)) problems.push(`02-findings.md does not name the ${lens} lens under 'Which lenses ran': the core five and bandages always run`);

@@ -1,6 +1,6 @@
 ---
 name: "blind-translation"
-description: "Localises by having each language written from the screen without the source string, then checked back. Use before adding a locale or when strings read as translated."
+description: "Use BEFORE adding a language or locale to an app, or when strings read as translated. Has each language written from the screen without the source string, then checked back."
 ---
 
 # Blind translation

@@ -1,6 +1,6 @@
 ---
 name: "human-prose"
-description: "Writes and edits prose a person reads so it reads as a person's, in any language, including landing-page and marketing copy; also writes text agents parse. Use before writing or reviewing prose, site copy, emails or docs."
+description: "Use BEFORE writing or editing prose a person reads (READMEs, docs, emails, site and marketing copy) or text that sounds AI-written. Rewrites it to read as a person's, in any language; also writes text agents parse."
 ---
 
 # Human Prose (any language)

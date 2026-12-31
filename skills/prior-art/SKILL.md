@@ -1,6 +1,6 @@
 ---
 name: prior-art
-description: "Finds mature systems that solved a subsystem and records use, copy or build. Use at the start of a non-trivial feature."
+description: "Use at the start of any non-trivial feature or subsystem (booking, billing, search, sync) and on build-or-buy questions. Finds mature systems that solved it and records use, copy or build."
 user-invocable: true
 ---
 

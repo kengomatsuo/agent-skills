@@ -1,6 +1,6 @@
 ---
 name: "app-store-aso"
-description: "Researches and writes App Store listings per storefront: name, subtitle, keywords, screenshots, Search Ads, ASO audits. Use before a release or when an app ranks for nothing."
+description: "Use when an app ranks for nothing in App Store search, or before a release's listing: name, subtitle, keyword field, screenshots, Search Ads. Researches and writes the listing per storefront and audits ASO."
 disable-model-invocation: true
 ---
 
