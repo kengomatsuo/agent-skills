@@ -7,7 +7,7 @@ export type Board = { title: string; columns: Column[]; done: number; total: num
 const ID = /^- \*\*([\w.-]+)\*\*\s?(.*)$/
 const STANDARD = ['backlog', 'ready', 'doing', 'review', 'done']
 const DONE_COLUMNS = ['review', 'done']
-const FIELD = /^([a-z][a-z-]{0,23}|blocked by): ([\s\S]*)$/
+const FIELD = /^([a-z][a-z-]{0,23}|blocked by|done when): ([\s\S]*)$/
 const LEGACY_BLOCK = /\bblocked by:? ([\w.-]+(?:\s*,\s*[\w.-]+)*)/gi
 const ids = (s: string): string[] => s.split(',').map(x => x.trim()).filter(Boolean)
 

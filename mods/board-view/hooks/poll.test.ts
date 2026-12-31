@@ -5,8 +5,8 @@ const ROOT = '/repo'
 const TEXT = '# Job: board\n\n## Backlog\n- **A-1** First card\n\n## Review\n- **A-2** Second card\n'
 const entry = (name: string, kind: 'dir' | 'file', mtimeMs = 0): FsEntry => ({ name, kind, size: 0, mtimeMs, isLink: false })
 
-/** Counts every file-system and pane call the mod makes while idle, per minute, with the pane open or closed. */
-async function minute($: any, on: any, panes: { id: string; title: string; isShown: boolean; isFocused: boolean; isPlaced: boolean }[]) {
+/** Counts the file-system and pane calls the mod makes in two idle minutes. */
+async function twoMinutes($: any, on: any, panes: { id: string; title: string; isShown: boolean; isFocused: boolean; isPlaced: boolean }[]) {
   const calls: Record<string, number> = {}
   const count = (name: string) => () => void (calls[name] = (calls[name] ?? 0) + 1)
   const clock = mock.clock(on)
@@ -35,7 +35,7 @@ async function minute($: any, on: any, panes: { id: string; title: string; isSho
 }
 
 test('a pane the engine no longer lists stops the polling at the next check', async ($, on) => {
-  const calls = await minute($, on, [])
+  const calls = await twoMinutes($, on, [])
   console.log('GONE per 2 min', JSON.stringify(calls))
   expect(calls.list).toBe(14)
   expect(calls.panes).toBe(1)

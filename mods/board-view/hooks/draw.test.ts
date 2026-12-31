@@ -49,7 +49,7 @@ async function mount($: any, on: any, board: string, surface: 'terminal' | 'desk
   return { ui, tree, pick: (lane: string) => ui.press({ key: `lane-pick-${lane}` }) }
 }
 
-/** Doing: V1 > (N00 > R00 > R00.30), D11 ghost; HR in the lane directly. Review: kids of V1. */
+/** Doing: V1 > (N00 > R00 > R00.30); HR in the lane directly. Review: kids of V1. */
 const NESTED = text({
   doing: [['V1'], ['V1-N00', 'V1'], ['V1-R00', 'V1-N00'], ['V1-R00.30', 'V1-R00'], ['HR']],
   review: [['V1-D10', 'V1'], ['D10.1', 'V1-D10'], ['D10.2', 'V1-D10', 'claim: rollup 2026-10-26T09:33:00Z'], ['V1-Z', 'V1'], ['LOOSE']],

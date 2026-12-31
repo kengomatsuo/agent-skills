@@ -29,7 +29,7 @@ The pane checks the file every 4 seconds while it is open and redraws when it ch
 
 ## The board file
 
-The mod reads the newest `docs/plans/**/BOARD.md` under the git root of the session's folder. A project with several boards gets a button for each above the lanes; a project with none shows "No board in this project".
+The mod reads the newest `docs/plans/**/BOARD.md` under the git root of the session's folder. A project with several boards gets one folded `Other boards (n)` button above the lanes, and a press lists a button per board; a project with none shows "No board in this project".
 
 ```markdown
 # Release 2.0: board
@@ -49,24 +49,13 @@ The mod reads the newest `docs/plans/**/BOARD.md` under the git root of the sess
 ```
 
 - A `## ` heading is a section; its words before any `(` are the name, and what sits in the brackets shows beside it. A `## Handoff` section is skipped.
-- A card is one line: `- **ID** title`, then any number of ` · ` parts. A part written `name: value` (one lowercase word before the colon) is a field; any other part is a note.
+- A card is one line: `- **ID** title`, then any number of ` · ` parts. A part written `name: value` (one lowercase word before the colon, or `blocked by` or `done when`) is a field; any other part is a note.
 - `claim` shows who holds the card, a 7-character `commit` shows on the card face, and the notes are counted.
 - Review and Done count as done in the figure.
 
 ## Where it runs
 
-Any project, on macOS, Linux, WSL and Windows: the mod uses only Claude Code's own file reads. In a Claude Code cloud session, add the marketplace and the plugin to the project's `.claude/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "kengomatsuo-skills": {
-      "source": { "source": "git", "url": "https://github.com/kengomatsuo/agent-skills.git" }
-    }
-  },
-  "enabledPlugins": { "board-view@kengomatsuo-skills": true }
-}
-```
+Any project, on macOS, Linux, WSL and Windows: the mod uses only Claude Code's own file reads. Not from a project's settings in a cloud session: one hosted by Anthropic does not add the marketplaces a repository lists under `extraKnownMarketplaces`.
 
 ## Checks
 

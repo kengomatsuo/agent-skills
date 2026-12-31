@@ -44,7 +44,7 @@ const LINKED = [
   '# Links: board',
   '## Backlog',
   '- **P** Parent card',
-  '- **A** Waits on field · blocked by: B, Z9',
+  '- **A** Waits on field · blocked by: B, Z9 · done when: B lands',
   '- **L** Waits on legacy · note: blocked by B and by the lock',
   '- **W** Legacy prose only blocked by nothing',
   '## Doing',
@@ -61,7 +61,7 @@ test('a blocked by field lists its blockers and the open ones are those not in R
   const board = parseBoard(LINKED.replace('B, Z9', 'B, Z9, Z2'), ARCHIVE)
   const a = findCard(board, 'A')!.card
   expect(a.blockedBy).toEqual(['B', 'Z9', 'Z2'])
-  expect(a.fields.find(f => f.key === 'blocked by')!.value).toBe('B, Z9, Z2')
+  expect(a.fields).toEqual([{ key: 'blocked by', value: 'B, Z9, Z2' }, { key: 'done when', value: 'B lands' }])
   expect(openBlockers(board, a)).toEqual([{ id: 'B', column: 'Doing' }])
 })
 
