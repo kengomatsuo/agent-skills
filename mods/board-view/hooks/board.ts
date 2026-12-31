@@ -9,7 +9,8 @@ const STANDARD = ['backlog', 'ready', 'doing', 'review', 'done']
 const DONE_COLUMNS = ['review', 'done']
 const FIELD = /^([a-z][a-z-]{0,23}|blocked by|done when): ([\s\S]*)$/
 const LEGACY_BLOCK = /\bblocked by:? ([\w.-]+(?:\s*,\s*[\w.-]+)*)/gi
-const ids = (s: string): string[] => s.split(',').map(x => x.trim()).filter(Boolean)
+/** The first word of each part: a hand-written "T4 (same file)" names T4 alone, as in the board script. */
+const ids = (s: string): string[] => s.split(',').map(x => x.trim().split(/\s/)[0]!).filter(Boolean)
 
 export const decode = (s: string): string => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 
@@ -76,7 +77,7 @@ export function parseBoard(text: string, archive = ''): Board {
     if (card && column) column.cards.push(parseCard(card[1]!, card[2]!))
   }
   for (const key of STANDARD)
-    if (!columns.some(c => c.key === key)) columns.push({ key, name: titleCase(key), hint: '', cards: [] })
+    if (!columns.some(c => c.key === key)) columns.push({ key, name: key === 'review' ? 'Needs review' : titleCase(key), hint: '', cards: [] })
   columns.sort((a, b) => STANDARD.indexOf(a.key) - STANDARD.indexOf(b.key))
   const total = columns.reduce((n, c) => n + c.cards.length, 0)
   const done = columns.filter(c => DONE_COLUMNS.includes(c.key)).reduce((n, c) => n + c.cards.length, 0)
@@ -95,9 +96,9 @@ export function findCard(board: Board, id: string): { card: Card; column: Column
 const isDone = (board: Board, id: string) =>
   board.archived.some(c => c.id === id) || DONE_COLUMNS.includes(findCard(board, id)?.column.key ?? '')
 
-/** The blockers still open: not in Review or Done, nor archived. A legacy "blocked by" word that names no card is prose and skipped. */
+/** The blockers still open: not in Review or Done, nor archived. A legacy "blocked by" word that names no card, or the card itself, is prose and skipped. */
 export function openBlockers(board: Board, card: Card): { id: string; column: string }[] {
-  const wanted = [...card.blockedBy, ...card.legacyBlockedBy.filter(id => findCard(board, id) || board.archived.some(c => c.id === id))]
+  const wanted = [...card.blockedBy, ...card.legacyBlockedBy.filter(id => id !== card.id && (findCard(board, id) || board.archived.some(c => c.id === id)))]
   return [...new Set(wanted)].filter(id => !isDone(board, id)).map(id => ({ id, column: findCard(board, id)?.column.name ?? 'Unknown' }))
 }
 

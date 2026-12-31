@@ -44,8 +44,8 @@ let scannedAt = 0
 let rootCache: { cwd: string; root: string } | null = null
 let ticker: { cancel: () => void } | null = null
 
-type Gaps = { xs: Space; sm: Space; md: Space }
 /** Gaps in cells; a graphical surface takes halves. */
+type Gaps = { xs: Space; sm: Space; md: Space }
 type Ui = ReturnType<EngineInterface['ui']['resolve']>
 type TextNode = TextProps & { children?: unknown }
 

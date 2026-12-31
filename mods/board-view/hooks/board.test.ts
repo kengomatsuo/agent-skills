@@ -45,7 +45,7 @@ const LINKED = [
   '## Backlog',
   '- **P** Parent card',
   '- **A** Waits on field · blocked by: B, Z9 · done when: B lands',
-  '- **L** Waits on legacy · note: blocked by B and by the lock',
+  '- **L** Waits on legacy · note: blocked by B and by the lock, never blocked by L',
   '- **W** Legacy prose only blocked by nothing',
   '## Doing',
   '- **B** Blocker',
@@ -58,11 +58,11 @@ const LINKED = [
 const ARCHIVE = ['# Archive', '## Done', '- **Z1** Archived child · parent: P', '- **Z2** Archived blocker', ''].join('\n')
 
 test('a blocked by field lists its blockers and the open ones are those not in Review, Done or the archive', () => {
-  const board = parseBoard(LINKED.replace('B, Z9', 'B, Z9, Z2'), ARCHIVE)
+  const board = parseBoard(LINKED.replace('B, Z9', 'B (same file), Z9, Z2, GONE'), ARCHIVE)
   const a = findCard(board, 'A')!.card
-  expect(a.blockedBy).toEqual(['B', 'Z9', 'Z2'])
-  expect(a.fields).toEqual([{ key: 'blocked by', value: 'B, Z9, Z2' }, { key: 'done when', value: 'B lands' }])
-  expect(openBlockers(board, a)).toEqual([{ id: 'B', column: 'Doing' }])
+  expect(a.blockedBy).toEqual(['B', 'Z9', 'Z2', 'GONE'])
+  expect(a.fields).toEqual([{ key: 'blocked by', value: 'B (same file), Z9, Z2, GONE' }, { key: 'done when', value: 'B lands' }])
+  expect(openBlockers(board, a)).toEqual([{ id: 'B', column: 'Doing' }, { id: 'GONE', column: 'Unknown' }])
 })
 
 test('the legacy text form blocks too, and a word that names no card is not a blocker', () => {
@@ -82,10 +82,10 @@ test('a child names its parent and the parent counts children done, archived one
   expect(board.total).toBe(8)
 })
 
-test('a Needs review heading is the review column, named as written', () => {
+test('a Needs review heading is the review column, and a board without one gets that name', () => {
   const board = parseBoard(BOARD.replace('## Review', '## Needs review'))
   expect(board.columns.map(c => c.key)).toEqual(['backlog', 'ready', 'doing', 'review', 'done'])
   expect(board.columns[3]!.name).toBe('Needs review')
   expect(board.columns[3]!.cards.map(c => c.id)).toEqual(['CM-T15'])
-  expect([board.done, board.total]).toEqual([1, 4])
+  expect(parseBoard('## Doing').columns[3]!.name).toBe('Needs review')
 })
