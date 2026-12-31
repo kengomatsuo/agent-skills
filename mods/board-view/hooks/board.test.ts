@@ -1,6 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { clipLines } from './lanes'
-import { chipsFor, clip, findCard, fitText, headerSvg, parseBoard, plain, textWidth } from './board'
+import { childrenOf, findCard, openBlockers, parseBoard } from './board'
 
 const LONG = 'x'.repeat(1500)
 const BOARD = [
@@ -19,7 +18,7 @@ const BOARD = [
   '- **SYNC-T12b** Sync the queue · claim: fixer 2026-10-20T09:00:00Z',
   '',
   '## Review',
-  '- **CM-T15** Chart · commit: owner · check: jest 18 passing',
+  '- **CM-T15** Chart · commit: owner · check: bun test 18 pass',
 ].join('\n')
 
 test('a board parses into its five columns with counts and progress', () => {
@@ -41,39 +40,52 @@ test('a card splits into title, named fields and notes', () => {
   expect(card.notes[0]!.length).toBeGreaterThan(1500)
 })
 
-test('a long title becomes one plain line', () => {
-  expect(plain('Pin `search_path` &lt;empty&gt; **now**')).toBe('Pin search_path <empty> now')
-  const line = clip(plain(LONG), 60)
-  expect(line.length).toBe(60)
-  expect(line.endsWith('…')).toBe(true)
+const LINKED = [
+  '# Links: board',
+  '## Backlog',
+  '- **P** Parent card',
+  '- **A** Waits on field · blocked by: B, Z9',
+  '- **L** Waits on legacy · note: blocked by B and by the lock',
+  '- **W** Legacy prose only blocked by nothing',
+  '## Doing',
+  '- **B** Blocker',
+  '- **K1** Child one · parent: P',
+  '## Review',
+  '- **K2** Child two · parent: P',
+  '## Done',
+  '- **Z9** Old blocker',
+].join('\n')
+const ARCHIVE = ['# Archive', '## Done', '- **Z1** Archived child · parent: P', '- **Z2** Archived blocker', ''].join('\n')
+
+test('a blocked by field lists its blockers and the open ones are those not in Review, Done or the archive', () => {
+  const board = parseBoard(LINKED.replace('B, Z9', 'B, Z9, Z2'), ARCHIVE)
+  const a = findCard(board, 'A')!.card
+  expect(a.blockedBy).toEqual(['B', 'Z9', 'Z2'])
+  expect(a.fields.find(f => f.key === 'blocked by')!.value).toBe('B, Z9, Z2')
+  expect(openBlockers(board, a)).toEqual([{ id: 'B', column: 'Doing' }])
 })
 
-test('a board with no columns still shows the standard five', () => {
-  const board = parseBoard('# Plan\n')
-  expect(board.columns.map(c => c.name)).toEqual(['Backlog', 'Ready', 'Doing', 'Review', 'Done'])
-  expect(board.percent).toBe(0)
+test('the legacy text form blocks too, and a word that names no card is not a blocker', () => {
+  const board = parseBoard(LINKED)
+  const l = findCard(board, 'L')!.card
+  expect(l.legacyBlockedBy).toContain('B')
+  expect(openBlockers(board, l)).toEqual([{ id: 'B', column: 'Doing' }])
+  expect(openBlockers(board, findCard(board, 'W')!.card)).toEqual([])
 })
 
-test('a card face shows who holds it, a real commit and its notes, and never repeats the source', () => {
-  const board = parseBoard(BOARD)
-  expect(chipsFor(findCard(board, 'SYNC-T12b')!.card)).toEqual(['fixer'])
-  expect(chipsFor(findCard(board, 'CM-T15')!.card)).toEqual([])
-  expect(chipsFor(findCard(board, 'ADV-1')!.card)).toEqual([])
-  expect(chipsFor(findCard(board, 'HR-T7-walk')!.card)).toEqual(['1 note'])
+test('a child names its parent and the parent counts children done, archived ones included', () => {
+  const board = parseBoard(LINKED, ARCHIVE)
+  expect(findCard(board, 'K1')!.card.parent).toBe('P')
+  const { kids, done, total } = childrenOf(board, 'P')
+  expect(kids).toEqual([{ id: 'K1', column: 'Doing' }, { id: 'K2', column: 'Review' }])
+  expect([done, total]).toEqual([2, 3])
+  expect(board.total).toBe(8)
 })
 
-test('the header svg fits its title and carries the dark palette', () => {
-  const svg = headerSvg(300, 'x'.repeat(200), '609 of 618 done', 98)
-  expect(svg).toContain('prefers-color-scheme: dark')
-  expect(svg).toContain('…')
-  expect(textWidth(fitText('y'.repeat(300), 14, 200), 14)).toBeLessThanOrEqual(200)
-})
-
-test('a title wraps by words and stops at the second line', () => {
-  const title = 'Complete one approve and one reject of a void with a PIN-holding account on phone'
-  const cut = clipLines(title, 32, 2)
-  expect(cut.endsWith('…')).toBe(true)
-  expect(cut.length).toBeGreaterThan(50)
-  expect(cut.length).toBeLessThanOrEqual(64)
-  expect(clipLines('Short title', 32, 2)).toBe('Short title')
+test('a Needs review heading is the review column, named as written', () => {
+  const board = parseBoard(BOARD.replace('## Review', '## Needs review'))
+  expect(board.columns.map(c => c.key)).toEqual(['backlog', 'ready', 'doing', 'review', 'done'])
+  expect(board.columns[3]!.name).toBe('Needs review')
+  expect(board.columns[3]!.cards.map(c => c.id)).toEqual(['CM-T15'])
+  expect([board.done, board.total]).toEqual([1, 4])
 })

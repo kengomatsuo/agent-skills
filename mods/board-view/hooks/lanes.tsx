@@ -1,13 +1,25 @@
-import type { ClientModule, ClientPointerEvent } from 'claude-code'
+import type { ClientModule, ClientPointerEvent, RenderElement } from 'claude-code'
 
-/** One lane as the hooks module hands it over: plain data only. */
-export type LaneCard = { id: string; title: string; meta: string; isDone: boolean }
-export type LaneData = { key: string; name: string; color: string; count: number; hint: string; cards: LaneCard[] }
-export type CardDetail = { id: string; columnKey: string; columnName: string; title: string; fields: { label: string; value: string }[]; notes: string[] }
-export type LanesProps = { lanes: LaneData[]; minWidth: number; fill: string; hairline: string; card: string; detail: CardDetail | null }
-type LanesState = { first: number; dragFrom: number | null; downAt: { x: number; y: number } | null; shown: Record<string, number> }
+import { barCells, fitItems, metrics } from './board'
+import type { Row } from './board'
+
+export { barCells }
+
+/** One lane as the hooks module hands it over: plain data only, its tree as flat rows. */
+export type LaneData = { key: string; name: string; color: string; count: number; hint: string; rows: Row[] }
+export type CardDetail = { id: string; columnKey: string; columnName: string; title: string; blocked: boolean; fields: { label: string; value: string }[]; notes: string[] }
+export type LanesProps = { lanes: LaneData[]; board: string; minWidth: number; fill: string; hairline: string; card: string; surface?: string; detail: CardDetail | null }
+/** `shown` and `open` are keyed `<lane>:<parent id>` (`<lane>:` for the lane's top level); a group nobody pressed follows the lane's default. */
+type LanesState = { first: number; dragFrom: number | null; downAt: { x: number; y: number } | null; shown: Record<string, number>; open: Record<string, boolean>; board: string }
 
 const PAGE = 30
+/** Weight one draw places before every unpaged open group below the top level stops at a `+N` button: the Client's tree may serialise to 100,000 characters. A card weighs 1 and a header 2, so this is about 100 cards; 114 keeps the 400-card test board's deepest lane under the limit. */
+const DRAW_CARDS = 114
+/** A parent's header (bar, chips, meta) serialises about twice a card, so it spends that much of the budget. */
+const SECTION_COST = 2
+/** A parent's well is one step darker than the lane; the bar's track is the hairline's grey. */
+const WELL = '#0000001a'
+const TRACK = '#80808040'
 const NBSP = '\u00a0'
 /** One line glyph per section, picked for equal size in the system font. */
 const GLYPH: Record<string, string> = { backlog: '□', ready: '→', doing: '↻', review: '⊙', done: '✓' }
@@ -38,7 +50,9 @@ export function clipLines(text: string, perLine: number, lines: number): string 
 /** Lanes side by side; a drag or the arrow keys move them sideways a lane at a time. */
 const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
   const { Box, Text, Button, Markdown } = surface.elements
-  const state = surface.state ?? { first: 0, dragFrom: null, downAt: null, shown: {} }
+  const held = surface.state ?? { first: 0, dragFrom: null, downAt: null, shown: {}, open: {}, board: props.board }
+  /** Another board starts with the defaults. */
+  const state: LanesState = held.board === props.board ? held : { ...held, shown: {}, open: {}, board: props.board }
   const lanes = props.lanes
   /** Read live, so a drag after a resize uses the new width. */
   const geometry = () => {
@@ -47,9 +61,12 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
     return { fits, last: Math.max(0, lanes.length - fits), laneW: Math.floor((columns + 1) / Math.min(fits, lanes.length || 1)) - 1 }
   }
   const { fits, last, laneW } = geometry()
+  const m = metrics(props.surface)
+  /** Cells inside a container `depth` sections down: the lane, then one rounded Box a level. */
+  const inner = (depth: number) => laneW - m.edge * (1 + depth)
+  const boldChars = (cells: number) => Math.max(4, Math.floor(cells * m.boldPerCell))
+  const textChars = (cells: number) => Math.max(0, Math.floor(cells * m.textPerCell))
   const first = Math.min(state.first, last)
-  /* a bold line holds ~1.25 glyphs per cell */
-  const lineChars = Math.floor((laneW - 4) * 1.25)
   const go = (to: number) => surface.setState({ ...state, first: Math.max(0, Math.min(last, to)), dragFrom: null, downAt: null })
 
   if (surface.state === undefined) {
@@ -75,17 +92,20 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
       if (event.key === 'left') surface.setState({ ...now, first: Math.max(0, now.first - 1) })
     })
     surface.setState(state)
-  }
+  } else if (surface.state !== state) surface.setState(state)
 
   if (props.detail) {
     const d = props.detail
     return (
       <Box flexDirection="column" gap={1}>
         <Button key="back" label="‹ Board" plain dimColor onPress={() => surface.post({ close: true })} />
-        <Text>
-          <Text dimColor>{GLYPH[d.columnKey] ?? '□'}</Text> <Text dimColor>{d.columnName}</Text>
-        </Text>
+        {d.columnKey ? (
+          <Text>
+            <Text dimColor>{GLYPH[d.columnKey] ?? '□'}</Text> <Text dimColor>{d.columnName}</Text>
+          </Text>
+        ) : null}
         <Text bold>{d.id}</Text>
+        {d.blocked ? <Text color="warning">Blocked</Text> : null}
         <Markdown text={d.title} />
         {d.fields.map((f, i) => (
           <Box key={`field-${i}`} flexDirection="column">
@@ -104,43 +124,167 @@ const Lanes: ClientModule<LanesProps, LanesState> = (props, surface) => {
   }
 
   const visible = lanes.slice(first, first + fits)
-  const card = (c: LaneCard) => (
-    <Box key={`box-${c.id}`} flexDirection="column" backgroundColor={props.card} borderStyle="round" borderColor={props.hairline} paddingX={1}>
-      <Text bold wrap="wrap">
-        {clipLines(c.title, lineChars, 2)}
-      </Text>
-      {c.meta ? <Text dimColor>{clip(c.meta, lineChars)}</Text> : null}
-      <Box flexDirection="row" justifyContent="space-between" alignItems="center">
-        <Text dimColor>
-          {c.id}
-          {c.isDone ? <Text color="success"> ✓</Text> : ''}
-        </Text>
-        <Button key={`card-${c.id}`} label="Open" plain dimColor onPress={() => surface.post({ open: c.id })} />
-      </Box>
-    </Box>
-  )
-  const lane = (l: LaneData) => {
-    const shown = state.shown[l.key] ?? PAGE
-    const left = l.cards.length - shown
+  const markColor = (laneKey: string, mark: string) => (mark === 'reopened' ? 'warning' : laneKey === 'done' ? 'success' : 'merged')
+  const flip = (l: LaneData, groupKey: string) => {
+    const now = surface.state ?? state
+    surface.setState({ ...now, open: { ...now.open, [groupKey]: !(now.open[groupKey] ?? l.count <= PAGE) } })
+  }
+  const more = (groupKey: string, drawn: number) => {
+    const now = surface.state ?? state
+    surface.setState({ ...now, shown: { ...now.shown, [groupKey]: drawn + PAGE } })
+  }
+  const openBtn = (r: Row) => (r.gone ? null : <Button key={`card-${r.id}`} label="Open" plain dimColor onPress={() => surface.post({ open: r.id })} />)
+  const toggle = (l: LaneData, r: Row, isOpen: boolean) => <Button key={`toggle-${l.key}:${r.id}`} plain label={isOpen ? '▾' : '▸'} onPress={() => flip(l, `${l.key}:${r.id}`)} />
+
+  /** The mark, then holder, commit and notes, two cells apart; an item that does not fit is left out whole. */
+  const metaRow = (laneKey: string, r: Row, cells: number) => {
+    const parts = [...(r.mark ? [r.mark] : []), ...(r.meta ?? [])]
+    const kept = parts.slice(0, fitItems(parts.map(p => p.length), textChars(cells), 2))
+    if (!kept.length) return null
     return (
-      <Box key={`lane-${l.key}`} flexDirection="column" gap={0.5} width={0} flexGrow={1} backgroundColor={props.fill} borderStyle="round" borderColor={props.fill} paddingX={1}>
-        <Text>
-          <Text dimColor>{GLYPH[l.key] ?? '□'}</Text> <Text bold>{l.name}</Text> <Text dimColor>{l.count}</Text>
-          {l.hint ? <Text dimColor>{`  ${l.hint}`}</Text> : ''}
-        </Text>
-        {l.cards.length === 0 ? <Text dimColor>None</Text> : l.cards.slice(0, shown).map(card)}
-        {left > 0 ? (
-          <Button
-            key={`more-${l.key}`}
-            label={`+${Math.min(PAGE, left)}`}
-            plain
-            dimColor
-            onPress={() => surface.setState({ ...state, shown: { ...state.shown, [l.key]: shown + PAGE } })}
-          />
-        ) : null}
+      <Box flexDirection="row" gap={2}>
+        {kept.map((p, i) => (
+          <Text key={`m-${i}`} {...(r.mark && i === 0 ? { color: markColor(laneKey, r.mark) } : { dimColor: true })}>
+            {p}
+          </Text>
+        ))}
       </Box>
     )
   }
+
+  /** The bar: a row Box with a part per colour, each as wide as its share. */
+  const bar = (l: LaneData, r: Row, cells: number) => {
+    const c = barCells({ total: r.tot ?? 0, done: r.dn ?? 0, review: r.rv ?? 0, finished: r.fin ?? 0 }, Math.max(4, Math.floor(cells)))
+    return (
+      <Box flexDirection="row">
+        <Box
+          key={`bar-${l.key}:${r.id}`}
+          flexDirection="row"
+          flexGrow={1}
+          height={m.barH}
+          backgroundColor={TRACK}
+          overflow="hidden"
+          {...(m.barRound ? { borderStyle: 'round', borderColor: TRACK } : {})}
+        >
+          {c.done ? <Box key="done" width={0} flexGrow={c.done} backgroundColor="success" /> : null}
+          {c.review ? <Box key="review" width={0} flexGrow={c.review} backgroundColor="merged" /> : null}
+          {c.rest ? <Box key="rest" width={0} flexGrow={c.rest} /> : null}
+        </Box>
+      </Box>
+    )
+  }
+
+  /** This lane's count first, then the other lanes' in lane colour, a chip that does not fit is left out whole. */
+  const chipsRow = (l: LaneData, r: Row, cells: number) => {
+    const chips: { text: string; el: RenderElement }[] = []
+    if (r.n) chips.push({ text: `${GLYPH[l.key]} ${r.n}`, el: <Text key={`c-${l.key}`}><Text color={l.color}>{GLYPH[l.key]}</Text>{` ${r.n}`}</Text> })
+    for (const x of lanes)
+      if (x.key !== l.key && (r.by?.[x.key] ?? 0) > 0)
+        chips.push({ text: `${GLYPH[x.key]} ${r.by![x.key]}`, el: <Text key={`c-${x.key}`} dimColor><Text color={x.color}>{GLYPH[x.key]}</Text>{` ${r.by![x.key]}`}</Text> })
+    const kept = chips.slice(0, fitItems(chips.map(c => c.text.length), textChars(cells - 6), 2))
+    return (
+      <Box flexDirection="row" justifyContent="space-between" alignItems="center">
+        <Box flexDirection="row" gap={2}>
+          {kept.map(c => c.el)}
+        </Box>
+        {openBtn(r)}
+      </Box>
+    )
+  }
+
+  /** A card with no child: a round hairline Box in the card fill. */
+  const leaf = (l: LaneData, r: Row, depth: number) => {
+    const w = inner(depth) - m.edge
+    return (
+      <Box key={`box-${r.id}`} flexDirection="column" backgroundColor={props.card} borderStyle="round" borderColor={props.hairline} paddingX={1}>
+        <Text bold wrap="wrap">
+          {clipLines(r.title ?? '', boldChars(w), 2)}
+        </Text>
+        {metaRow(l.key, r, w)}
+        <Box flexDirection="row" justifyContent="space-between" alignItems="center">
+          <Text dimColor>
+            {r.id}
+            {r.done ? <Text color="success"> ✓</Text> : null}
+            {r.blocked ? <Text color="warning"> Blocked</Text> : null}
+          </Text>
+          {openBtn(r)}
+        </Box>
+      </Box>
+    )
+  }
+
+  /** A parent has no lane of its own: in each lane that holds one of its cards it is a rounded well holding its header, bar, chips and meta, and below them those cards. */
+  const section = (l: LaneData, r: Row, depth: number, isOpen: boolean, kids: RenderElement[]) => {
+    const w = inner(depth) - m.edge
+    const figure = `${r.fin}/${r.tot}`
+    const title = clip(r.title ?? '', Math.max(8, textChars(w - 3 - figure.length) - r.id.length))
+    return (
+      <Box key={`sec-${l.key}:${r.id}`} flexDirection="column" gap={m.gap} backgroundColor={WELL} borderStyle="round" borderColor={props.hairline} paddingX={1} paddingY={m.py}>
+        <Box flexDirection="column" gap={m.tight}>
+          <Box flexDirection="row" alignItems="center" gap={1}>
+            {(r.n ?? 0) > 0 ? toggle(l, r, isOpen) : null}
+            <Box flexGrow={1} width={0}>
+              <Text wrap="truncate">
+                <Text bold>{r.id}</Text> {title}
+              </Text>
+            </Box>
+            <Text>{figure}</Text>
+          </Box>
+          {bar(l, r, w)}
+          {chipsRow(l, r, w)}
+          {metaRow(l.key, r, w)}
+        </Box>
+        {kids}
+      </Box>
+    )
+  }
+
+  /** The lane's rows are in reading order with their depth; a row's children are those after it one level down. */
+  const laneBody = (l: LaneData, placed: { n: number }): RenderElement[] => {
+    const rows = l.rows
+    const kids: number[][] = rows.map(() => [])
+    const top: number[] = []
+    const stack: number[] = []
+    rows.forEach((r, i) => {
+      while (stack.length && rows[stack[stack.length - 1]!]!.d >= r.d) stack.pop()
+      ;(stack.length ? kids[stack[stack.length - 1]!]! : top).push(i)
+      stack.push(i)
+    })
+    /** 30 rows a level, then `+N` for the next 30 of that level; once `placed` reaches the draw's budget a group below the top level that nobody paged stops adding rows; the top level always shows its first 30. */
+    const group = (members: number[], depth: number, groupKey: string): RenderElement[] => {
+      const paged = state.shown[groupKey]
+      const limit = Math.min(members.length, paged ?? PAGE)
+      const out: RenderElement[] = []
+      let shown = 0
+      for (const i of members) {
+        if (shown >= limit || (depth > 0 && paged === undefined && placed.n >= DRAW_CARDS)) break
+        const r = rows[i]!
+        const isOpen = state.open[`${l.key}:${r.id}`] ?? l.count <= PAGE
+        placed.n += r.t === 'parent' ? SECTION_COST : 1
+        shown++
+        const below = r.t !== 'card' && isOpen ? group(kids[i]!, depth + 1, `${l.key}:${r.id}`) : []
+        out.push(r.t === 'parent' ? section(l, r, depth, isOpen, below) : leaf(l, r, depth))
+      }
+      if (members.length > shown)
+        out.push(
+          <Box key={`more-box-${groupKey}`} flexDirection="row">
+            <Button key={`more-${l.key}:${groupKey}`} label={`+${Math.min(PAGE, members.length - shown)}`} plain dimColor onPress={() => more(groupKey, shown)} />
+          </Box>,
+        )
+      return out
+    }
+    return group(top, 0, `${l.key}:`)
+  }
+  const placed = { n: 0 }
+  const lane = (l: LaneData) => (
+    <Box key={`lane-${l.key}`} flexDirection="column" gap={m.gap} width={0} flexGrow={1} backgroundColor={props.fill} borderStyle="round" borderColor={props.fill} paddingX={1}>
+      <Text>
+        <Text dimColor>{GLYPH[l.key] ?? '□'}</Text> <Text bold>{l.name}</Text> <Text dimColor>{l.count}</Text>
+        {l.hint ? <Text dimColor>{`  ${l.hint}`}</Text> : ''}
+      </Text>
+      {l.count === 0 ? <Text dimColor>None</Text> : laneBody(l, placed)}
+    </Box>
+  )
 
   const segW = Math.floor(((surface.columns || props.minWidth) - (lanes.length - 1)) / Math.max(1, lanes.length))
   const segment = (l: LaneData, i: number) => {

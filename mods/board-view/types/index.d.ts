@@ -3,6 +3,8 @@ export type BoardViewState = {
   openId: string | null
   shown: Record<string, number>
   chosen: string | null
+  /** the other boards' list is folded until pressed */
+  isPickerOpen?: boolean
 }
 
 declare module 'claude-code' {
