@@ -1,6 +1,6 @@
 # board-view
 
-A Claude Code mod that shows a project's kanban board in a pane. On top: the board's title, its done/total figure and a progress bar. Below: a picker with one segment per section (Backlog, Ready, Doing, Review, Done) and its count, and the lanes themselves, side by side, each card showing its title over two lines, who holds it, its commit, how many notes it has and its id. Open on a card shows all of it: the full title, every field and every note.
+A Claude Code mod that shows a project's kanban board in a pane. On top: the board's title, its done/total figure and a progress bar. Below: a picker with one segment per section (Backlog, Ready, Doing, Needs review, Done) and its count, and the lanes themselves, side by side, each card showing its title over two lines, who holds it, its commit, how many notes it has and its id. Open on a card shows all of it: the full title, every field and every note.
 
 It reads the board file and parses it inside the mod, so it never calls the model and spends no tokens. It never writes the file.
 

@@ -5,8 +5,8 @@ const LONG = 'x'.repeat(1500)
 const BOARD = [
   '# Debt review 2026-10: board',
   '',
-  '## Handoff',
-  '- Next action: walk the phone',
+  '## Dropped',
+  '- **OLD-1** A card outside the five columns is not on the board',
   '',
   '## Backlog',
   `- **HR-T7-walk** Android phone and tablet \`walks\` · source: HR-T7 builder 2026-10-15 · iPhone part 2026-10-20: contracts ${LONG}`,

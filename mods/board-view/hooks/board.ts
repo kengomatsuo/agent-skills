@@ -65,12 +65,8 @@ export function parseBoard(text: string, archive = ''): Board {
     if (line.startsWith('## ')) {
       const heading = line.slice(3).trim()
       const key = columnKey(heading)
-      if (key === 'handoff') {
-        column = null
-        continue
-      }
       column = columns.find(c => c.key === key) ?? null
-      if (!column) {
+      if (!column && STANDARD.includes(key)) {
         column = { key, name: heading.replace(/\s*\(.*\)\s*$/, ''), hint: heading.match(/\(([^)]*)\)/)?.[1] ?? '', cards: [] }
         columns.push(column)
       }
@@ -81,11 +77,7 @@ export function parseBoard(text: string, archive = ''): Board {
   }
   for (const key of STANDARD)
     if (!columns.some(c => c.key === key)) columns.push({ key, name: titleCase(key), hint: '', cards: [] })
-  const rank = (c: Column) => {
-    const i = STANDARD.indexOf(c.key)
-    return i < 0 ? STANDARD.length + columns.indexOf(c) : i
-  }
-  columns.sort((a, b) => rank(a) - rank(b))
+  columns.sort((a, b) => STANDARD.indexOf(a.key) - STANDARD.indexOf(b.key))
   const total = columns.reduce((n, c) => n + c.cards.length, 0)
   const done = columns.filter(c => DONE_COLUMNS.includes(c.key)).reduce((n, c) => n + c.cards.length, 0)
   const archived = archive ? (parseBoard(archive).columns.find(c => c.key === 'done')?.cards ?? []) : []

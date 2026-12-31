@@ -7,7 +7,6 @@ import type { CardDetail, LaneData, LanesProps } from './lanes'
 import type { Board, Card, Column } from './board'
 
 const PANE = 'board'
-const PAGE = 30
 const POLL_MS = 4000
 /** A lane keeps this many cells; a narrow pane scrolls sideways. */
 const LANE = 34
@@ -19,7 +18,7 @@ const RESCAN_MS = 300_000
 /** Every this many ticks the timer asks the engine whether the pane is still there. */
 const PANE_CHECK_TICKS = 15
 
-const view = atom({ plugin: 'board-view', key: 'view' } as const, { openId: null, shown: {}, chosen: null } as BoardViewState)
+const view = atom({ plugin: 'board-view', key: 'view' } as const, { openId: null, chosen: null } as BoardViewState)
 const stamp = atom({ plugin: 'board-view', key: 'stamp' } as const, 0)
 
 const COLOR: Record<string, string> = {

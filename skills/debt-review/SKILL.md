@@ -1,6 +1,6 @@
 ---
 name: debt-review
-description: "PR review and maintainability audit: tests first, mutation check, twelve lenses, then a plan and board. Use for reviewing a PR or diff, tech debt, or a multi-file refactor plan."
+description: "Use for reviewing a PR or diff, tech debt, a multi-file refactor plan, or checking work against the owner's past asks (`/debt-review ledger`). Tests first, mutation check, thirteen lenses, then a plan and board."
 user-invocable: true
 ---
 
@@ -47,7 +47,7 @@ Read the file for the step you are on; each holds the full text, picks and comma
 | 3 to 8 spec, design, plan, draft, execute, verify, with the spec and plan templates | [references/pipeline.md](references/pipeline.md) |
 | Numeric thresholds and code conventions | [references/conventions.md](references/conventions.md) |
 
-The twelve lens prompts: [Structure](references/lenses/structure.md), [Duplication](references/lenses/duplication.md), [Dead code](references/lenses/dead-code.md), [Types and state](references/lenses/types-and-state.md), [Slop](references/lenses/slop.md), [Network](references/lenses/network.md), [Layout stability](references/lenses/layout-stability.md), [Data layer](references/lenses/data-layer.md), [Backend structure](references/lenses/backend-structure.md), [Model](references/lenses/model.md), [Product](references/lenses/product.md), [Bandages](references/lenses/bandages.md). What each finds is in [references/lenses.md](references/lenses.md). Pass each lens the whole text of its prompt file.
+The thirteen lens prompts: [Structure](references/lenses/structure.md), [Duplication](references/lenses/duplication.md), [Dead code](references/lenses/dead-code.md), [Types and state](references/lenses/types-and-state.md), [Slop](references/lenses/slop.md), [Network](references/lenses/network.md), [Layout stability](references/lenses/layout-stability.md), [Data layer](references/lenses/data-layer.md), [Backend structure](references/lenses/backend-structure.md), [Model](references/lenses/model.md), [Product](references/lenses/product.md), [Bandages](references/lenses/bandages.md), [Owner ledger](references/lenses/owner-ledger.md). What each finds is in [references/lenses.md](references/lenses.md). Pass each lens the whole text of its prompt file.
 
 ## When NOT to
 
